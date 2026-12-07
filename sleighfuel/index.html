@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>結霜油泵｜《聖誕極地山村》遁逃構想</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Noto Sans TC, Noto Serif TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
+          },
+          colors: {
+            pine: {
+              950: '#0a100e',
+              900: '#0e1614',
+              850: '#131e1b',
+              800: '#192623',
+            },
+            brass: {
+              200: '#f5e1a8',
+              300: '#e0be6f',
+              400: '#c89e47',
+              500: '#9c762b',
+              600: '#78571c',
+              700: '#4e3710',
+            },
+            frost: {
+              200: '#d8f1ff',
+              300: '#94d6ff',
+              400: '#5ab4eb',
+            },
+            spirit: {
+              300: '#ff9b6a',
+              400: '#ff4f4f',
+              500: '#df233c',
+              600: '#a61228',
+              800: '#590814',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       Mobile-First 100dvh Viewport Lock & Anti-Scroll
+       ===================================================================== */
+    html, body {
+      height: 100%;
+      height: 100dvh;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      background: radial-gradient(circle at 50% 24%, #182521 0%, #101816 52%, #0a100e 100%);
+      color: #f2ede2;
+    }
+
+    button {
+      touch-action: manipulation;
+    }
+
+    /* Atmospheric Dark Christmas Workshop Glow */
+    .workshop-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 18% 36%, rgba(223, 35, 60, 0.12) 0%, transparent 44%),
+        radial-gradient(circle at 82% 26%, rgba(148, 214, 255, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(200, 158, 71, 0.09) 0%, transparent 46%),
+        radial-gradient(circle at 50% 50%, transparent 55%, rgba(4, 8, 7, 0.78) 100%);
+    }
+
+    #bgSnowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Misfire crimson flash */
+    #misfireFlash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      background: radial-gradient(circle at 50% 50%, rgba(223, 35, 60, 0.14), rgba(166, 18, 40, 0.56));
+      opacity: 0;
+      transition: opacity 150ms ease-out;
+    }
+    #misfireFlash.active {
+      opacity: 1;
+    }
+
+    /* =====================================================================
+       Riveted Antique Brass Panels
+       ===================================================================== */
+    .brass-chassis {
+      position: relative;
+      background: linear-gradient(162deg, rgba(25, 38, 34, 0.94) 0%, rgba(15, 23, 21, 0.97) 58%, rgba(10, 16, 14, 0.98) 100%);
+      border: 1.5px solid #8a6624;
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(245, 225, 168, 0.25),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.68);
+    }
+
+    .rivet {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #faebc0 0%, #c89e47 48%, #543b12 100%);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+      z-index: 8;
+    }
+    .rv-tl { top: 6px; left: 6px; }
+    .rv-tr { top: 6px; right: 6px; }
+    .rv-bl { bottom: 6px; left: 6px; }
+    .rv-br { bottom: 6px; right: 6px; }
+
+    /* =====================================================================
+       Integrated Machine Stage (SVG + Canvas Overlay)
+       ===================================================================== */
+    .machine-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 360 / 210;
+      max-height: 235px;
+      margin: 0 auto;
+    }
+
+    .machine-stage svg,
+    .machine-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Scale Needle Spring Transition */
+    #scaleNeedleGroup {
+      transform-origin: 288px 116px;
+      transition: transform 420ms cubic-bezier(0.3, 1.45, 0.56, 1);
+    }
+
+    /* Vintage Odometer Readout */
+    .odometer-pill {
+      background: linear-gradient(180deg, #060a09 0%, #101917 48%, #070c0a 100%);
+      border: 1.5px solid #9c762b;
+      box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.95),
+        inset 0 -1px 0 rgba(245, 225, 168, 0.18),
+        0 2px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Recent Readings Parchment Tape */
+    .parchment-tape {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(200, 158, 71, 0.045) 0px,
+          rgba(200, 158, 71, 0.045) 1px,
+          transparent 1px,
+          transparent 18px
+        ),
+        linear-gradient(180deg, #1b1711 0%, #241e15 50%, #18140f 100%);
+      border: 1px solid rgba(200, 158, 71, 0.42);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.78);
+    }
+
+    /* =====================================================================
+       Tactile Unnumbered Brass Valve Controls
+       ===================================================================== */
+    .valve-btn {
+      position: relative;
+      background: linear-gradient(180deg, #24332e 0%, #16211e 58%, #0f1715 100%);
+      border: 1.5px solid #9c762b;
+      box-shadow:
+        0 5px 0 #4e3710,
+        0 9px 18px rgba(0, 0, 0, 0.68),
+        inset 0 1px 1px rgba(245, 225, 168, 0.34);
+      transition: transform 85ms ease, box-shadow 85ms ease, filter 120ms ease;
+    }
+    .valve-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow:
+        0 1px 0 #4e3710,
+        0 3px 8px rgba(0, 0, 0, 0.72),
+        inset 0 2px 6px rgba(0, 0, 0, 0.55);
+    }
+    .valve-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .valve-emblem {
+      background: radial-gradient(circle at 35% 30%, #263631 0%, #0f1715 74%);
+      border: 1.5px solid rgba(200, 158, 71, 0.68);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(245, 225, 168, 0.22);
+    }
+
+    .btn-empty {
+      background: linear-gradient(180deg, #1b2826 0%, #111a19 100%);
+      border: 1.5px solid rgba(148, 214, 255, 0.42);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(216, 241, 255, 0.16);
+      transition: transform 85ms ease;
+    }
+    .btn-empty:active:not(:disabled) {
+      transform: translateY(2px) scale(0.985);
+    }
+
+    .btn-ignite {
+      background: linear-gradient(180deg, #df233c 0%, #9c1428 62%, #6b0b1a 100%);
+      border: 1.5px solid #e0be6f;
+      box-shadow:
+        0 6px 20px rgba(223, 35, 60, 0.46),
+        0 0 18px rgba(200, 158, 71, 0.24),
+        inset 0 1px 1px rgba(255, 228, 200, 0.45);
+      transition: transform 85ms ease, background 180ms ease;
+    }
+    .btn-ignite:active:not(:disabled) {
+      transform: translateY(2px) scale(0.985);
+    }
+    .btn-ignite:disabled {
+      background: linear-gradient(180deg, #2c2123 0%, #1c1516 100%);
+      border-color: rgba(223, 35, 60, 0.45);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.72);
+      color: #f3a6b2;
+      cursor: not-allowed;
+    }
+
+    /* =====================================================================
+       Animations (Shudder, Screen Shake, Urgent Timer)
+       ===================================================================== */
+    @keyframes shudderAnim {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-4px) rotate(-1deg); }
+      40% { transform: translateX(4px) rotate(1deg); }
+      60% { transform: translateX(-3px) rotate(-0.6deg); }
+      80% { transform: translateX(3px) rotate(0.6deg); }
+    }
+    .anim-shudder {
+      animation: shudderAnim 300ms ease-in-out;
+    }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      18% { transform: translate3d(-6px, 2px, 0); }
+      36% { transform: translate3d(6px, -2px, 0); }
+      54% { transform: translate3d(-4px, -1px, 0); }
+      72% { transform: translate3d(4px, 2px, 0); }
+    }
+    .anim-shake {
+      animation: screenShake 400ms ease-in-out;
+    }
+
+    @keyframes urgentPulse {
+      0%, 100% { transform: scale(1); text-shadow: 0 0 10px rgba(255, 79, 79, 0.75); }
+      50% { transform: scale(1.07); text-shadow: 0 0 22px rgba(255, 79, 79, 1); }
+    }
+    .timer-urgent {
+      color: #ff5c6c !important;
+      animation: urgentPulse 0.9s ease-in-out infinite;
+    }
+
+    /* Modal Surface */
+    .workshop-modal {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(223, 35, 60, 0.16), transparent 52%),
+        radial-gradient(circle at 50% 100%, rgba(200, 158, 71, 0.12), transparent 52%),
+        linear-gradient(175deg, #16221e 0%, #0e1614 62%, #090f0d 100%);
+      border: 1.5px solid #c89e47;
+      box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(245, 225, 168, 0.28);
+    }
+
+    @media (max-height: 690px) {
+      .valve-btn { padding-top: 0.45rem !important; padding-bottom: 0.45rem !important; }
+      .compact-hide { display: none; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- Ambient Layers -->
+  <div class="workshop-ambient"></div>
+  <canvas id="bgSnowCanvas"></canvas>
+  <canvas id="burstCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+  <div id="misfireFlash"></div>
+
+  <!-- Main Single-Screen 100dvh Layout -->
+  <div id="appShell" class="relative z-10 h-[100dvh] w-full max-w-md mx-auto flex flex-col justify-between px-3 pt-2.5 pb-3 sm:pt-3.5 sm:pb-4 gap-2">
+
+    <!-- 1. TOP HUD BAR -->
+    <header class="shrink-0 w-full">
+      <div class="brass-chassis rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-7 h-7 rounded-lg bg-pine-950/90 border border-brass-500/75 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.5C12 2.5 17.5 8.2 17.5 13.2C17.5 16.5 15 19.2 12 19.2C9 19.2 6.5 16.5 6.5 13.2C6.5 8.2 12 2.5 12 2.5Z" fill="#df233c" stroke="#f5e1a8" stroke-width="1.4" />
+              <path d="M12 9.5C12 9.5 14.3 12 14.3 14C14.3 15.4 13.3 16.5 12 16.5C10.7 16.5 9.7 15.4 9.7 14C9.7 12 12 9.5 12 9.5Z" fill="#ffbe6b" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-[9px] font-bold tracking-[0.22em] text-brass-300/85 leading-none">遁逃構想・逃 R1.2</div>
+            <div class="font-serif text-sm font-black tracking-wider text-brass-200 leading-tight truncate mt-0.5">結霜油泵</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="px-2.5 py-1 rounded-xl bg-pine-950/90 border border-brass-500/50 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-spirit-400 animate-pulse"></span>
+            <span id="timerDisplay" class="font-mono text-lg sm:text-xl font-extrabold tracking-wider text-brass-200 leading-none">
+              05:00
+            </span>
+          </div>
+
+          <button id="btnMute" type="button" aria-label="切換音效"
+            class="w-9 h-9 rounded-xl bg-pine-850 hover:bg-pine-800 border border-brass-500/55 flex items-center justify-center text-brass-300 active:scale-95 transition">
+            <svg id="iconSoundOn" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H3v6h3l5 4V5z" />
+            </svg>
+            <svg id="iconSoundOff" class="w-4 h-4 hidden text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. CENTERPIECE FIRE SPIRIT PUMP & MECHANICAL SCALE CONSOLE -->
+    <main class="flex-1 min-h-0 flex flex-col justify-center gap-2">
+      <section id="consolePanel" class="brass-chassis rounded-2xl p-2.5 sm:p-3 flex flex-col justify-between gap-2">
+        <span class="rivet rv-tl"></span>
+        <span class="rivet rv-tr"></span>
+        <span class="rivet rv-bl"></span>
+        <span class="rivet rv-br"></span>
+
+        <!-- Unified SVG Hardware + Canvas Living Fire Spirit & Flowing Crimson Liquid -->
+        <div class="machine-stage" id="machineStage">
+
+          <!-- LAYER 1 (Bottom SVG): Background Glass Conduits, Source Reservoir Shell, Frosted Tank Shell, Mechanical Scale -->
+          <svg id="machineSvgBack" viewBox="0 0 360 210" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="brassMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f5e1a8" />
+                <stop offset="35%" stop-color="#c89e47" />
+                <stop offset="72%" stop-color="#87621f" />
+                <stop offset="100%" stop-color="#4b340e" />
+              </linearGradient>
+              <linearGradient id="brassHoriz" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#5a3f12" />
+                <stop offset="28%" stop-color="#d6af58" />
+                <stop offset="52%" stop-color="#f7e6b7" />
+                <stop offset="76%" stop-color="#9e762a" />
+                <stop offset="100%" stop-color="#48310c" />
+              </linearGradient>
+              <linearGradient id="glassTubeBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="rgba(165, 212, 232, 0.24)" />
+                <stop offset="50%" stop-color="rgba(16, 26, 24, 0.72)" />
+                <stop offset="100%" stop-color="rgba(148, 214, 255, 0.18)" />
+              </linearGradient>
+              <radialGradient id="dialPlate" cx="50%" cy="80%" r="80%">
+                <stop offset="0%" stop-color="#22302c" />
+                <stop offset="70%" stop-color="#121a18" />
+                <stop offset="100%" stop-color="#090e0d" />
+              </radialGradient>
+              <linearGradient id="needleCrimson" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ff6659" />
+                <stop offset="65%" stop-color="#df233c" />
+                <stop offset="100%" stop-color="#7c0c1d" />
+              </linearGradient>
+            </defs>
+
+            <!-- ===== GLASS PIPE BACKINGS ===== -->
+            <!-- 1. Top Feed Pipe (灌注管): Reservoir Top (44,68) -> Up & Over -> Tank Top (146,38) -->
+            <path d="M 44 68 C 44 24, 146 14, 146 38" fill="none" stroke="rgba(180,225,245,0.28)" stroke-width="11" stroke-linecap="round" />
+            <path d="M 44 68 C 44 24, 146 14, 146 38" fill="none" stroke="#0d1514" stroke-width="7.5" stroke-linecap="round" />
+
+            <!-- 2. Lower Return Pipe (抽回管): Tank Bottom-Left (120,168) -> Reservoir Bottom (44,148) -->
+            <path d="M 120 168 C 92 184, 44 176, 44 148" fill="none" stroke="rgba(180,225,245,0.26)" stroke-width="10" stroke-linecap="round" />
+            <path d="M 120 168 C 92 184, 44 176, 44 148" fill="none" stroke="#0d1514" stroke-width="6.5" stroke-linecap="round" />
+
+            <!-- 3. Y-Shaped Split Manifold Pipe (分流歧管): Tank Bottom-Right (172,168) -> Y-Split (198,178) -> Two branches -->
+            <path d="M 172 168 Q 188 176 198 178" fill="none" stroke="rgba(180,225,245,0.26)" stroke-width="10" stroke-linecap="round" />
+            <path d="M 198 178 Q 212 164 224 156" fill="none" stroke="rgba(180,225,245,0.24)" stroke-width="8" stroke-linecap="round" />
+            <path d="M 198 178 Q 212 190 226 196" fill="none" stroke="rgba(180,225,245,0.24)" stroke-width="8" stroke-linecap="round" />
+            <path d="M 172 168 Q 188 176 198 178" fill="none" stroke="#0d1514" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M 198 178 Q 212 164 224 156" fill="none" stroke="#0d1514" stroke-width="5" stroke-linecap="round" />
+            <path d="M 198 178 Q 212 190 226 196" fill="none" stroke="#0d1514" stroke-width="5" stroke-linecap="round" />
+
+            <!-- ===== LEFT: 火精靈原液儲罐 (Source Reservoir Housing) ===== -->
+            <text x="44" y="54" text-anchor="middle" fill="#f5e1a8" font-size="8.2" font-weight="700" letter-spacing="0.8">火精靈原液</text>
+            <rect x="26" y="64" width="36" height="8" rx="2.5" fill="url(#brassHoriz)" stroke="#3b280a" stroke-width="1" />
+            <rect x="22" y="72" width="44" height="72" rx="14" fill="#160a0d" stroke="#9c762b" stroke-width="2" />
+            <rect x="26" y="142" width="36" height="8" rx="2.5" fill="url(#brassHoriz)" stroke="#3b280a" stroke-width="1" />
+
+            <!-- ===== CENTER: 結霜油箱 (Frosted Tank Housing Back) ===== -->
+            <rect x="108" y="34" width="76" height="10" rx="3" fill="url(#brassHoriz)" stroke="#3b280a" stroke-width="1.2" />
+            <rect x="112" y="44" width="68" height="122" rx="8" fill="#0d161b" stroke="#9c762b" stroke-width="2.2" />
+            <rect x="108" y="164" width="76" height="11" rx="3" fill="url(#brassHoriz)" stroke="#3b280a" stroke-width="1.2" />
+            <!-- Scale Platform Bar connecting Tank to Mechanical Scale -->
+            <rect x="118" y="175" width="56" height="6" rx="2" fill="url(#brassMetal)" opacity="0.85" />
+
+            <!-- Brass Pipe Collars -->
+            <rect x="38" y="57" width="12" height="5" rx="1.5" fill="url(#brassMetal)" />
+            <rect x="140" y="29" width="12" height="5" rx="1.5" fill="url(#brassMetal)" />
+            <circle cx="198" cy="178" r="6" fill="url(#brassMetal)" stroke="#3b280a" stroke-width="1" />
+            <circle cx="198" cy="178" r="2.2" fill="#121a18" />
+
+            <!-- ===== RIGHT: 機械彈簧磅秤 (Antique Brass Circular Scale 0-30 kg) ===== -->
+            <text x="288" y="25" text-anchor="middle" fill="#e0be6f" font-size="8.5" font-weight="700" letter-spacing="1.2">機械磅秤</text>
+
+            <!-- Outer Brass Dial Ring -->
+            <circle cx="288" cy="96" r="62" fill="url(#brassMetal)" stroke="#3a270a" stroke-width="1.5" />
+            <circle cx="288" cy="96" r="55" fill="url(#dialPlate)" stroke="#5e4418" stroke-width="1.5" />
+            <!-- Inner Brass Track -->
+            <circle cx="288" cy="96" r="42" fill="none" stroke="rgba(200,158,71,0.22)" stroke-width="1" stroke-dasharray="3 3" />
+
+            <!-- Dynamic Ticks Layer (populated by JS for 0..30 kg across 240° sweep) -->
+            <g id="scaleTicksLayer"></g>
+
+            <!-- KG Engraving -->
+            <text x="288" y="128" text-anchor="middle" fill="rgba(224,190,111,0.55)" font-size="9" font-family="Inter, sans-serif" font-weight="800" letter-spacing="1.6">KG</text>
+
+            <!-- Spring-Damped Brass/Crimson Needle -->
+            <g id="scaleNeedleGroup" style="transform-origin: 288px 96px; transform: rotate(-120deg);">
+              <polygon points="286.2,102 289.8,102 288,49" fill="rgba(0,0,0,0.45)" transform="translate(1.5,1.5)" />
+              <polygon points="285.6,102 290.4,102 288,48" fill="url(#needleCrimson)" stroke="#f5e1a8" stroke-width="0.6" />
+              <circle cx="288" cy="96" r="7.5" fill="url(#brassMetal)" stroke="#3b280a" stroke-width="1.2" />
+              <circle cx="288" cy="96" r="2.6" fill="#101816" />
+            </g>
+
+            <!-- Scale Pedestal Base -->
+            <path d="M 252 154 L 324 154 L 330 164 L 246 164 Z" fill="url(#brassMetal)" stroke="#3a270a" stroke-width="1" />
+          </svg>
+
+          <!-- LAYER 2 (Middle Canvas): Living Fire Spirits, Glowing Flowing Crimson Liquid, Bubbles & Sparks -->
+          <canvas id="fluidCanvas"></canvas>
+
+          <!-- LAYER 3 (Top SVG): Glass Specular Highlights, Thick Frost & Icicles Over Tank, and "?? L" Blind Sight-Glass -->
+          <svg id="machineSvgFront" viewBox="0 0 360 210" preserveAspectRatio="xMidYMid meet" class="pointer-events-none">
+            <!-- Glass Pipe Specular Reflections -->
+            <path d="M 42 66 C 42 26, 144 16, 144 36" fill="none" stroke="rgba(235,248,255,0.42)" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M 118 166 C 92 181, 46 173, 46 149" fill="none" stroke="rgba(235,248,255,0.34)" stroke-width="1.2" stroke-linecap="round" />
+
+            <!-- Thick Opaque Frost & Hanging Icicles over the Frosted Tank (112,44 68x122) -->
+            <g opacity="0.9">
+              <!-- Hanging Icicles at Top of Tank -->
+              <path d="M 113 45 H 179 V 54 L 172 64 L 165 53 L 156 69 L 147 54 L 138 66 L 128 53 L 120 63 L 113 56 Z"
+                    fill="rgba(216, 241, 255, 0.72)" stroke="rgba(148, 214, 255, 0.85)" stroke-width="0.8" />
+              <!-- Bottom Frost Crust -->
+              <path d="M 113 165 H 179 V 154 L 170 147 L 158 157 L 146 146 L 134 156 L 122 148 L 113 155 Z"
+                    fill="rgba(196, 232, 252, 0.62)" stroke="rgba(148, 214, 255, 0.75)" stroke-width="0.8" />
+              <!-- Crystalline Frost Fracture Lines -->
+              <g stroke="rgba(225, 246, 255, 0.45)" stroke-width="0.9" fill="none">
+                <path d="M 115 76 L 129 86 L 122 98" />
+                <path d="M 177 72 L 162 84 L 170 96" />
+                <path d="M 116 132 L 132 122 L 125 112" />
+                <path d="M 176 128 L 160 138 L 168 146" />
+              </g>
+            </g>
+
+            <!-- Blind Sight-Glass Plaque: ALWAYS "?? L" -->
+            <rect x="124" y="92" width="44" height="24" rx="5" fill="rgba(10, 16, 14, 0.86)" stroke="#94d6ff" stroke-width="1.2" />
+            <text x="146" y="108" text-anchor="middle" fill="#d8f1ff" font-family="Inter, monospace" font-size="12.5" font-weight="800" letter-spacing="1.2">
+              ?? L
+            </text>
+
+            <!-- Reservoir Glass Specular Highlight -->
+            <path d="M 29 80 L 29 136" stroke="rgba(255,240,235,0.35)" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <!-- Odometer Numeric Weight Readout + Recent 5 Readings Paper Tape -->
+        <div class="flex items-center gap-2 pt-1.5 border-t border-brass-600/35">
+          <!-- Crisp Vintage Numeric Readout -->
+          <div class="odometer-pill rounded-xl px-3 py-1.5 flex items-baseline justify-center gap-1 shrink-0 min-w-[106px]">
+            <span id="weightReadout" class="font-mono text-xl sm:text-2xl font-extrabold tracking-wide text-brass-200 leading-none">4.0</span>
+            <span class="font-mono text-[11px] font-bold text-brass-400">kg</span>
+          </div>
+
+          <!-- Paper Tape: Recent 5 Scale Readings -->
+          <div class="parchment-tape rounded-xl px-2.5 py-2 flex-1 min-w-0 flex flex-col justify-center">
+            <div class="text-[9px] font-bold tracking-wider text-brass-300/80 leading-none mb-1">紙帶重量紀錄</div>
+            <div id="readingsTape" class="font-mono text-[11px] sm:text-xs font-semibold text-amber-100/95 truncate leading-none">
+              4.0 kg
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Single-Line Status Feedback Bar -->
+      <div class="shrink-0 rounded-xl bg-pine-900/92 border border-brass-600/45 px-3 py-2 flex items-center gap-2 shadow-lg">
+        <span id="statusLamp" class="w-2 h-2 rounded-full bg-frost-300 shrink-0 shadow-[0_0_8px_rgba(148,214,255,0.85)]"></span>
+        <p id="statusText" class="text-xs font-medium text-slate-200 truncate">
+          儀表就緒 — 拉動黃銅閥門觀察火精靈溶液與磅秤變化
+        </p>
+      </div>
+    </main>
+
+    <!-- 3. THREE UNNUMBERED BRASS VALVES (灌注 / 抽回 / 分流 — Zero Math Hints!) -->
+    <section class="shrink-0 w-full">
+      <div class="grid grid-cols-3 gap-2.5">
+        <!-- Valve 1: 灌注 -->
+        <button id="btnValveFeed" type="button"
+          class="valve-btn rounded-2xl py-2.5 px-1.5 flex flex-col items-center justify-center gap-1.5">
+          <div class="valve-emblem w-10 h-10 rounded-full flex items-center justify-center text-spirit-400">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v14m0 0l-5-5m5 5l5-5" />
+              <path d="M5 20h14" stroke="#e0be6f" />
+            </svg>
+          </div>
+          <span class="font-serif text-sm sm:text-base font-bold tracking-widest text-brass-200 leading-none">灌注</span>
+          <span class="compact-hide w-6 h-1 rounded-full bg-gradient-to-r from-spirit-600 via-spirit-400 to-spirit-600 opacity-85"></span>
+        </button>
+
+        <!-- Valve 2: 抽回 -->
+        <button id="btnValveDrain" type="button"
+          class="valve-btn rounded-2xl py-2.5 px-1.5 flex flex-col items-center justify-center gap-1.5">
+          <div class="valve-emblem w-10 h-10 rounded-full flex items-center justify-center text-frost-300">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19V5m0 0l-5 5m5-5l5 5" />
+              <path d="M5 21h14" stroke="#e0be6f" />
+            </svg>
+          </div>
+          <span class="font-serif text-sm sm:text-base font-bold tracking-widest text-brass-200 leading-none">抽回</span>
+          <span class="compact-hide w-6 h-1 rounded-full bg-gradient-to-r from-frost-400/70 via-frost-200 to-frost-400/70 opacity-85"></span>
+        </button>
+
+        <!-- Valve 3: 分流 -->
+        <button id="btnValveSplit" type="button"
+          class="valve-btn rounded-2xl py-2.5 px-1.5 flex flex-col items-center justify-center gap-1.5">
+          <div class="valve-emblem w-10 h-10 rounded-full flex items-center justify-center text-brass-300">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20v-7" />
+              <path d="M12 13L6 6m0 0h4M6 6v4" />
+              <path d="M12 13l6-7m0 0h-4m4 0v4" />
+            </svg>
+          </div>
+          <span class="font-serif text-sm sm:text-base font-bold tracking-widest text-brass-200 leading-none">分流</span>
+          <span class="compact-hide w-6 h-1 rounded-full bg-gradient-to-r from-brass-600 via-brass-300 to-brass-600 opacity-85"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. BOTTOM UTILITY CONTROLS (排空油箱 + 點火測試) -->
+    <footer class="shrink-0 w-full pt-0.5">
+      <div class="grid grid-cols-12 gap-2.5">
+        <button id="btnEmpty" type="button"
+          class="col-span-5 btn-empty rounded-xl py-3 px-2 flex items-center justify-center gap-1.5 text-frost-200 font-bold text-sm">
+          <svg class="w-4 h-4 shrink-0 text-frost-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>排空油箱</span>
+        </button>
+
+        <button id="btnIgnite" type="button"
+          class="col-span-7 btn-ignite rounded-xl py-3 px-3 flex items-center justify-center gap-2 text-brass-200 font-serif font-bold text-base tracking-widest">
+          <svg id="igniteIcon" class="w-4 h-4 shrink-0 text-brass-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span id="igniteLabel">點火測試</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       ULTRA-CLEAN MINIMALIST START OVERLAY
+       ===================================================================== -->
+  <div id="startModal" class="fixed inset-0 z-40 flex items-center justify-center p-5 bg-pine-950/88 backdrop-blur-md">
+    <div class="workshop-modal relative w-full max-w-xs rounded-2xl px-6 py-9 text-center flex flex-col items-center gap-6">
+      <span class="rivet rv-tl"></span>
+      <span class="rivet rv-tr"></span>
+      <span class="rivet rv-bl"></span>
+      <span class="rivet rv-br"></span>
+
+      <!-- Glowing Crimson Fire Spirit Emblem -->
+      <div class="w-20 h-20 rounded-full bg-pine-950/90 border-2 border-brass-400/80 shadow-[0_0_30px_rgba(223,35,60,0.38),inset_0_0_16px_rgba(0,0,0,0.88)] flex items-center justify-center">
+        <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="25" stroke="#c89e47" stroke-width="1.8" stroke-dasharray="6 4" />
+          <path d="M32 13C32 13 45 25.5 45 36.2C45 43.4 39.2 49 32 49C24.8 49 19 43.4 19 36.2C19 25.5 32 13 32 13Z" fill="#df233c" stroke="#f5e1a8" stroke-width="1.8" />
+          <path d="M32 24.5C32 24.5 38.5 31.2 38.5 36.8C38.5 40.4 35.6 43.2 32 43.2C28.4 43.2 25.5 40.4 25.5 36.8C25.5 31.2 32 24.5 32 24.5Z" fill="#ffae5c" />
+          <circle cx="29.5" cy="36.2" r="1.4" fill="#1b090d" />
+          <circle cx="34.5" cy="36.2" r="1.4" fill="#1b090d" />
+        </svg>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-xs font-bold tracking-[0.28em] text-brass-300">
+          遁逃構想・逃 R1.2
+        </div>
+        <h1 class="font-serif text-4xl font-black text-brass-200 tracking-[0.18em] drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)]">
+          結霜油泵
+        </h1>
+      </div>
+
+      <button id="btnStartGame" type="button"
+        class="btn-ignite w-full py-3.5 px-5 rounded-xl flex items-center justify-center gap-2.5">
+        <span class="font-serif text-lg font-bold tracking-[0.16em] text-brass-200">開始挑戰</span>
+        <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-black/40 border border-brass-300/65 text-brass-200">
+          05:00
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VICTORY / GAME MASTER VERIFICATION OVERLAY
+       ===================================================================== -->
+  <div id="victoryModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-pine-950/88 backdrop-blur-sm">
+    <div class="workshop-modal relative w-full max-w-sm rounded-2xl p-6 text-center space-y-4">
+      <span class="rivet rv-tl"></span>
+      <span class="rivet rv-tr"></span>
+      <span class="rivet rv-bl"></span>
+      <span class="rivet rv-br"></span>
+
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-brass-500/20 border border-brass-300 text-xs font-extrabold tracking-[0.2em] text-brass-200">
+        <span>✦ 逃 R1.2・結霜油泵 ✦</span>
+      </div>
+
+      <div class="space-y-1">
+        <h2 class="font-serif text-3xl font-black text-brass-200 tracking-widest">
+          通關成功
+        </h2>
+        <p class="font-mono text-xs sm:text-sm font-bold text-spirit-300 bg-pine-950/85 border border-spirit-500/50 rounded-lg py-1.5 px-3 inline-block">
+          火精靈共鳴達成：11 L（總重 20.5 kg）
+        </p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="bg-pine-950/85 border border-brass-500/35 rounded-xl py-2.5 px-2">
+          <div class="text-[11px] text-slate-400">用時</div>
+          <div id="statElapsed" class="font-mono text-lg font-extrabold text-brass-200 mt-0.5">00:00</div>
+        </div>
+        <div class="bg-pine-950/85 border border-brass-500/35 rounded-xl py-2.5 px-2">
+          <div class="text-[11px] text-slate-400">剩餘時間</div>
+          <div id="statRemaining" class="font-mono text-lg font-extrabold text-emerald-300 mt-0.5">05:00</div>
+        </div>
+        <div class="bg-pine-950/85 border border-brass-500/35 rounded-xl py-2.5 px-2">
+          <div class="text-[11px] text-slate-400">閥門次數</div>
+          <div id="statValvePulls" class="font-mono text-lg font-extrabold text-amber-100 mt-0.5">0</div>
+        </div>
+      </div>
+
+      <div class="rounded-xl py-3 px-4 bg-gradient-to-r from-emerald-950/90 via-emerald-900/75 to-emerald-950/90 border-2 border-emerald-400/75 shadow-lg">
+        <p class="font-serif text-sm sm:text-base font-bold tracking-wider text-emerald-100">
+          請向關主出示此畫面核實通關
+        </p>
+      </div>
+
+      <button id="btnVictoryReplay" type="button"
+        class="w-full py-2.5 px-4 rounded-xl bg-pine-850/85 border border-slate-700 text-xs font-semibold text-slate-400 hover:text-slate-200 transition">
+        再玩一次
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TIME-UP OVERLAY (Non-Punitive, Allows Viewing or GM Reset)
+       ===================================================================== -->
+  <div id="timeoutModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-pine-950/84 backdrop-blur-sm">
+    <div class="workshop-modal relative w-full max-w-xs rounded-2xl p-6 text-center space-y-4 border-spirit-500/70">
+      <div class="inline-flex items-center px-3 py-1 rounded-full bg-spirit-800/85 border border-spirit-400/60 font-mono text-xs font-bold tracking-widest text-rose-100">
+        00:00
+      </div>
+
+      <h2 class="font-serif text-2xl font-black text-rose-100 tracking-wider">
+        時間到
+      </h2>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        本次 5 分鐘挑戰已結束，逾時無懲罰。你可查看目前儀表或由關主重置。
+      </p>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="btnTimeoutInspect" type="button"
+          class="btn-empty py-3 rounded-xl text-xs font-bold text-frost-200">
+          查看儀表
+        </button>
+        <button id="btnTimeoutReset" type="button"
+          class="btn-ignite py-3 rounded-xl font-serif text-sm font-bold tracking-wider text-brass-200">
+          重新挑戰
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 《聖誕極地山村》遁逃構想・逃 R1.2《結霜油泵》
+     * -------------------------------------------------------------------------
+     * Strict Core Math:
+     *   - Empty Tank Tare : 4.0 kg
+     *   - Fuel Density    : 1.5 kg / L
+     *   - Capacity        : 0 L .. 16 L (4.0 kg .. 28.0 kg)
+     *   - Victory Target  : EXACTLY 11 L (20.5 kg)
+     *   - 灌注 (Feed)     : +4 L (clamped at 16 L; refuses if already 16 L)
+     *   - 抽回 (Drain)    : -2 L (clamped at 0 L; refuses if already 0 L)
+     *   - 分流 (Split)    : fuel = fuel / 2 (tare 4.0 kg untouched)
+     * =========================================================================
+     */
+    (function () {
+      'use strict';
+
+      const TARE_KG = 4.0;
+      const DENSITY = 1.5;
+      const MAX_FUEL = 16;
+      const TARGET_FUEL = 11;
+      const MAX_SCALE_KG = 30;
+      const TIME_LIMIT_MS = 5 * 60 * 1000;
+      const IGNITE_COOLDOWN_MS = 5000;
+
+      // ------------------------ Procedural Web Audio Synthesizer ------------------------
+      const Sound = {
+        ctx: null,
+        muted: false,
+
+        unlock() {
+          if (this.muted) return null;
+          try {
+            if (!this.ctx) {
+              const Ctx = window.AudioContext || window.webkitAudioContext;
+              if (Ctx) this.ctx = new Ctx();
+            }
+            if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+            return this.ctx;
+          } catch (_) {
+            return null;
+          }
+        },
+
+        noiseBuf(ctx, sec) {
+          const len = Math.max(1, Math.floor(ctx.sampleRate * sec));
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+          return buf;
+        },
+
+        // Brass valve clunk + rushing Fire Spirit liquid + fire crackle + soft scale tick
+        playFluidAction(type) {
+          const ctx = this.unlock();
+          if (!ctx) return;
+          try {
+            const now = ctx.currentTime;
+
+            // 1. Mechanical brass lever clunk
+            const clunk = ctx.createOscillator();
+            const cg = ctx.createGain();
+            clunk.type = 'triangle';
+            clunk.frequency.setValueAtTime(type === 'feed' ? 220 : (type === 'split' ? 320 : 185), now);
+            clunk.frequency.exponentialRampToValueAtTime(72, now + 0.065);
+            cg.gain.setValueAtTime(0.24, now);
+            cg.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+            clunk.connect(cg).connect(ctx.destination);
+            clunk.start(now);
+            clunk.stop(now + 0.08);
+
+            // 2. Flowing viscous liquid shimmer through glass conduit
+            const dur = type === 'empty' ? 0.45 : 0.34;
+            const noise = ctx.createBufferSource();
+            noise.buffer = this.noiseBuf(ctx, dur);
+            const bp = ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.Q.value = 2.6;
+            if (type === 'feed') {
+              bp.frequency.setValueAtTime(340, now + 0.02);
+              bp.frequency.exponentialRampToValueAtTime(1120, now + dur);
+            } else if (type === 'split') {
+              bp.frequency.setValueAtTime(980, now + 0.02);
+              bp.frequency.exponentialRampToValueAtTime(420, now + dur);
+            } else {
+              bp.frequency.setValueAtTime(1050, now + 0.02);
+              bp.frequency.exponentialRampToValueAtTime(240, now + dur);
+            }
+            const ng = ctx.createGain();
+            ng.gain.setValueAtTime(0.001, now);
+            ng.gain.linearRampToValueAtTime(0.22, now + 0.05);
+            ng.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            noise.connect(bp).connect(ng).connect(ctx.destination);
+            noise.start(now + 0.01);
+            noise.stop(now + dur + 0.02);
+
+            // 3. Subtle Fire Spirit bubble/crackle pops
+            for (let i = 0; i < 3; i++) {
+              const t = now + 0.06 + i * 0.075 + Math.random() * 0.02;
+              const pop = ctx.createOscillator();
+              const pg = ctx.createGain();
+              pop.type = 'sine';
+              pop.frequency.setValueAtTime(680 + Math.random() * 520, t);
+              pop.frequency.exponentialRampToValueAtTime(1350, t + 0.028);
+              pg.gain.setValueAtTime(0.065, t);
+              pg.gain.exponentialRampToValueAtTime(0.001, t + 0.032);
+              pop.connect(pg).connect(ctx.destination);
+              pop.start(t);
+              pop.stop(t + 0.036);
+            }
+
+            // 4. Soft mechanical scale needle settle tick
+            const tickT = now + 0.22;
+            const tick = ctx.createOscillator();
+            const tg = ctx.createGain();
+            tick.type = 'sine';
+            tick.frequency.setValueAtTime(920, tickT);
+            tick.frequency.exponentialRampToValueAtTime(380, tickT + 0.022);
+            tg.gain.setValueAtTime(0.07, tickT);
+            tg.gain.exponentialRampToValueAtTime(0.001, tickT + 0.026);
+            tick.connect(tg).connect(ctx.destination);
+            tick.start(tickT);
+            tick.stop(tickT + 0.03);
+          } catch (_) {}
+        },
+
+        playRefuse() {
+          const ctx = this.unlock();
+          if (!ctx) return;
+          try {
+            const now = ctx.currentTime;
+            [0, 0.07].forEach((off) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(150, now + off);
+              osc.frequency.exponentialRampToValueAtTime(84, now + off + 0.055);
+              g.gain.setValueAtTime(0.13, now + off);
+              g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.06);
+              osc.connect(g).connect(ctx.destination);
+              osc.start(now + off);
+              osc.stop(now + off + 0.065);
+            });
+          } catch (_) {}
+        },
+
+        playMisfire() {
+          const ctx = this.unlock();
+          if (!ctx) return;
+          try {
+            const now = ctx.currentTime;
+            [0, 0.11, 0.22].forEach((off, idx) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              const lp = ctx.createBiquadFilter();
+              lp.type = 'lowpass';
+              lp.frequency.value = 540;
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(165 - idx * 25, now + off);
+              osc.frequency.exponentialRampToValueAtTime(42, now + off + 0.09);
+              g.gain.setValueAtTime(0.22, now + off);
+              g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.095);
+              osc.connect(lp).connect(g).connect(ctx.destination);
+              osc.start(now + off);
+              osc.stop(now + off + 0.1);
+            });
+
+            const steam = ctx.createBufferSource();
+            steam.buffer = this.noiseBuf(ctx, 0.36);
+            const hp = ctx.createBiquadFilter();
+            hp.type = 'bandpass';
+            hp.frequency.setValueAtTime(950, now + 0.1);
+            hp.frequency.exponentialRampToValueAtTime(300, now + 0.44);
+            const sg = ctx.createGain();
+            sg.gain.setValueAtTime(0.18, now + 0.1);
+            sg.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+            steam.connect(hp).connect(sg).connect(ctx.destination);
+            steam.start(now + 0.1);
+            steam.stop(now + 0.46);
+          } catch (_) {}
+        },
+
+        playVictory() {
+          const ctx = this.unlock();
+          if (!ctx) return;
+          try {
+            const now = ctx.currentTime;
+            // Warm magical ignition whoosh
+            const whoosh = ctx.createBufferSource();
+            whoosh.buffer = this.noiseBuf(ctx, 0.5);
+            const lp = ctx.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(260, now);
+            lp.frequency.exponentialRampToValueAtTime(1800, now + 0.42);
+            const wg = ctx.createGain();
+            wg.gain.setValueAtTime(0.001, now);
+            wg.gain.linearRampToValueAtTime(0.2, now + 0.12);
+            wg.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+            whoosh.connect(lp).connect(wg).connect(ctx.destination);
+            whoosh.start(now);
+            whoosh.stop(now + 0.52);
+
+            // Triumphant Christmas brass/chime chord arpeggio
+            [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, idx) => {
+              const t = now + 0.16 + idx * 0.085;
+              const o1 = ctx.createOscillator();
+              const o2 = ctx.createOscillator();
+              const g = ctx.createGain();
+              const g2 = ctx.createGain();
+              o1.type = 'triangle';
+              o1.frequency.setValueAtTime(freq, t);
+              o2.type = 'sine';
+              o2.frequency.setValueAtTime(freq * 2, t);
+              g2.gain.value = 0.15;
+              g.gain.setValueAtTime(0.001, t);
+              g.gain.linearRampToValueAtTime(0.2, t + 0.02);
+              g.gain.exponentialRampToValueAtTime(0.0008, t + 0.82);
+              o1.connect(g);
+              o2.connect(g2).connect(g);
+              g.connect(ctx.destination);
+              o1.start(t);
+              o2.start(t);
+              o1.stop(t + 0.85);
+              o2.stop(t + 0.85);
+            });
+          } catch (_) {}
+        },
+
+        playClick() {
+          const ctx = this.unlock();
+          if (!ctx) return;
+          try {
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(480, now);
+            osc.frequency.exponentialRampToValueAtTime(260, now + 0.035);
+            g.gain.setValueAtTime(0.09, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.045);
+          } catch (_) {}
+        }
+      };
+
+      // ------------------------ Application State ------------------------
+      const state = {
+        phase: 'READY', // 'READY' | 'PLAYING' | 'VICTORY' | 'TIMEOUT'
+        fuelL: 0,
+        readings: [TARE_KG],
+        valvePulls: 0,
+        endTimestamp: 0,
+        remainingMs: TIME_LIMIT_MS,
+        timerRaf: null,
+        lastSec: 300,
+        cooldownEnd: 0,
+        cooldownTimer: null,
+        replayArmed: false,
+        replayTimer: null
+      };
+
+      // ------------------------ DOM Elements ------------------------
+      const dom = {
+        appShell: document.getElementById('appShell'),
+        consolePanel: document.getElementById('consolePanel'),
+        machineStage: document.getElementById('machineStage'),
+        fluidCanvas: document.getElementById('fluidCanvas'),
+        misfireFlash: document.getElementById('misfireFlash'),
+
+        timerDisplay: document.getElementById('timerDisplay'),
+        btnMute: document.getElementById('btnMute'),
+        iconSoundOn: document.getElementById('iconSoundOn'),
+        iconSoundOff: document.getElementById('iconSoundOff'),
+
+        scaleTicksLayer: document.getElementById('scaleTicksLayer'),
+        scaleNeedleGroup: document.getElementById('scaleNeedleGroup'),
+        weightReadout: document.getElementById('weightReadout'),
+        readingsTape: document.getElementById('readingsTape'),
+        statusLamp: document.getElementById('statusLamp'),
+        statusText: document.getElementById('statusText'),
+
+        btnValveFeed: document.getElementById('btnValveFeed'),
+        btnValveDrain: document.getElementById('btnValveDrain'),
+        btnValveSplit: document.getElementById('btnValveSplit'),
+        btnEmpty: document.getElementById('btnEmpty'),
+        btnIgnite: document.getElementById('btnIgnite'),
+        igniteIcon: document.getElementById('igniteIcon'),
+        igniteLabel: document.getElementById('igniteLabel'),
+
+        startModal: document.getElementById('startModal'),
+        btnStartGame: document.getElementById('btnStartGame'),
+        victoryModal: document.getElementById('victoryModal'),
+        statElapsed: document.getElementById('statElapsed'),
+        statRemaining: document.getElementById('statRemaining'),
+        statValvePulls: document.getElementById('statValvePulls'),
+        btnVictoryReplay: document.getElementById('btnVictoryReplay'),
+        timeoutModal: document.getElementById('timeoutModal'),
+        btnTimeoutInspect: document.getElementById('btnTimeoutInspect'),
+        btnTimeoutReset: document.getElementById('btnTimeoutReset')
+      };
+
+      // ------------------------ Helpers ------------------------
+      function getTotalWeightKg() {
+        return TARE_KG + state.fuelL * DENSITY;
+      }
+
+      function formatWeight(kg) {
+        const r = Math.round(kg * 100) / 100;
+        if (Math.abs(r * 10 - Math.round(r * 10)) < 1e-6) return r.toFixed(1);
+        return r.toFixed(2);
+      }
+
+      function formatClock(ms) {
+        const sec = Math.max(0, Math.ceil(ms / 1000));
+        return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+      }
+
+      function triggerAnim(el, cls) {
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+      }
+
+      function vibrate(p) {
+        try { if (navigator.vibrate) navigator.vibrate(p); } catch (_) {}
+      }
+
+      function setStatus(msg, tone = 'info') {
+        dom.statusText.textContent = msg;
+        const map = {
+          info: 'bg-frost-300 shadow-[0_0_8px_rgba(148,214,255,0.85)]',
+          fire: 'bg-spirit-400 shadow-[0_0_10px_rgba(255,79,79,0.95)]',
+          brass: 'bg-brass-300 shadow-[0_0_8px_rgba(224,190,111,0.85)]',
+          warn: 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]',
+          error: 'bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.95)]'
+        };
+        dom.statusLamp.className = `w-2 h-2 rounded-full shrink-0 ${map[tone] || map.info}`;
+      }
+
+      // ------------------------ Build Circular Mechanical Scale Ticks (0–30 kg across 240°) ------------------------
+      function buildScaleDial() {
+        const ns = 'http://www.w3.org/2000/svg';
+        const cx = 288, cy = 96, rOut = 51;
+        dom.scaleTicksLayer.innerHTML = '';
+
+        for (let kg = 0; kg <= MAX_SCALE_KG; kg++) {
+          const isMajor = kg % 5 === 0;
+          const deg = -120 + (kg / MAX_SCALE_KG) * 240;
+          const rad = (deg * Math.PI) / 180;
+          const sin = Math.sin(rad), cos = Math.cos(rad);
+
+          const rIn = isMajor ? rOut - 8.5 : rOut - 4.5;
+          const line = document.createElementNS(ns, 'line');
+          line.setAttribute('x1', (cx + rOut * sin).toFixed(2));
+          line.setAttribute('y1', (cy - rOut * cos).toFixed(2));
+          line.setAttribute('x2', (cx + rIn * sin).toFixed(2));
+          line.setAttribute('y2', (cy - rIn * cos).toFixed(2));
+          line.setAttribute('stroke', isMajor ? '#e0be6f' : 'rgba(148,214,255,0.45)');
+          line.setAttribute('stroke-width', isMajor ? '1.8' : '0.9');
+          line.setAttribute('stroke-linecap', 'round');
+          dom.scaleTicksLayer.appendChild(line);
+
+          if (isMajor) {
+            const rLbl = rOut - 16.5;
+            const txt = document.createElementNS(ns, 'text');
+            txt.setAttribute('x', (cx + rLbl * sin).toFixed(2));
+            txt.setAttribute('y', (cy - rLbl * cos + 3).toFixed(2));
+            txt.setAttribute('text-anchor', 'middle');
+            txt.setAttribute('fill', '#f5e1a8');
+            txt.setAttribute('font-size', '8.2');
+            txt.setAttribute('font-family', 'Inter, sans-serif');
+            txt.setAttribute('font-weight', '700');
+            txt.textContent = String(kg);
+            dom.scaleTicksLayer.appendChild(txt);
+          }
+        }
+      }
+
+      // ------------------------ Update Scale & Paper Tape ------------------------
+      function updateScaleUI(record = false) {
+        const kg = getTotalWeightKg();
+        const clamped = Math.max(0, Math.min(MAX_SCALE_KG, kg));
+        const deg = -120 + (clamped / MAX_SCALE_KG) * 240;
+
+        dom.scaleNeedleGroup.style.transform = `rotate(${deg.toFixed(2)}deg)`;
+        dom.weightReadout.textContent = formatWeight(kg);
+
+        if (record) {
+          state.readings.push(kg);
+          if (state.readings.length > 5) state.readings.shift();
+        }
+        dom.readingsTape.textContent = `${state.readings.map((v) => formatWeight(v)).join(' → ')} kg`;
+      }
+
+      // ------------------------ Living Fire Spirit & Flowing Crimson Liquid Canvas Engine ------------------------
+      // Exact Bezier curve evaluators matching the SVG viewBox (360 x 210)
+      function cubicPt(p0, p1, p2, p3, t) {
+        const u = 1 - t;
+        return {
+          x: u*u*u*p0.x + 3*u*u*t*p1.x + 3*u*t*t*p2.x + t*t*t*p3.x,
+          y: u*u*u*p0.y + 3*u*u*t*p1.y + 3*u*t*t*p2.y + t*t*t*p3.y
+        };
+      }
+      function quadPt(p0, p1, p2, t) {
+        const u = 1 - t;
+        return {
+          x: u*u*p0.x + 2*u*t*p1.x + t*t*p2.x,
+          y: u*u*p0.y + 2*u*t*p1.y + t*t*p2.y
+        };
+      }
+
+      const PIPE_FEED = (t) => cubicPt({x:44,y:68}, {x:44,y:24}, {x:146,y:14}, {x:146,y:38}, t);
+      const PIPE_RETURN = (t) => cubicPt({x:120,y:168}, {x:92,y:184}, {x:44,y:176}, {x:44,y:148}, t);
+      const PIPE_SPLIT_STEM = (t) => quadPt({x:172,y:168}, {x:188,y:176}, {x:198,y:178}, t);
+      const PIPE_SPLIT_UP = (t) => quadPt({x:198,y:178}, {x:212,y:164}, {x:224,y:156}, t);
+      const PIPE_SPLIT_DOWN = (t) => quadPt({x:198,y:178}, {x:212,y:190}, {x:226,y:196}, t);
+
+      const FluidFX = {
+        ctx: null,
+        streams: [],      // Active glowing crimson liquid surges in glass pipes
+        smokePuffs: [],   // Misfire smoke puffs
+        idleSparks: [],   // Tiny trapped red sparks drifting in the feed pipe
+        reservoirSprites: [], // Continuously alive Fire Spirit sprites in the source reservoir
+        tankWisps: [],    // Living Fire Spirit wisps swirling behind the frosted tank (when fuel > 0)
+        tankAuraAlpha: 0, // Smoothly interpolated aura opacity (0 at 0L, 1 at >0L; NEVER scales with exact liter height!)
+
+        init() {
+          this.ctx = dom.fluidCanvas.getContext('2d');
+          this.resize();
+          window.addEventListener('resize', () => this.resize());
+
+          // Idle sparks in top feed conduit
+          for (let i = 0; i < 6; i++) {
+            this.idleSparks.push({ t: Math.random(), speed: 0.002 + Math.random() * 0.0025, r: 1 + Math.random() * 1.2 });
+          }
+
+          // Source Reservoir living flame sprites (22..66, 72..144)
+          for (let i = 0; i < 9; i++) {
+            this.reservoirSprites.push({
+              x: 30 + Math.random() * 28,
+              y: 84 + Math.random() * 52,
+              phase: Math.random() * Math.PI * 2,
+              speed: 0.025 + Math.random() * 0.025,
+              r: 2 + Math.random() * 2.4
+            });
+          }
+
+          // Frosted Tank Fire Spirit wisps (116..176, 52..158 — distributed uniformly across entire chamber!)
+          for (let i = 0; i < 14; i++) {
+            this.tankWisps.push({
+              x: 118 + Math.random() * 56,
+              y: 56 + Math.random() * 98,
+              vx: (Math.random() - 0.5) * 0.45,
+              vy: (Math.random() - 0.5) * 0.45,
+              phase: Math.random() * Math.PI * 2,
+              r: 2.2 + Math.random() * 3.2
+            });
+          }
+
+          requestAnimationFrame((ts) => this.loop(ts));
+        },
+
+        resize() {
+          const rect = dom.machineStage.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          dom.fluidCanvas.width = Math.round(rect.width * dpr);
+          dom.fluidCanvas.height = Math.round(rect.height * dpr);
+        },
+
+        triggerFlow(kind) {
+          const now = performance.now();
+          if (kind === 'feed') {
+            this.streams.push({ kind: 'feed', start: now, dur: 620 });
+          } else if (kind === 'drain' || kind === 'empty') {
+            this.streams.push({ kind, start: now, dur: kind === 'empty' ? 760 : 580 });
+          } else if (kind === 'split') {
+            this.streams.push({ kind: 'split', start: now, dur: 660 });
+          }
+        },
+
+        triggerSmoke() {
+          for (let i = 0; i < 14; i++) {
+            this.smokePuffs.push({
+              x: 146 + (Math.random() - 0.5) * 32,
+              y: 44 + (Math.random() - 0.5) * 14,
+              vx: (Math.random() - 0.5) * 0.9,
+              vy: -0.6 - Math.random() * 0.9,
+              r: 6 + Math.random() * 8,
+              alpha: 0.72
+            });
+          }
+        },
+
+        drawStreamAlongCurve(ctx, curveFn, progress, width) {
+          const head = Math.min(1, progress * 1.45);
+          const tail = Math.max(0, (progress - 0.25) * 1.38);
+          if (head <= tail) return;
+
+          const steps = 22;
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          // Outer crimson molten glow
+          ctx.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const t = tail + (head - tail) * (i / steps);
+            const pt = curveFn(t);
+            if (i === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          }
+          ctx.shadowColor = '#ff2e4c';
+          ctx.shadowBlur = 10;
+          ctx.strokeStyle = '#df233c';
+          ctx.lineWidth = width;
+          ctx.stroke();
+
+          // Inner incandescent amber core
+          ctx.shadowBlur = 4;
+          ctx.strokeStyle = '#ffae5c';
+          ctx.lineWidth = width * 0.44;
+          ctx.stroke();
+
+          // Sparkling fiery bubbles riding inside the liquid stream
+          ctx.shadowBlur = 0;
+          for (let b = 0; b < 5; b++) {
+            const bt = tail + (head - tail) * ((b + 0.35) / 5);
+            const bp = curveFn(bt);
+            ctx.fillStyle = '#fff1c9';
+            ctx.beginPath();
+            ctx.arc(bp.x + Math.sin(progress * 20 + b) * 1.2, bp.y + Math.cos(progress * 20 + b) * 1.2, 1.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        },
+
+        loop(now) {
+          const canvas = dom.fluidCanvas;
+          const ctx = this.ctx;
+          if (!ctx || !canvas.width) {
+            requestAnimationFrame((ts) => this.loop(ts));
+            return;
+          }
+
+          ctx.save();
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.scale(canvas.width / 360, canvas.height / 210);
+
+          const tSec = now * 0.001;
+
+          // ===== 1. SOURCE RESERVOIR (火精靈原液儲罐: x=24..64, y=73..141) =====
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(24, 73, 40, 68, 12);
+          ctx.clip();
+
+          // Swirling glowing crimson liquid filling reservoir
+          const resGrad = ctx.createLinearGradient(24, 73, 24, 141);
+          resGrad.addColorStop(0, '#ff4d4d');
+          resGrad.addColorStop(0.45, '#df233c');
+          resGrad.addColorStop(1, '#6b0a19');
+          ctx.fillStyle = resGrad;
+          ctx.fillRect(24, 80 + Math.sin(tSec * 2.2) * 2.5, 40, 64);
+
+          // Living tiny flame sprites dancing in reservoir
+          for (const sp of this.reservoirSprites) {
+            sp.phase += sp.speed;
+            const sx = sp.x + Math.sin(sp.phase) * 4.5;
+            const sy = sp.y + Math.cos(sp.phase * 1.3) * 4;
+            const glow = ctx.createRadialGradient(sx, sy, 0, sx, sy, sp.r * 2.4);
+            glow.addColorStop(0, 'rgba(255, 240, 185, 0.95)');
+            glow.addColorStop(0.5, 'rgba(255, 125, 65, 0.55)');
+            glow.addColorStop(1, 'rgba(223, 35, 60, 0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(sx, sy, sp.r * 2.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+
+          // ===== 2. IDLE SPARKS IN TOP FEED CONDUIT =====
+          for (const sp of this.idleSparks) {
+            sp.t = (sp.t + sp.speed) % 1;
+            const pt = PIPE_FEED(sp.t);
+            ctx.fillStyle = 'rgba(255, 130, 90, 0.65)';
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, sp.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // ===== 3. ACTIVE FLOWING CRIMSON LIQUID STREAMS =====
+          for (let i = this.streams.length - 1; i >= 0; i--) {
+            const st = this.streams[i];
+            const p = (now - st.start) / st.dur;
+            if (p >= 1) {
+              this.streams.splice(i, 1);
+              continue;
+            }
+            if (st.kind === 'feed') {
+              this.drawStreamAlongCurve(ctx, PIPE_FEED, p, 6.2);
+            } else if (st.kind === 'drain' || st.kind === 'empty') {
+              this.drawStreamAlongCurve(ctx, PIPE_RETURN, p, st.kind === 'empty' ? 6.2 : 5.4);
+            } else if (st.kind === 'split') {
+              // First half: stem from tank to Y-junction; Second half: dual branches!
+              const stemP = Math.min(1, p * 1.6);
+              this.drawStreamAlongCurve(ctx, PIPE_SPLIT_STEM, stemP, 5.6);
+              if (p > 0.25) {
+                const brP = Math.min(1, (p - 0.25) / 0.75);
+                this.drawStreamAlongCurve(ctx, PIPE_SPLIT_UP, brP, 4.4);
+                this.drawStreamAlongCurve(ctx, PIPE_SPLIT_DOWN, brP, 4.4);
+              }
+            }
+          }
+
+          // ===== 4. FROSTED TANK INTERIOR (STRICTLY BLIND — UNIFORM AURA + LIVING WISPS ONLY!) =====
+          const targetAlpha = state.fuelL > 1e-6 ? 1 : 0;
+          this.tankAuraAlpha += (targetAlpha - this.tankAuraAlpha) * 0.08;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(114, 46, 64, 118, 6);
+          ctx.clip();
+
+          // Cold icy blue base when empty
+          const coldGrad = ctx.createLinearGradient(114, 46, 178, 164);
+          coldGrad.addColorStop(0, 'rgba(72, 138, 178, 0.32)');
+          coldGrad.addColorStop(1, 'rgba(26, 56, 78, 0.42)');
+          ctx.fillStyle = coldGrad;
+          ctx.fillRect(114, 46, 64, 118);
+
+          if (this.tankAuraAlpha > 0.01) {
+            // Diffused uniform breathing Fire Spirit crimson-amber glow (NO height line!)
+            const breathe = 0.84 + 0.16 * Math.sin(tSec * 2.6);
+            const aura = ctx.createRadialGradient(146, 105, 8, 146, 105, 68);
+            aura.addColorStop(0, `rgba(255, 118, 68, ${(0.72 * this.tankAuraAlpha * breathe).toFixed(3)})`);
+            aura.addColorStop(0.55, `rgba(223, 35, 60, ${(0.56 * this.tankAuraAlpha * breathe).toFixed(3)})`);
+            aura.addColorStop(1, `rgba(110, 12, 28, ${(0.34 * this.tankAuraAlpha * breathe).toFixed(3)})`);
+            ctx.fillStyle = aura;
+            ctx.fillRect(114, 46, 64, 118);
+
+            // Living Fire Spirit wisps swirling softly across the entire chamber
+            for (const w of this.tankWisps) {
+              w.phase += 0.035;
+              w.x += w.vx + Math.sin(w.phase) * 0.35;
+              w.y += w.vy + Math.cos(w.phase * 0.9) * 0.35;
+              if (w.x < 118) w.x = 174;
+              if (w.x > 174) w.x = 118;
+              if (w.y < 52) w.y = 156;
+              if (w.y > 156) w.y = 52;
+
+              const wg = ctx.createRadialGradient(w.x, w.y, 0, w.x, w.y, w.r * 2.8);
+              wg.addColorStop(0, `rgba(255, 242, 196, ${(0.88 * this.tankAuraAlpha).toFixed(3)})`);
+              wg.addColorStop(0.45, `rgba(255, 120, 60, ${(0.52 * this.tankAuraAlpha).toFixed(3)})`);
+              wg.addColorStop(1, 'rgba(223, 35, 60, 0)');
+              ctx.fillStyle = wg;
+              ctx.beginPath();
+              ctx.arc(w.x, w.y, w.r * 2.8, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.restore();
+
+          // ===== 5. MISFIRE SMOKE PUFFS =====
+          for (let i = this.smokePuffs.length - 1; i >= 0; i--) {
+            const sm = this.smokePuffs[i];
+            sm.x += sm.vx;
+            sm.y += sm.vy;
+            sm.r += 0.28;
+            sm.alpha -= 0.018;
+            if (sm.alpha <= 0) {
+              this.smokePuffs.splice(i, 1);
+              continue;
+            }
+            ctx.fillStyle = `rgba(180, 190, 195, ${sm.alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(sm.x, sm.y, sm.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.restore();
+          requestAnimationFrame((ts) => this.loop(ts));
+        }
+      };
+
+      // ------------------------ Valve & Control Handlers ------------------------
+      function handleFeed() {
+        if (state.phase !== 'PLAYING') return;
+        if (state.fuelL >= MAX_FUEL - 1e-6) {
+          Sound.playRefuse();
+          vibrate([20, 28, 20]);
+          triggerAnim(dom.btnValveFeed, 'anim-shudder');
+          triggerAnim(dom.machineStage, 'anim-shudder');
+          setStatus('油箱已達上限，無法再灌注', 'warn');
+          return;
+        }
+        state.fuelL = Math.min(MAX_FUEL, Math.round((state.fuelL + 4) * 10000) / 10000);
+        state.valvePulls += 1;
+        Sound.playFluidAction('feed');
+        vibrate(12);
+        FluidFX.triggerFlow('feed');
+        updateScaleUI(true);
+        setStatus('火精靈溶液經灌注管湧入油箱 — 磅針上升', 'fire');
+      }
+
+      function handleDrain() {
+        if (state.phase !== 'PLAYING') return;
+        if (state.fuelL <= 1e-6) {
+          Sound.playRefuse();
+          vibrate([18, 24, 18]);
+          triggerAnim(dom.btnValveDrain, 'anim-shudder');
+          setStatus('油箱已空，無法再抽回', 'warn');
+          return;
+        }
+        state.fuelL = Math.max(0, Math.round((state.fuelL - 2) * 10000) / 10000);
+        state.valvePulls += 1;
+        Sound.playFluidAction('drain');
+        vibrate(12);
+        FluidFX.triggerFlow('drain');
+        updateScaleUI(true);
+        setStatus('火精靈溶液經抽回管回流 — 磅針回落', 'info');
+      }
+
+      function handleSplit() {
+        if (state.phase !== 'PLAYING') return;
+        if (state.fuelL <= 1e-6) {
+          Sound.playRefuse();
+          vibrate(16);
+          triggerAnim(dom.btnValveSplit, 'anim-shudder');
+          setStatus('油箱已空，無法分流', 'warn');
+          return;
+        }
+        state.fuelL = Math.round((state.fuelL / 2) * 10000) / 10000;
+        state.valvePulls += 1;
+        Sound.playFluidAction('split');
+        vibrate(12);
+        FluidFX.triggerFlow('split');
+        updateScaleUI(true);
+        setStatus('火精靈溶液經 Y 型分流歧管分流排出', 'brass');
+      }
+
+      function handleEmptyTank() {
+        if (state.phase !== 'PLAYING') return;
+        const hadFuel = state.fuelL > 1e-6;
+        state.fuelL = 0;
+        state.readings = [TARE_KG];
+        if (hadFuel) {
+          Sound.playFluidAction('empty');
+          vibrate(16);
+          FluidFX.triggerFlow('empty');
+        } else {
+          Sound.playClick();
+        }
+        updateScaleUI(false);
+        setStatus('油箱已徹底排空（倒數計時繼續）', 'info');
+      }
+
+      // ------------------------ Ignition Test & 5s Cooldown ------------------------
+      function clearCooldown() {
+        if (state.cooldownTimer) {
+          clearInterval(state.cooldownTimer);
+          state.cooldownTimer = null;
+        }
+        state.cooldownEnd = 0;
+        dom.btnIgnite.disabled = false;
+        dom.igniteIcon.classList.remove('hidden');
+        dom.igniteLabel.textContent = '點火測試';
+      }
+
+      function startCooldown() {
+        clearCooldown();
+        state.cooldownEnd = Date.now() + IGNITE_COOLDOWN_MS;
+        dom.btnIgnite.disabled = true;
+        dom.igniteIcon.classList.add('hidden');
+
+        const tick = () => {
+          const left = state.cooldownEnd - Date.now();
+          if (left <= 0 || state.phase !== 'PLAYING') {
+            clearCooldown();
+            return;
+          }
+          dom.igniteLabel.textContent = `冷卻中 ${Math.ceil(left / 1000)}s`;
+        };
+        tick();
+        state.cooldownTimer = setInterval(tick, 120);
+      }
+
+      function handleIgnite() {
+        if (state.phase !== 'PLAYING' || dom.btnIgnite.disabled) return;
+
+        if (state.fuelL <= 1e-6) {
+          Sound.playRefuse();
+          vibrate(15);
+          triggerAnim(dom.btnIgnite, 'anim-shudder');
+          setStatus('油箱內無火精靈燃料，無法點火', 'warn');
+          return;
+        }
+
+        // Exact Victory Check: 11 L (20.5 kg)
+        if (Math.abs(state.fuelL - TARGET_FUEL) < 1e-6) {
+          triggerVictory();
+          return;
+        }
+
+        // Strictly non-directional misfire feedback + 5s cooldown on Ignition ONLY
+        Sound.playMisfire();
+        vibrate([38, 28, 48]);
+        FluidFX.triggerSmoke();
+        triggerAnim(dom.appShell, 'anim-shake');
+        dom.misfireFlash.classList.add('active');
+        setTimeout(() => dom.misfireFlash.classList.remove('active'), 250);
+
+        setStatus('點火失敗：火精靈共鳴失衡，引擎未能穩定啟動', 'error');
+        startCooldown();
+      }
+
+      // ------------------------ Countdown Timer ------------------------
+      function stopTimer() {
+        if (state.timerRaf) {
+          cancelAnimationFrame(state.timerRaf);
+          state.timerRaf = null;
+        }
+      }
+
+      function updateTimerUI(ms) {
+        dom.timerDisplay.textContent = formatClock(ms);
+        dom.timerDisplay.classList.toggle('timer-urgent', ms < 60000);
+      }
+
+      function startTimer() {
+        stopTimer();
+        state.remainingMs = TIME_LIMIT_MS;
+        state.endTimestamp = Date.now() + TIME_LIMIT_MS;
+        state.lastSec = 300;
+        updateTimerUI(TIME_LIMIT_MS);
+
+        const loop = () => {
+          if (state.phase !== 'PLAYING') return;
+          const rem = Math.max(0, state.endTimestamp - Date.now());
+          state.remainingMs = rem;
+          const sec = Math.ceil(rem / 1000);
+          if (sec !== state.lastSec) {
+            state.lastSec = sec;
+            updateTimerUI(rem);
+          }
+          if (rem <= 0) {
+            triggerTimeout();
+            return;
+          }
+          state.timerRaf = requestAnimationFrame(loop);
+        };
+        state.timerRaf = requestAnimationFrame(loop);
+      }
+
+      // ------------------------ Victory, Timeout & Restart ------------------------
+      function resetReplayBtn() {
+        state.replayArmed = false;
+        if (state.replayTimer) {
+          clearTimeout(state.replayTimer);
+          state.replayTimer = null;
+        }
+        dom.btnVictoryReplay.textContent = '再玩一次';
+        dom.btnVictoryReplay.className = 'w-full py-2.5 px-4 rounded-xl bg-pine-850/85 border border-slate-700 text-xs font-semibold text-slate-400 hover:text-slate-200 transition';
+      }
+
+      function triggerVictory() {
+        state.phase = 'VICTORY';
+        stopTimer();
+        clearCooldown();
+
+        const rem = Math.max(0, state.remainingMs);
+        const elapsed = TIME_LIMIT_MS - rem;
+
+        Sound.playVictory();
+        vibrate([30, 40, 80]);
+        spawnVictoryBurst();
+        setStatus('點火成功！火精靈共鳴穩定，雪橇引擎啟動', 'brass');
+
+        dom.statElapsed.textContent = formatClock(elapsed);
+        dom.statRemaining.textContent = formatClock(rem);
+        dom.statValvePulls.textContent = String(state.valvePulls);
+        resetReplayBtn();
+
+        setTimeout(() => dom.victoryModal.classList.remove('hidden'), 440);
+      }
+
+      function triggerTimeout() {
+        state.phase = 'TIMEOUT';
+        stopTimer();
+        clearCooldown();
+        Sound.playMisfire();
+        vibrate([60, 40, 60]);
+        setStatus('時間到 — 挑戰結束', 'error');
+        dom.timeoutModal.classList.remove('hidden');
+      }
+
+      function startFreshRun() {
+        Sound.unlock();
+        Sound.playClick();
+        stopTimer();
+        clearCooldown();
+        resetReplayBtn();
+
+        state.fuelL = 0;
+        state.readings = [TARE_KG];
+        state.valvePulls = 0;
+        state.phase = 'PLAYING';
+
+        dom.startModal.classList.add('hidden');
+        dom.victoryModal.classList.add('hidden');
+        dom.timeoutModal.classList.add('hidden');
+
+        updateScaleUI(false);
+        setStatus('儀表就緒 — 拉動黃銅閥門觀察火精靈溶液與磅秤變化', 'info');
+        startTimer();
+      }
+
+      // ------------------------ Victory Crimson-Gold Burst & Background Snow ------------------------
+      function spawnVictoryBurst() {
+        const c = document.getElementById('burstCanvas');
+        const ctx = c.getContext('2d');
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+        const cx = c.width * 0.5, cy = c.height * 0.42;
+
+        const pts = Array.from({ length: 82 }, () => {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 2.4 + Math.random() * 6.5;
+          return {
+            x: cx, y: cy,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp - 2.2,
+            r: 2 + Math.random() * 4,
+            alpha: 1,
+            decay: 0.013 + Math.random() * 0.015,
+            col: Math.random() > 0.45 ? '#f5e1a8' : (Math.random() > 0.4 ? '#ff4f4f' : '#ffae5c')
+          };
+        });
+
+        function step() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          let alive = false;
+          for (const p of pts) {
+            if (p.alpha <= 0) continue;
+            alive = true;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.11;
+            p.alpha -= p.decay;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.col;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+          if (alive) requestAnimationFrame(step);
+          else ctx.clearRect(0, 0, c.width, c.height);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function initBgSnow() {
+        const c = document.getElementById('bgSnowCanvas');
+        const ctx = c.getContext('2d');
+        let flakes = [];
+
+        function resize() {
+          c.width = window.innerWidth;
+          c.height = window.innerHeight;
+          const n = Math.min(56, Math.max(24, Math.floor((c.width * c.height) / 16000)));
+          flakes = Array.from({ length: n }, () => ({
+            x: Math.random() * c.width,
+            y: Math.random() * c.height,
+            r: 0.8 + Math.random() * 1.8,
+            vy: 0.3 + Math.random() * 0.65,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.15 + Math.random() * 0.38,
+            tint: Math.random() > 0.3 ? '216, 241, 255' : '255, 165, 110'
+          }));
+        }
+
+        function anim() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          for (const f of flakes) {
+            f.phase += 0.015;
+            f.y += f.vy;
+            f.x += Math.sin(f.phase) * 0.25;
+            if (f.y > c.height + 4) { f.y = -4; f.x = Math.random() * c.width; }
+            ctx.fillStyle = `rgba(${f.tint}, ${f.alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          requestAnimationFrame(anim);
+        }
+        resize();
+        window.addEventListener('resize', resize);
+        requestAnimationFrame(anim);
+      }
+
+      // ------------------------ Event Wiring & Boot ------------------------
+      function bindEvents() {
+        dom.btnStartGame.addEventListener('click', startFreshRun);
+        dom.btnTimeoutReset.addEventListener('click', startFreshRun);
+        dom.btnTimeoutInspect.addEventListener('click', () => {
+          Sound.playClick();
+          dom.timeoutModal.classList.add('hidden');
+        });
+
+        dom.btnValveFeed.addEventListener('click', handleFeed);
+        dom.btnValveDrain.addEventListener('click', handleDrain);
+        dom.btnValveSplit.addEventListener('click', handleSplit);
+        dom.btnEmpty.addEventListener('click', handleEmptyTank);
+        dom.btnIgnite.addEventListener('click', handleIgnite);
+
+        // Two-tap protection on Victory screen so players don't dismiss before GM checks
+        dom.btnVictoryReplay.addEventListener('click', () => {
+          if (!state.replayArmed) {
+            state.replayArmed = true;
+            Sound.playClick();
+            dom.btnVictoryReplay.textContent = '確定重玩？再按一次';
+            dom.btnVictoryReplay.className = 'w-full py-2.5 px-4 rounded-xl bg-spirit-800/90 border border-brass-400 text-xs font-bold text-brass-200 transition';
+            state.replayTimer = setTimeout(resetReplayBtn, 4000);
+          } else {
+            startFreshRun();
+          }
+        });
+
+        dom.btnMute.addEventListener('click', () => {
+          Sound.muted = !Sound.muted;
+          dom.iconSoundOn.classList.toggle('hidden', Sound.muted);
+          dom.iconSoundOff.classList.toggle('hidden', !Sound.muted);
+          if (!Sound.muted) Sound.playClick();
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        buildScaleDial();
+        initBgSnow();
+        FluidFX.init();
+        updateScaleUI(false);
+        bindEvents();
+      });
+    })();
+  </script>
+</body>
+</html>
