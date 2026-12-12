@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《極地山村》ISO/IEC 7810 ID-1 通用卡背設計＆雙面印刷生成器</title>
+  <style>
+    /* =========================================================================
+       《極地山村》Dark Christmas Pine-Green × Antique Gold Offline Studio
+       100% Self-Contained · Zero External CDNs, Fonts, Scripts, or Images
+       ========================================================================= */
+    :root {
+      --bg-root: #07130e;
+      --bg-panel: #0e221a;
+      --bg-panel-alt: #132c22;
+      --bg-input: #081711;
+      --border-soft: #1d4031;
+      --border-mid: #2b5a45;
+      --gold-100: #fff6d6;
+      --gold-200: #f5d98b;
+      --gold-300: #e8c76a;
+      --gold-400: #d4af37;
+      --gold-600: #9e7b2c;
+      --ivory: #faf5e8;
+      --text-muted: #a6c0b4;
+      --text-dim: #739485;
+      --ok: #34d399;
+      --danger: #fb7185;
+      --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", "Georgia", serif;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-root);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 90%, rgba(22, 74, 52, 0.25), transparent 45%),
+        radial-gradient(circle at 50% 40%, rgba(18, 48, 36, 0.35), transparent 65%);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: var(--font-mono); }
+    .hidden { display: none !important; }
+
+    /* Toast Notification Host (Replaces alert/confirm) */
+    #toastHost {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+      pointer-events: none;
+    }
+    .toast-item {
+      pointer-events: auto;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-mid);
+      background: rgba(10, 29, 22, 0.96);
+      color: var(--ivory);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast-item.success {
+      border-color: rgba(52, 211, 153, 0.72);
+      background: rgba(6, 46, 33, 0.97);
+      color: #d1fae5;
+    }
+    .toast-item.error {
+      border-color: rgba(251, 113, 133, 0.72);
+      background: rgba(68, 12, 26, 0.97);
+      color: #ffe4e6;
+    }
+
+    /* Sticky Header */
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 19, 14, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold-100) 0%, var(--gold-400) 55%, var(--gold-600) 100%);
+      color: #07130e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.28);
+    }
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--gold-200);
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .spec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-mid);
+      color: var(--gold-200);
+    }
+    .spec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--ok);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px 18px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .top-grid {
+      display: grid;
+      grid-template-columns: 350px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .top-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+    .panel.gold-ring {
+      border-color: rgba(212, 175, 55, 0.5);
+    }
+    .panel-head {
+      padding: 12px 16px;
+      background: rgba(19, 44, 34, 0.72);
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-200);
+    }
+    .panel-body {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Controls & Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-200);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .style-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .style-card-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-input);
+      color: var(--ivory);
+      transition: all 0.15s ease;
+    }
+    .style-card-btn:hover {
+      border-color: var(--border-mid);
+      background: #0b1d16;
+    }
+    .style-card-btn.active {
+      border-color: var(--gold-400);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(19, 44, 34, 0.92));
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.25);
+    }
+    .style-card-btn strong {
+      display: block;
+      font-size: 13px;
+      color: var(--gold-100);
+    }
+    .style-card-btn span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-input);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toggle-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--gold-400);
+      cursor: pointer;
+    }
+
+    .seg-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .seg-row-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .seg-btn {
+      padding: 7px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .seg-btn:hover {
+      border-color: var(--border-mid);
+      color: var(--ivory);
+    }
+    .seg-btn.active {
+      background: rgba(212, 175, 55, 0.22);
+      border-color: var(--gold-400);
+      color: var(--gold-100);
+    }
+
+    .btn-gold {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 246, 214, 0.55);
+      background: linear-gradient(135deg, #c29527 0%, #ecd078 100%);
+      color: #07130e;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.26);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-gold:active { transform: scale(0.985); }
+    .btn-gold:disabled { opacity: 0.6; cursor: wait; }
+
+    .btn-secondary {
+      padding: 9px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-mid);
+      background: var(--bg-panel-alt);
+      color: var(--ivory);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold-400);
+      background: #193b2d;
+    }
+
+    /* 3D Flip Live Preview Stage */
+    .stage-wrap {
+      padding: 20px 16px 18px;
+      background-color: #050e0a;
+      background-image:
+        linear-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .flip-scene {
+      width: 100%;
+      max-width: 560px;
+      perspective: 1400px;
+    }
+    .flip-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 85.60 / 53.98;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 0.85, 0.32, 1);
+    }
+    .flip-card.with-bleed {
+      aspect-ratio: 89.60 / 57.98;
+    }
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(212, 175, 55, 0.22);
+    }
+    .flip-face-front {
+      transform: rotateY(180deg);
+    }
+    .flip-face canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .stage-toolbar {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .front-picker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .front-picker span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Export Buttons Strip */
+    .export-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 820px) {
+      .export-strip { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* A4 Duplex Section */
+    .a4-grid {
+      display: grid;
+      grid-template-columns: 350px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .a4-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .range-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .range-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--gold-400);
+      cursor: pointer;
+    }
+    .margin-readout {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 10px;
+    }
+    .margin-readout strong {
+      color: var(--gold-200);
+      font-family: var(--font-mono);
+    }
+
+    .tip-box {
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      font-size: 12px;
+      color: var(--ivory);
+      line-height: 1.6;
+    }
+    .tip-box strong {
+      color: var(--gold-200);
+    }
+
+    .a4-preview-box {
+      padding: 16px;
+      background: #050e0a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    #a4PreviewCanvas {
+      display: block;
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+      border-radius: 6px;
+      background: #ffffff;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toastHost" aria-live="polite"></div>
+
+  <!-- Header -->
+  <header class="studio-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5 12 2"></polygon>
+          </svg>
+        </div>
+        <div>
+          <h1>《極地山村》ISO/IEC 7810 ID-1 通用卡背設計＆雙面印刷生成器</h1>
+          <p>松木深綠 × 復古鎏金素雅風格 ｜ 紅隊・藍隊・防偽檢測器一式兩用 ｜ 300 DPI 單卡與 A4 8 卡雙面出血拼版</p>
+        </div>
+      </div>
+      <span class="spec-pill"><span class="spec-dot"></span>85.60 × 53.98 mm · 1011 × 638 px (300 DPI)</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Top Studio: Style Controls + Interactive 3D Flip Live Preview -->
+    <section class="top-grid">
+
+      <!-- Left Controls -->
+      <aside class="panel">
+        <div class="panel-head">
+          <h2>🎨 通用卡背款式與細節</h2>
+          <span class="mono" style="font-size:11px;color:var(--text-muted);">一式兩用・零劇透</span>
+        </div>
+        <div class="panel-body">
+
+          <div>
+            <div class="section-label"><span>選擇卡背款式（全部素雅簡潔）</span></div>
+            <div class="style-list">
+              <button type="button" class="style-card-btn active" data-style="A">
+                <strong>款式 A：極星徽章＋極地山村（推薦預設）</strong>
+                <span>復古鎏金雙幼框、簡約角飾、中央八芒極星雙環徽章配燙金「極地山村」。</span>
+              </button>
+              <button type="button" class="style-card-btn" data-style="B">
+                <strong>款式 B：純極星徽章・180° 完全對稱</strong>
+                <span>零文字設計，純極簡八芒極星霜晶徽章，倒轉放檯面亦完全不洩露方向。</span>
+              </button>
+              <button type="button" class="style-card-btn" data-style="C">
+                <strong>款式 C：極致素雅燙金框</strong>
+                <span>最克制留白設計，只保留雙層復古鎏金細框、Art-Deco 角花與中央小金菱印記。</span>
+              </button>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <span>背景微暗紋（菱格亞麻紋）</span>
+            <input id="chkPattern" type="checkbox" checked />
+          </label>
+
+          <label class="toggle-row">
+            <span>顯示裁切安全線與 2mm 出血區</span>
+            <input id="chkBleedGuide" type="checkbox" />
+          </label>
+
+          <div style="border-top:1px solid var(--border-soft);padding-top:12px;font-size:11.5px;color:var(--text-muted);line-height:1.6;">
+            <strong style="color:var(--gold-200);">通用防穿幫設計原則：</strong><br />
+            卡背不設任何紅／藍陣營記號、不印「臨時村民證」或「檢測器」字樣、亦不設編號，確保所有卡牌反轉蓋於桌面時 100% 無法區分。
+          </div>
+
+        </div>
+      </aside>
+
+      <!-- Right Live Preview & 3D Flip -->
+      <div class="panel gold-ring">
+        <div class="panel-head">
+          <h2 id="previewTitle">👁️ 通用卡背即時預覽（款式 A：極星徽章＋極地山村）</h2>
+          <span id="previewDimBadge" class="mono" style="font-size:11.5px;color:var(--gold-200);">85.60 × 53.98 mm</span>
+        </div>
+
+        <div class="stage-wrap">
+          <div class="flip-scene">
+            <div id="flipCard" class="flip-card">
+              <div class="flip-face flip-face-back">
+                <canvas id="backPreviewCanvas"></canvas>
+              </div>
+              <div class="flip-face flip-face-front">
+                <canvas id="frontSchematicCanvas"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-toolbar">
+            <button id="btnFlip3D" type="button" class="btn-gold">🔄 3D 翻面檢視（對照正面）</button>
+            <div class="front-picker">
+              <span>對照正面：</span>
+              <button type="button" class="seg-btn active" data-front="red">紅隊村民證</button>
+              <button type="button" class="seg-btn" data-front="blue">藍隊村民證</button>
+              <button type="button" class="seg-btn" data-front="ver">防偽檢測器</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 One-Click 300 DPI Export Buttons -->
+        <div class="panel-body" style="border-top:1px solid var(--border-soft);">
+          <div class="export-strip">
+            <button id="btnDlSingle" type="button" class="btn-gold">⬇️ 下載單張卡背 PNG（300 DPI・1011×638 px）</button>
+            <button id="btnDlBleed" type="button" class="btn-secondary">⬇️ 下載單張帶 2mm 出血 PNG（300 DPI・1058×685 px）</button>
+            <button id="btnDlA4" type="button" class="btn-gold">🖨️ 下載 A4 8 卡雙面印刷拼版 PNG（300 DPI・2480×3508 px）</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Bottom Studio: A4 8-Card Duplex Alignment & Live Preview -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>🖨️ A4 8 卡雙面拼版預覽與對位微調（210 × 297 mm · 300 DPI）</h2>
+        <span class="mono" style="font-size:11.5px;color:var(--text-muted);">2 欄 × 4 列 · 嚴格水平及垂直居中對稱</span>
+      </div>
+
+      <div class="a4-grid">
+        <div class="panel-body">
+
+          <div class="range-group">
+            <div class="section-label">
+              <span>欄間距 X（左右兩欄卡距）</span>
+              <span id="valGapX" class="mono">8.0 mm</span>
+            </div>
+            <div class="range-row">
+              <input id="rangeGapX" type="range" min="0" max="16" step="0.5" value="8.0" />
+            </div>
+          </div>
+
+          <div class="range-group">
+            <div class="section-label">
+              <span>列間距 Y（上下四列卡距）</span>
+              <span id="valGapY" class="mono">6.0 mm</span>
+            </div>
+            <div class="range-row">
+              <input id="rangeGapY" type="range" min="0" max="16" step="0.5" value="6.0" />
+            </div>
+          </div>
+
+          <div>
+            <div class="section-label"><span>雙面容錯出血（防止雙面印製輕微偏移露白邊）</span></div>
+            <div class="seg-row-4">
+              <button type="button" class="seg-btn mono" data-bleed="0">0 mm</button>
+              <button type="button" class="seg-btn mono" data-bleed="1.5">1.5 mm</button>
+              <button type="button" class="seg-btn mono active" data-bleed="2.0">2.0 mm</button>
+              <button type="button" class="seg-btn mono" data-bleed="3.0">3.0 mm</button>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <span>顯示裁切角線與 50.0 mm 比例校準尺</span>
+            <input id="chkA4Marks" type="checkbox" checked />
+          </label>
+
+          <div class="margin-readout">
+            <div>左／右留白：<strong id="readMarginX">15.40 mm</strong></div>
+            <div>上／下留白：<strong id="readMarginY">31.54 mm</strong></div>
+            <div>內側實際出血：<strong id="readInnerBleed">2.00 mm</strong></div>
+            <div>外側實際出血：<strong id="readOuterBleed">2.00 mm</strong></div>
+          </div>
+
+          <div class="tip-box">
+            <strong>💡 雙面列印實用貼士（香港影印店／家用印表機）：</strong><br />
+            1. 列印設定務必揀選 <strong>「100% 實際大小（無縮放）」</strong> 及 <strong>「雙面列印：長邊翻轉（Long-Edge Binding）」</strong>。<br />
+            2. 建議卡背開啟 <strong>2.0 mm 出血</strong>，並將上方「顯示裁切角線」<strong>關閉</strong>，裁紙時只跟住<strong>正面嘅裁切角線</strong>落刀，就算印表機有 1 mm 雙面偏移都唔會露白邊、最齊整！
+          </div>
+
+        </div>
+
+        <div class="a4-preview-box">
+          <canvas id="a4PreviewCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * 《極地山村》ISO/IEC 7810 ID-1 通用卡背設計＆雙面印刷生成器
+     * 100% Offline Pure Vanilla JS · Exact 300 DPI Physical Geometry
+     * =========================================================================
+     */
+    (function () {
+      'use strict';
+
+      // Exact ISO/IEC 7810 ID-1 & A4 300 DPI constants
+      const DPI = 300;
+      const PX_PER_MM = DPI / 25.4;
+
+      const CARD_W_MM = 85.60;
+      const CARD_H_MM = 53.98;
+      const CARD_R_MM = 3.18;
+      const CARD_W_PX = 1011; // Math.round(85.60 * 300 / 25.4)
+      const CARD_H_PX = 638;  // Math.round(53.98 * 300 / 25.4)
+
+      const BLEED_SINGLE_MM = 2.0;
+      const CARD_BLEED_W_MM = CARD_W_MM + BLEED_SINGLE_MM * 2; // 89.60
+      const CARD_BLEED_H_MM = CARD_H_MM + BLEED_SINGLE_MM * 2; // 57.98
+      const CARD_BLEED_W_PX = 1058; // Math.round(89.60 * 300 / 25.4)
+      const CARD_BLEED_H_PX = 685;  // Math.round(57.98 * 300 / 25.4)
+
+      const A4_W_MM = 210.0;
+      const A4_H_MM = 297.0;
+      const A4_W_PX = 2480;
+      const A4_H_PX = 3508;
+
+      const STYLE_LABELS = {
+        A: '款式 A：極星徽章＋極地山村',
+        B: '款式 B：純極星徽章・180° 完全對稱',
+        C: '款式 C：極致素雅燙金框'
+      };
+
+      const state = {
+        style: 'A',
+        showPattern: true,
+        showBleedGuide: false,
+        flipped: false,
+        frontType: 'red',
+        gapX: 8.0,
+        gapY: 6.0,
+        a4Bleed: 2.0,
+        showA4Marks: true
+      };
+
+      const dom = {};
+
+      // ------------------------ Safe Cross-Browser Helpers ------------------------
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        const rad = Math.max(0, Math.min(r, w / 2, h / 2));
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.lineTo(x + w - rad, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+        ctx.lineTo(x + w, y + h - rad);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+        ctx.lineTo(x + rad, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+        ctx.lineTo(x, y + rad);
+        ctx.quadraticCurveTo(x, y, x + rad, y);
+        ctx.closePath();
+      }
+
+      function drawDiamond(ctx, cx, cy, rx, ry) {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - ry);
+        ctx.lineTo(cx + rx, cy);
+        ctx.lineTo(cx, cy + ry);
+        ctx.lineTo(cx - rx, cy);
+        ctx.closePath();
+      }
+
+      function strokeLine(ctx, x1, y1, x2, y2) {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      }
+
+      function showToast(msg, type) {
+        const el = document.createElement('div');
+        el.className = 'toast-item ' + (type || 'success');
+        el.textContent = msg;
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        dom.toastHost.appendChild(el);
+        requestAnimationFrame(() => {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        });
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-6px)';
+          setTimeout(() => el.remove(), 260);
+        }, 2800);
+      }
+
+      // ------------------------ Metallic Gold Gradient Helper ------------------------
+      function createGoldGrad(ctx, x1, y1, x2, y2) {
+        const g = ctx.createLinearGradient(x1, y1, x2, y2);
+        g.addColorStop(0.00, '#F5D98B');
+        g.addColorStop(0.35, '#D4AF37');
+        g.addColorStop(0.70, '#9E7B2C');
+        g.addColorStop(1.00, '#E8C76A');
+        return g;
+      }
+
+      // ------------------------ Minimalist Corner Flourish ------------------------
+      function drawArtDecoCorner(ctx, x, y, sx, sy) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(sx, sy);
+
+        ctx.strokeStyle = '#E8C76A';
+        ctx.lineWidth = 0.24;
+        ctx.beginPath();
+        ctx.moveTo(0, 4.8);
+        ctx.lineTo(0, 1.35);
+        ctx.quadraticCurveTo(0, 0, 1.35, 0);
+        ctx.lineTo(4.8, 0);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(245, 217, 139, 0.72)';
+        ctx.lineWidth = 0.16;
+        ctx.beginPath();
+        ctx.moveTo(0.85, 3.5);
+        ctx.lineTo(0.85, 0.85);
+        ctx.lineTo(3.5, 0.85);
+        ctx.stroke();
+
+        ctx.fillStyle = '#F5D98B';
+        drawDiamond(ctx, 1.65, 1.65, 0.52, 0.52);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // ------------------------ Geometric 8-Point Polar Star Emblem ------------------------
+      function drawPolarStarEmblem(ctx, cx, cy, outerR, withRings) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        const gold = createGoldGrad(ctx, -outerR, -outerR, outerR, outerR);
+
+        if (withRings) {
+          // Outer delicate ring
+          ctx.strokeStyle = gold;
+          ctx.lineWidth = 0.30;
+          ctx.beginPath();
+          ctx.arc(0, 0, outerR * 1.18, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Inner hairline ring
+          ctx.strokeStyle = 'rgba(245, 217, 139, 0.58)';
+          ctx.lineWidth = 0.14;
+          ctx.beginPath();
+          ctx.arc(0, 0, outerR * 1.04, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // 4 subtle cardinal diamond ticks on ring
+          ctx.fillStyle = '#F5D98B';
+          const tr = outerR * 1.18;
+          [[0, -tr], [tr, 0], [0, tr], [-tr, 0]].forEach(([dx, dy]) => {
+            drawDiamond(ctx, dx, dy, 0.42, 0.42);
+            ctx.fill();
+          });
+        }
+
+        // Secondary 4 diagonal rays (45°)
+        ctx.fillStyle = 'rgba(212, 175, 55, 0.78)';
+        for (let i = 0; i < 4; i++) {
+          ctx.save();
+          ctx.rotate((Math.PI / 4) + i * (Math.PI / 2));
+          ctx.beginPath();
+          ctx.moveTo(0, -outerR * 0.68);
+          ctx.lineTo(outerR * 0.14, 0);
+          ctx.lineTo(0, outerR * 0.68);
+          ctx.lineTo(-outerR * 0.14, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Primary 4 cardinal sharp rays (0° / 90°)
+        ctx.fillStyle = gold;
+        for (let i = 0; i < 4; i++) {
+          ctx.save();
+          ctx.rotate(i * (Math.PI / 2));
+          ctx.beginPath();
+          ctx.moveTo(0, -outerR);
+          ctx.lineTo(outerR * 0.20, -outerR * 0.20);
+          ctx.lineTo(0, 0);
+          ctx.lineTo(-outerR * 0.20, -outerR * 0.20);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Crisp center obsidian-gold jewel
+        ctx.fillStyle = '#07130e';
+        drawDiamond(ctx, 0, 0, outerR * 0.17, outerR * 0.17);
+        ctx.fill();
+        ctx.fillStyle = '#FFF6D6';
+        drawDiamond(ctx, 0, 0, outerR * 0.09, outerR * 0.09);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // CORE UNIVERSAL CARD BACK RENDERER (Supports arbitrary bleed on 4 sides)
+      // =========================================================================
+      function renderCardBack(canvas, opts) {
+        const bleedL = opts.bleedL != null ? opts.bleedL : (opts.bleed || 0);
+        const bleedR = opts.bleedR != null ? opts.bleedR : (opts.bleed || 0);
+        const bleedT = opts.bleedT != null ? opts.bleedT : (opts.bleed || 0);
+        const bleedB = opts.bleedB != null ? opts.bleedB : (opts.bleed || 0);
+
+        const totalWmm = CARD_W_MM + bleedL + bleedR;
+        const totalHmm = CARD_H_MM + bleedT + bleedB;
+
+        const W = opts.width || Math.round(totalWmm * PX_PER_MM);
+        const H = opts.height || Math.round(totalHmm * PX_PER_MM);
+
+        if (canvas.width !== W || canvas.height !== H) {
+          canvas.width = W;
+          canvas.height = H;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.scale(W / totalWmm, H / totalHmm);
+
+        // Clip rounded corners only when no bleed and clipRounded is true
+        if (opts.clipRounded && bleedL === 0 && bleedR === 0 && bleedT === 0 && bleedB === 0) {
+          drawRoundedRect(ctx, 0, 0, CARD_W_MM, CARD_H_MM, CARD_R_MM);
+          ctx.clip();
+        }
+
+        // Translate so (0, 0) is the exact top-left trim corner of 85.60 × 53.98 mm
+        ctx.translate(bleedL, bleedT);
+
+        // 1. Deep Pine-Green Gradient Background extending smoothly into bleed
+        const cx = CARD_W_MM / 2;
+        const cy = CARD_H_MM / 2;
+        const bgGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 56);
+        bgGrad.addColorStop(0.00, '#123024');
+        bgGrad.addColorStop(0.58, '#0A1D16');
+        bgGrad.addColorStop(1.00, '#050F0B');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(-bleedL - 0.5, -bleedT - 0.5, totalWmm + 1, totalHmm + 1);
+
+        // 2. Optional Subtle Geometric Diamond/Frost Lattice & Fine Linen Grain (~4-6% opacity)
+        if (opts.showPattern !== false) {
+          ctx.save();
+          // Fine linen crosshatch
+          ctx.strokeStyle = 'rgba(245, 217, 139, 0.028)';
+          ctx.lineWidth = 0.11;
+          for (let x = -bleedL; x <= CARD_W_MM + bleedR; x += 2.0) {
+            strokeLine(ctx, x, -bleedT, x, CARD_H_MM + bleedB);
+          }
+          for (let y = -bleedT; y <= CARD_H_MM + bleedB; y += 2.0) {
+            strokeLine(ctx, -bleedL, y, CARD_W_MM + bleedR, y);
+          }
+
+          // Very faint geometric diamond lattice
+          ctx.strokeStyle = 'rgba(212, 175, 55, 0.048)';
+          ctx.lineWidth = 0.14;
+          const step = 7.6;
+          for (let x = -bleedL - step; x <= CARD_W_MM + bleedR + step; x += step) {
+            for (let y = -bleedT - step; y <= CARD_H_MM + bleedB + step; y += step) {
+              drawDiamond(ctx, x, y, step * 0.5, step * 0.5);
+              ctx.stroke();
+            }
+          }
+          ctx.restore();
+        }
+
+        // Soft edge vignette
+        const vig = ctx.createRadialGradient(cx, cy, 24, cx, cy, 58);
+        vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
+        vig.addColorStop(1, 'rgba(2, 7, 5, 0.42)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(-bleedL - 0.5, -bleedT - 0.5, totalWmm + 1, totalHmm + 1);
+
+        // 3. Restrained Antique Gold Double Hairline Border (strictly inside safe trim area)
+        const gold = createGoldGrad(ctx, 2.8, 2.8, CARD_W_MM - 2.8, CARD_H_MM - 2.8);
+        ctx.save();
+        ctx.strokeStyle = gold;
+        ctx.lineWidth = 0.36;
+        drawRoundedRect(ctx, 2.80, 2.80, CARD_W_MM - 5.60, CARD_H_MM - 5.60, 1.85);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(245, 217, 139, 0.62)';
+        ctx.lineWidth = 0.15;
+        drawRoundedRect(ctx, 3.85, 3.85, CARD_W_MM - 7.70, CARD_H_MM - 7.70, 1.25);
+        ctx.stroke();
+
+        // Crisp Art-Deco corner flourishes & diamonds
+        drawArtDecoCorner(ctx, 3.85, 3.85, 1, 1);
+        drawArtDecoCorner(ctx, CARD_W_MM - 3.85, 3.85, -1, 1);
+        drawArtDecoCorner(ctx, 3.85, CARD_H_MM - 3.85, 1, -1);
+        drawArtDecoCorner(ctx, CARD_W_MM - 3.85, CARD_H_MM - 3.85, -1, -1);
+        ctx.restore();
+
+        // 4. Style-Specific Centerpiece
+        const style = opts.style || state.style;
+
+        if (style === 'A') {
+          // Style A: Polar Star Seal + Crisp Antique Gold "極地山村"
+          drawPolarStarEmblem(ctx, cx, 19.8, 7.2, true);
+
+          // Delicate horizontal divider flanks
+          const divY = 31.0;
+          ctx.save();
+          const dg = ctx.createLinearGradient(18, divY, CARD_W_MM - 18, divY);
+          dg.addColorStop(0.0, 'rgba(212, 175, 55, 0)');
+          dg.addColorStop(0.3, 'rgba(212, 175, 55, 0.65)');
+          dg.addColorStop(0.5, '#F5D98B');
+          dg.addColorStop(0.7, 'rgba(212, 175, 55, 0.65)');
+          dg.addColorStop(1.0, 'rgba(212, 175, 55, 0)');
+          ctx.strokeStyle = dg;
+          ctx.lineWidth = 0.22;
+          strokeLine(ctx, 18, divY, CARD_W_MM - 18, divY);
+          ctx.fillStyle = '#F5D98B';
+          drawDiamond(ctx, cx, divY, 0.72, 0.72);
+          ctx.fill();
+          ctx.restore();
+
+          // Centered Traditional Chinese Calligraphy "極地山村"
+          const chars = ['極', '地', '山', '村'];
+          const fontSize = 5.4;
+          const stepX = 7.4;
+          const startX = cx - ((chars.length - 1) * stepX) / 2;
+          const textY = 38.6;
+
+          ctx.save();
+          ctx.font = `900 ${fontSize}px "Noto Serif TC", "Songti TC", "PMingLiU", "Georgia", serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+
+          // Soft dark drop shadow
+          ctx.fillStyle = 'rgba(2, 7, 5, 0.88)';
+          chars.forEach((ch, idx) => {
+            ctx.fillText(ch, startX + idx * stepX + 0.25, textY + 0.28);
+          });
+
+          // Metallic antique gold fill
+          const tg = ctx.createLinearGradient(0, textY - 2.8, 0, textY + 2.8);
+          tg.addColorStop(0.00, '#FFF6D6');
+          tg.addColorStop(0.38, '#F5D98B');
+          tg.addColorStop(0.72, '#B68A2D');
+          tg.addColorStop(1.00, '#E8C76A');
+          ctx.fillStyle = tg;
+          chars.forEach((ch, idx) => {
+            ctx.fillText(ch, startX + idx * stepX, textY);
+          });
+          ctx.restore();
+
+        } else if (style === 'B') {
+          // Style B: 100% 180-Degree Rotationally Symmetric Polar Star & Frost Crystal (Zero Text)
+          drawPolarStarEmblem(ctx, cx, cy, 10.6, true);
+
+          // Symmetrical left & right subtle geometric lines
+          ctx.save();
+          ctx.strokeStyle = 'rgba(212, 175, 55, 0.45)';
+          ctx.lineWidth = 0.20;
+          strokeLine(ctx, 11.5, cy, cx - 15.2, cy);
+          strokeLine(ctx, cx + 15.2, cy, CARD_W_MM - 11.5, cy);
+          ctx.fillStyle = '#E8C76A';
+          drawDiamond(ctx, 11.5, cy, 0.55, 0.55);
+          ctx.fill();
+          drawDiamond(ctx, CARD_W_MM - 11.5, cy, 0.55, 0.55);
+          ctx.fill();
+          ctx.restore();
+
+        } else {
+          // Style C: Ultra-Minimalist Antique Gold Frame + Tiny Central Diamond-Star Seal
+          ctx.save();
+          ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
+          ctx.lineWidth = 0.22;
+          drawDiamond(ctx, cx, cy, 6.2, 6.2);
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(245, 217, 139, 0.35)';
+          ctx.lineWidth = 0.14;
+          drawDiamond(ctx, cx, cy, 4.7, 4.7);
+          ctx.stroke();
+          ctx.restore();
+          drawPolarStarEmblem(ctx, cx, cy, 3.4, false);
+        }
+
+        // 5. Optional Trim & Safe-Area Guides (Preview ONLY — NEVER drawn on export!)
+        if (opts.showGuides) {
+          ctx.save();
+          // Dashed trim boundary at exact 85.60 × 53.98 mm
+          ctx.strokeStyle = '#34d399';
+          ctx.lineWidth = 0.28;
+          ctx.setLineDash([1.6, 1.2]);
+          drawRoundedRect(ctx, 0, 0, CARD_W_MM, CARD_H_MM, CARD_R_MM);
+          ctx.stroke();
+
+          // Label for bleed
+          ctx.setLineDash([]);
+          ctx.fillStyle = 'rgba(52, 211, 153, 0.92)';
+          ctx.font = '700 1.85px ui-monospace, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('綠色虛線 = 85.60×53.98mm 裁切線（外側為 2mm 雙面出血區）', 4.6, 2.0);
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // SCHEMATIC FRONT PREVIEW (For 3D Flip Verification Only)
+      // =========================================================================
+      function renderFrontSchematic(canvas) {
+        const W = 856;
+        const H = 540;
+        if (canvas.width !== W || canvas.height !== H) {
+          canvas.width = W;
+          canvas.height = H;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.scale(W / CARD_W_MM, H / CARD_H_MM);
+
+        // Matching pine-green backdrop
+        const bg = ctx.createRadialGradient(CARD_W_MM / 2, CARD_H_MM / 2, 4, CARD_W_MM / 2, CARD_H_MM / 2, 56);
+        bg.addColorStop(0, '#123024');
+        bg.addColorStop(0.6, '#0A1D16');
+        bg.addColorStop(1, '#050F0B');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, CARD_W_MM, CARD_H_MM);
+
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 0.36;
+        drawRoundedRect(ctx, 2.2, 2.2, CARD_W_MM - 4.4, CARD_H_MM - 4.4, 1.8);
+        ctx.stroke();
+
+        const cx = CARD_W_MM / 2;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        if (state.frontType === 'ver') {
+          // Verifier Schematic
+          ctx.fillStyle = '#040b08';
+          ctx.fillRect(0, 0, CARD_W_MM, 7.4);
+          ctx.fillStyle = '#E8C76A';
+          ctx.font = '700 2.0px ui-monospace, sans-serif';
+          ctx.fillText('▲   RED 檢驗槽   ▲   BLUE 檢驗槽   ▲', cx, 3.8);
+
+          ctx.fillStyle = '#F5D98B';
+          ctx.font = '900 5.0px "Noto Serif TC", "PMingLiU", serif';
+          ctx.fillText('證 件 防 偽 檢 測 器', cx, 21.0);
+
+          ctx.fillStyle = 'rgba(250, 245, 232, 0.78)';
+          ctx.font = '600 2.3px "Noto Sans TC", sans-serif';
+          ctx.fillText('（正面示意圖 — 共用同一款通用卡背）', cx, 34.0);
+        } else {
+          // Red / Blue ID Card Schematic
+          const isRed = state.frontType === 'red';
+          ctx.fillStyle = '#F5D98B';
+          ctx.font = '900 4.4px "Noto Serif TC", "PMingLiU", serif';
+          ctx.fillText('極 地 山 村', cx, 7.2);
+          ctx.fillStyle = '#FAF5E8';
+          ctx.font = '700 2.0px "Noto Serif TC", serif';
+          ctx.fillText('臨 時 村 民 證', cx, 11.4);
+
+          // Name box
+          ctx.fillStyle = '#FAF5E8';
+          drawRoundedRect(ctx, 10, 14.5, CARD_W_MM - 20, 8.6, 1.1);
+          ctx.fill();
+          ctx.fillStyle = '#19221d';
+          ctx.font = '700 2.6px "Noto Serif TC", serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('姓名 ________________________', 13, 19.1);
+
+          // Team box
+          ctx.fillStyle = isRed ? '#6b0f1e' : '#0f335c';
+          drawRoundedRect(ctx, 18, 28.0, CARD_W_MM - 36, 12.2, 1.2);
+          ctx.fill();
+          ctx.strokeStyle = '#D4AF37';
+          ctx.lineWidth = 0.34;
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = isRed ? '#FCE8C5' : '#E0F2FE';
+          ctx.font = '900 3.8px "Noto Serif TC", serif';
+          ctx.fillText(isRed ? '紅隊・壞細路' : '藍隊・好細路', cx, 34.3);
+
+          // Bottom cipher strip schematic
+          ctx.fillStyle = '#040b08';
+          ctx.fillRect(0, CARD_H_MM - 7.4, CARD_W_MM, 7.4);
+          ctx.fillStyle = '#E8C76A';
+          ctx.font = '700 1.9px ui-monospace, sans-serif';
+          ctx.fillText('▼   版本四・全寬無縫假字密鑰帶   ▼', cx, CARD_H_MM - 3.6);
+        }
+
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // A4 8-CARD SYMMETRIC DUPLEX SHEET RENDERER (210 × 297 mm @ 300 DPI)
+      // =========================================================================
+      function getA4Metrics() {
+        const gridW = CARD_W_MM * 2 + state.gapX;
+        const gridH = CARD_H_MM * 4 + state.gapY * 3;
+        const marginX = (A4_W_MM - gridW) / 2;
+        const marginY = (A4_H_MM - gridH) / 2;
+        const innerBleedX = Math.min(state.a4Bleed, state.gapX / 2);
+        const innerBleedY = Math.min(state.a4Bleed, state.gapY / 2);
+        const outerBleedX = Math.min(state.a4Bleed, Math.max(0, marginX - 1.0));
+        const outerBleedY = Math.min(state.a4Bleed, Math.max(0, marginY - 1.0));
+        return { gridW, gridH, marginX, marginY, innerBleedX, innerBleedY, outerBleedX, outerBleedY };
+      }
+
+      function renderA4Sheet(canvas, targetW, targetH) {
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, targetW, targetH);
+
+        const sx = targetW / A4_W_MM;
+        const sy = targetH / A4_H_MM;
+        const m = getA4Metrics();
+
+        // Render each of the 8 slots (2 columns × 4 rows) strictly centered on A4
+        const tmp = document.createElement('canvas');
+
+        for (let row = 0; row < 4; row++) {
+          for (let col = 0; col < 2; col++) {
+            const xMm = m.marginX + col * (CARD_W_MM + state.gapX);
+            const yMm = m.marginY + row * (CARD_H_MM + state.gapY);
+
+            const bL = col === 0 ? m.outerBleedX : m.innerBleedX;
+            const bR = col === 1 ? m.outerBleedX : m.innerBleedX;
+            const bT = row === 0 ? m.outerBleedY : m.innerBleedY;
+            const bB = row === 3 ? m.outerBleedY : m.innerBleedY;
+
+            const drawWmm = CARD_W_MM + bL + bR;
+            const drawHmm = CARD_H_MM + bT + bB;
+
+            renderCardBack(tmp, {
+              width: Math.max(1, Math.round(drawWmm * sx)),
+              height: Math.max(1, Math.round(drawHmm * sy)),
+              style: state.style,
+              showPattern: state.showPattern,
+              bleedL: bL,
+              bleedR: bR,
+              bleedT: bT,
+              bleedB: bB,
+              clipRounded: false,
+              showGuides: false
+            });
+
+            ctx.drawImage(
+              tmp,
+              Math.round((xMm - bL) * sx),
+              Math.round((yMm - bT) * sy),
+              Math.round(drawWmm * sx),
+              Math.round(drawHmm * sy)
+            );
+          }
+        }
+
+        // Optional Crop Marks & 50.0 mm Calibration Ruler
+        if (state.showA4Marks) {
+          ctx.save();
+          ctx.scale(sx, sy);
+
+          // Header info
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '700 3.3px "Noto Serif TC", "PMingLiU", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(`《極地山村》ISO/IEC 7810 ID-1 通用卡背 A4 雙面拼版 — ${STYLE_LABELS[state.style]}`, m.marginX, 11.5);
+          ctx.fillStyle = '#475569';
+          ctx.font = '500 2.15px "Noto Sans TC", sans-serif';
+          ctx.fillText(
+            `嚴格置中對稱（左/右留白 ${m.marginX.toFixed(2)} mm · 上/下留白 ${m.marginY.toFixed(2)} mm · 出血 ${state.a4Bleed.toFixed(1)} mm）｜ 請以「100% 實際大小＋長邊翻轉」雙面列印`,
+            m.marginX, 16.0
+          );
+
+          // Outer crop marks on exact trim corners
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 0.22;
+          const off = Math.max(1.2, state.a4Bleed + 0.6);
+          const len = 3.2;
+
+          for (let row = 0; row < 4; row++) {
+            for (let col = 0; col < 2; col++) {
+              const x = m.marginX + col * (CARD_W_MM + state.gapX);
+              const y = m.marginY + row * (CARD_H_MM + state.gapY);
+              // Top-left
+              strokeLine(ctx, x - off - len, y, x - off, y);
+              strokeLine(ctx, x, y - off - len, x, y - off);
+              // Top-right
+              strokeLine(ctx, x + CARD_W_MM + off, y, x + CARD_W_MM + off + len, y);
+              strokeLine(ctx, x + CARD_W_MM, y - off - len, x + CARD_W_MM, y - off);
+              // Bottom-left
+              strokeLine(ctx, x - off - len, y + CARD_H_MM, x - off, y + CARD_H_MM);
+              strokeLine(ctx, x, y + CARD_H_MM + off, x, y + CARD_H_MM + off + len);
+              // Bottom-right
+              strokeLine(ctx, x + CARD_W_MM + off, y + CARD_H_MM, x + CARD_W_MM + off + len, y + CARD_H_MM);
+              strokeLine(ctx, x + CARD_W_MM, y + CARD_H_MM + off, x + CARD_W_MM, y + CARD_H_MM + off + len);
+            }
+          }
+
+          // 50.0 mm Calibration Ruler at bottom
+          const rX = m.marginX;
+          const rY = A4_H_MM - 10.5;
+          ctx.strokeStyle = '#0f172a';
+          ctx.fillStyle = '#0f172a';
+          ctx.lineWidth = 0.26;
+          strokeLine(ctx, rX, rY, rX + 50.0, rY);
+          for (let mm = 0; mm <= 50; mm++) {
+            const isTen = mm % 10 === 0;
+            const isFive = mm % 5 === 0;
+            const th = isTen ? 3.5 : (isFive ? 2.4 : 1.4);
+            strokeLine(ctx, rX + mm, rY, rX + mm, rY - th);
+            if (isTen) {
+              ctx.font = '600 2.0px ui-monospace, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(String(mm), rX + mm, rY + 2.7);
+            }
+          }
+          ctx.font = '700 2.15px "Noto Sans TC", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('◀ 50.0 mm 列印比例校準尺（印出後實測剛好 5.0 cm）', rX + 53.0, rY - 0.5);
+
+          ctx.restore();
+        }
+      }
+
+      // ------------------------ Render Sync ------------------------
+      function renderAll() {
+        const bleed = state.showBleedGuide ? BLEED_SINGLE_MM : 0;
+        dom.flipCard.classList.toggle('with-bleed', state.showBleedGuide);
+        dom.previewTitle.textContent = `👁️ 通用卡背即時預覽（${STYLE_LABELS[state.style]}）`;
+        dom.previewDimBadge.textContent = state.showBleedGuide
+          ? '89.60 × 57.98 mm（含 2mm 出血）'
+          : '85.60 × 53.98 mm（標準裁切）';
+
+        renderCardBack(dom.backPreviewCanvas, {
+          width: state.showBleedGuide ? CARD_BLEED_W_PX : CARD_W_PX,
+          height: state.showBleedGuide ? CARD_BLEED_H_PX : CARD_H_PX,
+          style: state.style,
+          showPattern: state.showPattern,
+          bleed: bleed,
+          clipRounded: !state.showBleedGuide,
+          showGuides: state.showBleedGuide
+        });
+
+        renderFrontSchematic(dom.frontSchematicCanvas);
+
+        const m = getA4Metrics();
+        dom.valGapX.textContent = state.gapX.toFixed(1) + ' mm';
+        dom.valGapY.textContent = state.gapY.toFixed(1) + ' mm';
+        dom.readMarginX.textContent = m.marginX.toFixed(2) + ' mm';
+        dom.readMarginY.textContent = m.marginY.toFixed(2) + ' mm';
+        dom.readInnerBleed.textContent = Math.min(m.innerBleedX, m.innerBleedY).toFixed(2) + ' mm';
+        dom.readOuterBleed.textContent = Math.min(m.outerBleedX, m.outerBleedY).toFixed(2) + ' mm';
+
+        renderA4Sheet(dom.a4PreviewCanvas, 930, 1315);
+      }
+
+      // ------------------------ PNG Export Helpers ------------------------
+      function downloadCanvasPng(canvas, filename, onDone) {
+        try {
+          if (canvas.toBlob) {
+            canvas.toBlob((blob) => {
+              if (!blob) {
+                fallbackDownload(canvas, filename, onDone);
+                return;
+              }
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = filename;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(() => URL.revokeObjectURL(url), 4000);
+              onDone(true);
+            }, 'image/png');
+          } else {
+            fallbackDownload(canvas, filename, onDone);
+          }
+        } catch (err) {
+          console.error(err);
+          onDone(false);
+        }
+      }
+
+      function fallbackDownload(canvas, filename, onDone) {
+        try {
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL('image/png');
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          onDone(true);
+        } catch (err) {
+          console.error(err);
+          onDone(false);
+        }
+      }
+
+      function exportSingle(withBleed) {
+        const exp = document.createElement('canvas');
+        const bleed = withBleed ? BLEED_SINGLE_MM : 0;
+        renderCardBack(exp, {
+          width: withBleed ? CARD_BLEED_W_PX : CARD_W_PX,
+          height: withBleed ? CARD_BLEED_H_PX : CARD_H_PX,
+          style: state.style,
+          showPattern: state.showPattern,
+          bleed: bleed,
+          clipRounded: !withBleed,
+          showGuides: false
+        });
+        const tag = withBleed ? '2mm出血_1058x685' : '標準_1011x638';
+        downloadCanvasPng(exp, `極地山村_通用卡背_款式${state.style}_${tag}_300DPI.png`, (ok) => {
+          showToast(
+            ok ? `已下載 300 DPI 通用卡背 PNG（款式 ${state.style} · ${withBleed ? '含 2mm 出血' : '標準尺寸'}）！` : '匯出失敗，請重試。',
+            ok ? 'success' : 'error'
+          );
+        });
+      }
+
+      function exportA4() {
+        const btn = dom.btnDlA4;
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '⏳ 正在產生 300 DPI A4 大圖...';
+
+        setTimeout(() => {
+          try {
+            const exp = document.createElement('canvas');
+            renderA4Sheet(exp, A4_W_PX, A4_H_PX);
+            downloadCanvasPng(exp, `極地山村_通用卡背_A4八卡雙面拼版_款式${state.style}_300DPI.png`, (ok) => {
+              btn.disabled = false;
+              btn.textContent = orig;
+              showToast(
+                ok ? `已下載 2480×3508 px A4 雙面拼版 PNG（款式 ${state.style}）！` : '匯出失敗，請重試。',
+                ok ? 'success' : 'error'
+              );
+            });
+          } catch (err) {
+            console.error(err);
+            btn.disabled = false;
+            btn.textContent = orig;
+            showToast('產生 A4 圖檔時發生錯誤。', 'error');
+          }
+        }, 40);
+      }
+
+      // ------------------------ Init & Event Wiring ------------------------
+      function init() {
+        const ids = [
+          'toastHost', 'previewTitle', 'previewDimBadge', 'flipCard',
+          'backPreviewCanvas', 'frontSchematicCanvas', 'btnFlip3D',
+          'chkPattern', 'chkBleedGuide', 'btnDlSingle', 'btnDlBleed', 'btnDlA4',
+          'rangeGapX', 'rangeGapY', 'valGapX', 'valGapY', 'chkA4Marks',
+          'readMarginX', 'readMarginY', 'readInnerBleed', 'readOuterBleed', 'a4PreviewCanvas'
+        ];
+        ids.forEach((id) => { dom[id] = document.getElementById(id); });
+
+        // Style selection
+        document.querySelectorAll('[data-style]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.style = btn.dataset.style;
+            document.querySelectorAll('[data-style]').forEach((b) => b.classList.toggle('active', b === btn));
+            renderAll();
+          });
+        });
+
+        // Front schematic selection
+        document.querySelectorAll('[data-front]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.frontType = btn.dataset.front;
+            document.querySelectorAll('[data-front]').forEach((b) => b.classList.toggle('active', b === btn));
+            renderFrontSchematic(dom.frontSchematicCanvas);
+            if (!state.flipped) {
+              state.flipped = true;
+              dom.flipCard.classList.add('is-flipped');
+            }
+          });
+        });
+
+        // 3D Flip button
+        dom.btnFlip3D.addEventListener('click', () => {
+          state.flipped = !state.flipped;
+          dom.flipCard.classList.toggle('is-flipped', state.flipped);
+        });
+
+        // Toggles
+        dom.chkPattern.addEventListener('change', (e) => {
+          state.showPattern = e.target.checked;
+          renderAll();
+        });
+        dom.chkBleedGuide.addEventListener('change', (e) => {
+          state.showBleedGuide = e.target.checked;
+          renderAll();
+        });
+        dom.chkA4Marks.addEventListener('change', (e) => {
+          state.showA4Marks = e.target.checked;
+          renderAll();
+        });
+
+        // A4 Spacing & Bleed
+        dom.rangeGapX.addEventListener('input', (e) => {
+          state.gapX = parseFloat(e.target.value) || 0;
+          renderAll();
+        });
+        dom.rangeGapY.addEventListener('input', (e) => {
+          state.gapY = parseFloat(e.target.value) || 0;
+          renderAll();
+        });
+        document.querySelectorAll('[data-bleed]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.a4Bleed = parseFloat(btn.dataset.bleed) || 0;
+            document.querySelectorAll('[data-bleed]').forEach((b) => b.classList.toggle('active', b === btn));
+            renderAll();
+          });
+        });
+
+        // Exports
+        dom.btnDlSingle.addEventListener('click', () => exportSingle(false));
+        dom.btnDlBleed.addEventListener('click', () => exportSingle(true));
+        dom.btnDlA4.addEventListener('click', exportA4);
+
+        renderAll();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
