@@ -1,0 +1,2998 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《極地山村》ISO/IEC 7810 ID-1 身份卡・假卡・防偽檢測器・通用卡背最終整合印刷工作台</title>
+  <style>
+    /* =========================================================================
+       Dark Christmas Pine-Green × Antique Gold Final Integrated Studio
+       100% Self-Contained Offline Pure HTML / CSS / Vanilla JS (Zero CDN)
+       ========================================================================= */
+    :root {
+      --bg-root: #050f0b;
+      --bg-panel: #0b1e16;
+      --bg-panel-2: #102a1f;
+      --bg-input: #06130d;
+      --border-soft: #1b3d2e;
+      --border-mid: #2a5944;
+      --gold-100: #fff7dc;
+      --gold-200: #f6e4a8;
+      --gold-300: #e5c158;
+      --gold-400: #d4af37;
+      --gold-600: #99741f;
+      --crimson-300: #fda4af;
+      --blue-300: #93c5fd;
+      --ok-300: #6ee7b7;
+      --ok-400: #34d399;
+      --text-main: #f3efe2;
+      --text-muted: #a6bfb3;
+      --text-dim: #6f8f80;
+      --font-sans: "PingFang TC", "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Noto Serif TC", "PMingLiU", "Songti TC", "STSong", Georgia, serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-root);
+      background-image:
+        radial-gradient(circle at 14% 8%, rgba(212, 175, 55, 0.09), transparent 36%),
+        radial-gradient(circle at 86% 88%, rgba(16, 68, 46, 0.25), transparent 44%),
+        radial-gradient(circle at 50% 42%, rgba(18, 48, 36, 0.34), transparent 65%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+    .mono { font-family: var(--font-mono); }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #040b08; }
+    ::-webkit-scrollbar-thumb { background: #234c3a; border-radius: 999px; }
+
+    /* Toast Host */
+    #toastHost {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 380px;
+      pointer-events: none;
+    }
+    .toast-item {
+      pointer-events: auto;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-mid);
+      background: rgba(9, 25, 19, 0.96);
+      color: var(--text-main);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast-item.success { border-color: rgba(52, 211, 153, 0.72); background: rgba(6, 44, 31, 0.97); color: #d1fae5; }
+    .toast-item.warn { border-color: rgba(212, 175, 55, 0.78); background: rgba(54, 39, 9, 0.97); color: #fef3c7; }
+    .toast-item.error { border-color: rgba(251, 113, 133, 0.78); background: rgba(68, 10, 24, 0.97); color: #ffe4e6; }
+
+    /* Header */
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(5, 15, 11, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .header-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 11px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: linear-gradient(135deg, #fff2b8 0%, #d4af37 55%, #8a6416 100%);
+      color: #06140e; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+    }
+    .brand h1 {
+      margin: 0; font-family: var(--font-serif); font-size: 16.5px; font-weight: 800;
+      letter-spacing: 0.03em; color: var(--gold-200);
+    }
+    .brand-sub { margin: 2px 0 0; font-size: 11.5px; color: var(--text-muted); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px;
+      border-radius: 999px; font-size: 11.5px; font-weight: 600; font-family: var(--font-mono);
+      background: rgba(11, 30, 22, 0.95); border: 1px solid var(--border-soft); color: var(--gold-200);
+    }
+    .pill-dot {
+      width: 7px; height: 7px; border-radius: 999px; background: var(--ok-400);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 14px 18px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 8px 11px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    .tabs-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: var(--radius-md);
+      border: 1px solid transparent; background: transparent;
+      color: var(--text-muted); font-size: 13px; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: rgba(24, 58, 44, 0.72); color: var(--text-main); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(153, 116, 31, 0.28));
+      border-color: var(--gold-400); color: var(--gold-100);
+    }
+
+    .lock-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    /* Panels & Controls */
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+    .panel.gold-accent { border-color: rgba(212, 175, 55, 0.55); }
+
+    button, select, input { font-family: inherit; }
+    button { cursor: pointer; }
+
+    select.studio-select {
+      background: var(--bg-input); border: 1px solid var(--border-mid);
+      color: var(--text-main); border-radius: var(--radius-sm);
+      padding: 6px 10px; font-size: 12px; font-weight: 600; outline: none;
+    }
+    select.studio-select:focus { border-color: var(--gold-400); }
+
+    .btn-gold {
+      padding: 8px 14px; border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 244, 200, 0.6);
+      background: linear-gradient(135deg, #c59826 0%, #ead078 100%);
+      color: #06140e; font-size: 12.5px; font-weight: 800;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.26);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-gold:active { transform: scale(0.98); }
+    .btn-gold:disabled { opacity: 0.55; cursor: wait; }
+
+    .btn-emerald {
+      padding: 8px 14px; border-radius: var(--radius-md);
+      border: 1px solid rgba(110, 231, 183, 0.65);
+      background: linear-gradient(135deg, #059669 0%, #34d399 100%);
+      color: #041710; font-size: 12.5px; font-weight: 800;
+      box-shadow: 0 4px 14px rgba(52, 211, 153, 0.22);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-emerald:hover { filter: brightness(1.06); }
+    .btn-emerald:active { transform: scale(0.98); }
+    .btn-emerald:disabled { opacity: 0.55; cursor: wait; }
+
+    .btn-secondary {
+      padding: 7px 12px; border-radius: var(--radius-md);
+      border: 1px solid var(--border-mid); background: var(--bg-panel-2);
+      color: var(--text-main); font-size: 12px; font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-secondary:hover { background: #173c2d; border-color: var(--gold-400); }
+
+    .seg-btn {
+      padding: 7px 10px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft); background: var(--bg-input);
+      color: var(--text-muted); font-size: 12px; font-weight: 700;
+      transition: all 0.15s ease; text-align: center;
+    }
+    .seg-btn:hover { border-color: var(--border-mid); color: var(--text-main); }
+    .seg-btn.active-red { background: rgba(190, 18, 60, 0.3); border-color: #fb7185; color: #ffe4e6; }
+    .seg-btn.active-blue { background: rgba(29, 78, 216, 0.34); border-color: #60a5fa; color: #dbeafe; }
+    .seg-btn.active-gold { background: rgba(212, 175, 55, 0.22); border-color: var(--gold-400); color: var(--gold-100); }
+    .seg-btn.active-staff { background: rgba(255, 255, 255, 0.14); border-color: #e2e8f0; color: #ffffff; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px;
+      border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .badge-active { background: rgba(6, 51, 36, 0.9); border: 1px solid var(--ok-400); color: var(--ok-300); }
+    .badge-gold { background: rgba(212, 175, 55, 0.18); border: 1px solid var(--gold-400); color: var(--gold-100); }
+    .badge-tag { background: rgba(6, 19, 13, 0.9); border: 1px solid var(--border-mid); color: var(--text-muted); }
+
+    .lbl-red { background: rgba(190, 18, 60, 0.25); border: 1px solid rgba(251, 113, 133, 0.45); color: #ffe4e6; }
+    .lbl-blue { background: rgba(29, 78, 216, 0.28); border: 1px solid rgba(96, 165, 250, 0.45); color: #dbeafe; }
+    .lbl-staff { background: rgba(30, 34, 40, 0.9); border: 1px solid rgba(226, 232, 240, 0.5); color: #ffffff; }
+    .lbl-fake { background: rgba(212, 175, 55, 0.22); border: 1px solid rgba(212, 175, 55, 0.55); color: var(--gold-100); }
+
+    .block-caption {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; font-size: 12px; font-weight: 700; color: var(--gold-200);
+    }
+    .block-caption span.sub { font-weight: 500; color: var(--text-muted); font-size: 11px; }
+
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 10px; border-radius: 9px;
+      border: 1px solid var(--border-soft); background: var(--bg-input);
+      font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .toggle-row input { width: 16px; height: 16px; accent-color: #d4af37; cursor: pointer; }
+
+    /* Global Control Strip */
+    .global-ctrl-bar {
+      padding: 11px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(16, 42, 31, 0.92), rgba(9, 25, 19, 0.95));
+    }
+    .ctrl-grp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .ctrl-lbl { font-size: 11.5px; color: var(--text-muted); font-weight: 700; }
+
+    /* Tab 1: 7-Card Overview Grid */
+    .cards-grid-7 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 1024px) { .cards-grid-7 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .cards-grid-7 { grid-template-columns: minmax(0, 1fr); } }
+
+    .card-tile {
+      background: #05110c;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-tile.fake-tile { border-color: rgba(212, 175, 55, 0.45); }
+    .card-tile.staff-tile { border-color: rgba(226, 232, 240, 0.35); }
+    .card-tile.back-tile { border-color: rgba(52, 211, 153, 0.45); }
+    .card-tile canvas {
+      display: block; width: 100%; height: auto; border-radius: 8px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.58);
+    }
+    .tile-sub { font-size: 11px; color: var(--text-muted); margin: -2px 0 0; }
+    .tile-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: auto; }
+    .tile-actions.single-col { grid-template-columns: minmax(0, 1fr); }
+
+    /* Tab 2: Interactive Sliding Bench */
+    .bench-layout {
+      display: grid;
+      grid-template-columns: 325px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) { .bench-layout { grid-template-columns: minmax(0, 1fr); } }
+    .ctrl-box { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .ctrl-title {
+      font-size: 12px; font-weight: 700; color: var(--gold-200);
+      margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .stack-1 { display: flex; flex-direction: column; gap: 6px; }
+
+    .bench-toolbar {
+      padding: 10px 13px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .status-banner {
+      padding: 10px 14px; border-radius: 12px;
+      border: 1px solid var(--border-soft); background: var(--bg-panel);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; font-size: 12.5px; font-weight: 600;
+    }
+    .status-banner.match-ok { border-color: rgba(52, 211, 153, 0.72); background: rgba(6, 51, 36, 0.78); color: #d1fae5; }
+    .status-banner.match-fake { border-color: rgba(212, 175, 55, 0.85); background: rgba(68, 44, 8, 0.82); color: #fef3c7; }
+    .status-banner.match-staff { border-color: rgba(203, 213, 225, 0.6); background: rgba(30, 41, 59, 0.78); color: #f1f5f9; }
+    .status-banner.match-fail { border-color: rgba(251, 113, 133, 0.72); background: rgba(76, 5, 25, 0.72); color: #ffe4e6; }
+
+    .cutting-mat {
+      background-color: #040c08;
+      background-image:
+        linear-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+        linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px, 56px 56px, 14px 14px, 14px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+    #benchCanvas { display: block; width: 100%; height: 485px; touch-action: none; cursor: grab; }
+    #benchCanvas.dragging { cursor: grabbing; }
+    #seamMagCanvas {
+      display: block; width: 100%; height: 174px;
+      background: #030a07; border-radius: 9px; border: 1px solid rgba(212, 175, 55, 0.42);
+    }
+
+    /* Tab 3: Stealth Compare & Blind Test */
+    .strip-pair { display: flex; flex-direction: column; gap: 6px; }
+    .strip-row {
+      display: grid; grid-template-columns: 112px minmax(0, 1fr);
+      align-items: center; gap: 8px;
+    }
+    @media (max-width: 640px) { .strip-row { grid-template-columns: minmax(0, 1fr); gap: 3px; } }
+    .strip-row-lbl { font-size: 11px; font-weight: 700; padding: 5px 7px; border-radius: 6px; text-align: center; }
+    .strip-canvas {
+      display: block; width: 100%; height: auto; border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.24); background: #030907;
+    }
+    .blind-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 780px) { .blind-two-col { grid-template-columns: minmax(0, 1fr); } }
+    .blind-card-tile {
+      background: #05110c; border: 1px solid var(--border-soft);
+      border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .blind-card-tile canvas {
+      display: block; width: 100%; height: auto; border-radius: 9px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.58);
+    }
+
+    /* Tab 4: Bleed Inspector & Print Export Hub */
+    .bleed-inspector-grid {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .bleed-inspector-grid { grid-template-columns: minmax(0, 1fr); } }
+    .slider-row { display: flex; flex-direction: column; gap: 4px; }
+    .slider-head { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+    .slider-val { color: var(--gold-200); font-family: var(--font-mono); font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: #d4af37; cursor: pointer; }
+
+    #bleedInspectorCanvas {
+      display: block; width: 100%; max-width: 680px; margin: 0 auto; height: auto;
+      border-radius: 8px; background: #030a07;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .single-export-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 1100px) { .single-export-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 580px) { .single-export-grid { grid-template-columns: minmax(0, 1fr); } }
+    .single-exp-card {
+      background: #05110c; border: 1px solid var(--border-soft);
+      border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .single-exp-card strong { font-size: 12.5px; color: var(--gold-100); }
+    .single-exp-card span { font-size: 11px; color: var(--text-muted); }
+
+    .a4-hub {
+      display: grid;
+      grid-template-columns: 380px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .a4-hub { grid-template-columns: minmax(0, 1fr); } }
+    .a4-list { display: flex; flex-direction: column; gap: 7px; }
+    .a4-row-card {
+      background: #06130d; border: 1px solid var(--border-soft);
+      border-radius: 10px; padding: 9px 11px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .a4-row-card:hover { border-color: var(--gold-400); background: #0c2219; }
+    .a4-row-card.active { border-color: var(--gold-300); background: rgba(212, 175, 55, 0.13); }
+    .a4-row-info strong { display: block; font-size: 12.5px; color: var(--gold-100); }
+    .a4-row-info span { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .custom-8-box {
+      margin-top: 10px; padding: 10px; border-radius: 10px;
+      background: #040d09; border: 1px solid rgba(212, 175, 55, 0.4);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .custom-8-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .custom-slot-item { display: flex; flex-direction: column; gap: 3px; }
+    .custom-slot-item label { font-size: 10.5px; color: var(--text-muted); font-family: var(--font-mono); }
+
+    .a4-preview-stage {
+      padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    #a4PreviewCanvas {
+      display: block; width: 100%; max-width: 540px; height: auto;
+      border-radius: 6px; background: #ffffff;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    }
+    .export-btn-row {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px; width: 100%;
+    }
+    @media (max-width: 720px) { .export-btn-row { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+
+  <div id="toastHost" aria-live="polite"></div>
+
+  <!-- Sticky Top Header -->
+  <header class="studio-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"></rect>
+            <line x1="6" y1="9.5" x2="18" y2="9.5"></line>
+            <path d="M6 15.5h12"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>《極地山村》ISO/IEC 7810 ID-1 身份卡・假卡・防偽檢測器・通用卡背最終整合印刷工作台</h1>
+          <p class="brand-sub">設計鎖定：卡面版本四（反摺地圖同構）× 通用卡背款式 C（極致素雅燙金框）｜ 紅隊・壞小孩 ／ 藍隊・乖孩子 ｜ 接縫零破壞防出血</p>
+        </div>
+      </div>
+      <span class="pill"><span class="pill-dot"></span>ID-1 85.60×53.98 mm · 1011×638 px (300 DPI)</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 4 Main Navigation Tabs -->
+    <nav class="nav-bar">
+      <div class="tabs-group">
+        <button type="button" class="tab-btn active" data-tab="overview">🃏 全套卡面與通用卡背總覽</button>
+        <button type="button" class="tab-btn" data-tab="bench">🔍 虛擬密鑰比較台</button>
+        <button type="button" class="tab-btn" data-tab="stealth">🙈 密鑰隱蔽度對比與紅藍盲測</button>
+        <button type="button" class="tab-btn" data-tab="export">🖨️ 300 DPI 印刷檔與防出血雙面匯出中心</button>
+      </div>
+      <div class="lock-badges">
+        <span class="badge badge-active">🔒 密鑰：版本四 ★</span>
+        <span class="badge badge-gold">🔒 卡背：款式 C</span>
+      </div>
+    </nav>
+
+    <!-- =======================================================================
+         TAB 1 (DEFAULT): 全套卡面與通用卡背總覽
+         ======================================================================= -->
+    <section id="tabOverview" style="display:flex;flex-direction:column;gap:14px;">
+
+      <!-- Global Quick Controls -->
+      <div class="panel gold-accent">
+        <div class="global-ctrl-bar">
+          <div class="ctrl-grp">
+            <span class="ctrl-lbl">銀箔尺寸：</span>
+            <select id="globalStickerSelect" class="studio-select mono">
+              <option value="50x15">50 × 15 mm（預設）</option>
+              <option value="45x15">45 × 15 mm</option>
+              <option value="42x15">42 × 15 mm</option>
+              <option value="40x12">40 × 12 mm</option>
+            </select>
+
+            <span class="ctrl-lbl" style="margin-left:6px;">防出血設定：</span>
+            <select id="globalBleedSelect" class="studio-select mono">
+              <option value="0">0 mm（淨尺寸 1011×638 px）</option>
+              <option value="2" selected>2.0 mm 標準防出血（預設・推薦）</option>
+              <option value="3">3.0 mm 印刷廠出血</option>
+            </select>
+          </div>
+
+          <div class="ctrl-grp">
+            <label class="toggle-row" style="padding:5px 9px;">
+              <span>🪙 銀箔預覽（匯出自動隱藏）</span>
+              <input id="globalShowSilver" type="checkbox" />
+            </label>
+            <label class="toggle-row" style="padding:5px 9px;">
+              <span>✂️ 預覽顯示裁切線與出血區</span>
+              <input id="globalShowBleedOverlay" type="checkbox" checked />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Finalized Cards Grid -->
+      <div class="panel" style="padding:15px;">
+        <div class="block-caption" style="margin-bottom:12px;">
+          <span style="font-size:15px;font-family:var(--font-serif);">🃏 全套 7 款最終定稿卡片預覽（全數鎖定版本四密鑰與款式 C 通用卡背）</span>
+          <span id="overviewDimInfo" class="sub mono">目前輸出含 2.0 mm 防出血：89.60 × 57.98 mm（1058 × 685 px）</span>
+        </div>
+
+        <div id="overviewGrid" class="cards-grid-7"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: 虛擬密鑰比較台（互動雙槽驗算）
+         ======================================================================= -->
+    <section id="tabBench" class="hidden">
+      <div class="bench-layout">
+
+        <!-- Left Controls -->
+        <aside class="panel">
+          <div class="ctrl-box">
+            <div>
+              <div class="ctrl-title"><span>1. 選擇測試身份卡（5 款）</span><span class="mono" style="color:var(--ok-300);">版本四</span></div>
+              <div class="stack-1">
+                <button type="button" class="seg-btn active-red" data-card-kind="real_red">🔴 真紅卡（紅隊・壞小孩｜RED）</button>
+                <button type="button" class="seg-btn" data-card-kind="real_blue">🔵 真藍卡（藍隊・乖孩子｜BLUE）</button>
+                <button type="button" class="seg-btn" data-card-kind="fake_blue_real_red">🎭 假藍真紅（乖孩子面｜RED 密鑰）</button>
+                <button type="button" class="seg-btn" data-card-kind="fake_red_real_blue">🎭 假紅真藍（壞小孩面｜BLUE 密鑰）</button>
+                <button type="button" class="seg-btn" data-card-kind="staff">🖤 工作人員卡（黑底白字｜無效密鑰）</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="ctrl-title"><span>2. 銀箔刮刮貼紙尺寸</span></div>
+              <div class="grid-2">
+                <button type="button" class="seg-btn active-gold mono" data-sticker="50x15">50 × 15 mm</button>
+                <button type="button" class="seg-btn mono" data-sticker="45x15">45 × 15 mm</button>
+                <button type="button" class="seg-btn mono" data-sticker="42x15">42 × 15 mm</button>
+                <button type="button" class="seg-btn mono" data-sticker="40x12">40 × 12 mm</button>
+              </div>
+            </div>
+
+            <label class="toggle-row">
+              <span>🪙 銀箔貼紙遮蓋預覽</span>
+              <input id="benchToggleSilver" type="checkbox" checked />
+            </label>
+
+            <label class="toggle-row">
+              <span>📐 顯示對齊輔助線與真字高亮</span>
+              <input id="benchToggleDebug" type="checkbox" />
+            </label>
+
+            <div style="border-top:1px solid var(--border-soft);padding-top:10px;font-size:11.5px;color:var(--text-muted);line-height:1.55;">
+              <strong style="color:var(--gold-200);">操作說明：</strong><br />
+              上方《臨時村民證》固定；按住下方《證件防偽檢測器》左右拖曳並向上貼齊接縫，將雙金三角（▼＋▲）拼成完整雙金菱（◆）即會自動磁吸鎖合。
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Interactive Bench & 3x Magnifier -->
+        <div style="display:flex;flex-direction:column;gap:12px;min-width:0;">
+          <div class="panel">
+            <div class="bench-toolbar">
+              <div class="ctrl-grp">
+                <button id="btnDockLeft" type="button" class="btn-gold">⬅ 對齊左槽 (RED)</button>
+                <button id="btnCenterSep" type="button" class="btn-secondary">居中分離</button>
+                <button id="btnDockRight" type="button" class="btn-emerald">➡ 對齊右槽 (BLUE)</button>
+              </div>
+              <div class="ctrl-grp">
+                <button id="btnBenchQuickFoil" type="button" class="btn-secondary">🪙 揭開／貼回銀箔</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="benchStatusBanner" class="status-banner">
+            <span id="benchStatusText">拖曳下方《證件防偽檢測器》左右滑動並貼齊上方證件底邊。</span>
+            <span id="benchStatusPill" class="badge badge-tag mono">dx: +19.0 mm ｜ dy: 0.0 mm</span>
+          </div>
+
+          <div class="panel" style="padding:11px;">
+            <div id="benchWrap" class="cutting-mat">
+              <canvas id="benchCanvas"></canvas>
+            </div>
+          </div>
+
+          <div class="panel gold-accent" style="padding:13px;">
+            <div class="block-caption" style="margin-bottom:8px;">
+              <span>🔬 3× 接縫微距放大鏡（直接取樣 300 DPI 真實畫布像素）</span>
+              <span id="magBadge" class="badge badge-tag mono">鎖定：左槽 RED 接縫</span>
+            </div>
+            <canvas id="seamMagCanvas"></canvas>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: 密鑰隱蔽度對比與紅藍盲測
+         ======================================================================= -->
+    <section id="tabStealth" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+
+      <!-- Top: All 5 Identity Cards Bottom Cipher Band 2.2x Comparison -->
+      <div class="panel gold-accent" style="padding:15px;">
+        <div class="block-caption" style="margin-bottom:10px;">
+          <div>
+            <span style="font-size:15px;font-family:var(--font-serif);">🔎 全套 5 款身份卡底邊全寬 2.2× 同屏直比（版本四・反摺地圖同構）</span>
+            <span class="sub" style="display:block;margin-top:2px;">檢驗重點：5 款卡片底邊線寬、節奏與視覺密度完全同質，無檢測器下肉眼無法分辨陣營或真假</span>
+          </div>
+          <label class="toggle-row" style="padding:5px 10px;">
+            <span>📐 顯示對齊輔助線與真字高亮</span>
+            <input id="stealthToggleDebug" type="checkbox" />
+          </label>
+        </div>
+
+        <div class="strip-pair">
+          <div class="strip-row">
+            <div class="strip-row-lbl lbl-red">真紅卡 (RED)</div>
+            <canvas id="stealthStrip_real_red" class="strip-canvas"></canvas>
+          </div>
+          <div class="strip-row">
+            <div class="strip-row-lbl lbl-blue">真藍卡 (BLUE)</div>
+            <canvas id="stealthStrip_real_blue" class="strip-canvas"></canvas>
+          </div>
+          <div class="strip-row">
+            <div class="strip-row-lbl lbl-fake">假藍真紅 (RED)</div>
+            <canvas id="stealthStrip_fake_blue_real_red" class="strip-canvas"></canvas>
+          </div>
+          <div class="strip-row">
+            <div class="strip-row-lbl lbl-fake">假紅真藍 (BLUE)</div>
+            <canvas id="stealthStrip_fake_red_real_blue" class="strip-canvas"></canvas>
+          </div>
+          <div class="strip-row">
+            <div class="strip-row-lbl lbl-staff">工作人員 (無效)</div>
+            <canvas id="stealthStrip_staff" class="strip-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom: Blind Test Bench -->
+      <div class="panel" style="padding:15px;">
+        <div class="block-caption" style="margin-bottom:12px;">
+          <span style="font-size:15px;font-family:var(--font-serif);">🙈 紅藍／假卡雙卡盲測台</span>
+          <div class="ctrl-grp">
+            <select id="blindPairSelect" class="studio-select">
+              <option value="red_vs_blue">真紅（壞小孩）vs 真藍（乖孩子）</option>
+              <option value="blue_vs_fake_blue">真藍 vs 假藍真紅（同為乖孩子面）</option>
+              <option value="red_vs_fake_red">真紅 vs 假紅真藍（同為壞小孩面）</option>
+              <option value="real_vs_staff">真紅卡 vs 工作人員卡</option>
+            </select>
+            <button id="btnBlindSwap" type="button" class="btn-secondary">🔀 隨機左右互換</button>
+            <button id="btnBlindReveal" type="button" class="btn-gold">👁 揭開銀箔對答案</button>
+          </div>
+        </div>
+
+        <div class="blind-two-col" style="margin-bottom:14px;">
+          <div class="blind-card-tile">
+            <div class="block-caption">
+              <span>盲測卡 A</span>
+              <span id="blindLeftTag" class="badge badge-tag">銀箔遮蓋中</span>
+            </div>
+            <canvas id="blindCanvasLeft"></canvas>
+          </div>
+          <div class="blind-card-tile">
+            <div class="block-caption">
+              <span>盲測卡 B</span>
+              <span id="blindRightTag" class="badge badge-tag">銀箔遮蓋中</span>
+            </div>
+            <canvas id="blindCanvasRight"></canvas>
+          </div>
+        </div>
+
+        <div class="block-caption" style="margin-bottom:8px;">
+          <span>🔎 2.5× 盲測卡底邊貼身直比</span>
+          <span class="sub">上：盲測卡 A ｜ 下：盲測卡 B</span>
+        </div>
+        <div class="strip-pair">
+          <div class="strip-row">
+            <div id="blindZoomLblA" class="strip-row-lbl badge-tag">盲測卡 A</div>
+            <canvas id="blindZoomA" class="strip-canvas"></canvas>
+          </div>
+          <div class="strip-row">
+            <div id="blindZoomLblB" class="strip-row-lbl badge-tag">盲測卡 B</div>
+            <canvas id="blindZoomB" class="strip-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 4: 300 DPI 印刷檔與防出血雙面量產匯出中心
+         ======================================================================= -->
+    <section id="tabExport" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+
+      <!-- 4.1 Bleed Engine & Duplex Shift Tolerance Inspector -->
+      <div class="panel gold-accent" style="padding:15px;">
+        <div class="block-caption" style="margin-bottom:12px;">
+          <div>
+            <span style="font-size:15px;font-family:var(--font-serif);">🛡️ 接縫零破壞防出血引擎與雙面位移容錯模擬</span>
+            <span class="sub" style="display:block;margin-top:2px;">通用卡背（款式 C）四邊向外延展松木底色；正面密鑰接縫邊嚴格鎖定 u = 0 裁切線，僅向外延展深黑底色緩衝帶，絕不拉長燙金筆劃</span>
+          </div>
+          <span id="bleedSpecBadge" class="badge badge-active mono">出血：2.0 mm（89.60 × 57.98 mm · 1058 × 685 px）</span>
+        </div>
+
+        <div class="bleed-inspector-grid">
+          <div style="display:flex;flex-direction:column;gap:10px;background:#05110c;border:1px solid var(--border-soft);border-radius:11px;padding:12px;">
+            <div>
+              <div class="ctrl-title"><span>1. 防出血寬度</span></div>
+              <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
+                <button type="button" class="seg-btn mono" data-bleed="0">0 mm</button>
+                <button type="button" class="seg-btn active-gold mono" data-bleed="2">2.0 mm ★</button>
+                <button type="button" class="seg-btn mono" data-bleed="3">3.0 mm</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="ctrl-title"><span>2. 檢視對象</span></div>
+              <select id="bleedInspectCard" class="studio-select" style="width:100%;">
+                <option value="back_c">通用卡背・款式 C（四邊防出血）</option>
+                <option value="real_red">真紅卡正面（底邊 u=0 接縫鎖定）</option>
+                <option value="ver">證件防偽檢測器（頂邊 u=0 接縫鎖定）</option>
+              </select>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>模擬雙面印刷水平偏移</span>
+                <span id="valShiftX" class="slider-val">0.00 mm</span>
+              </div>
+              <input id="rngShiftX" type="range" min="-1.5" max="1.5" step="0.1" value="0" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>模擬雙面印刷垂直偏移</span>
+                <span id="valShiftY" class="slider-val">0.00 mm</span>
+              </div>
+              <input id="rngShiftY" type="range" min="-1.5" max="1.5" step="0.1" value="0" />
+            </div>
+
+            <button id="btnResetShift" type="button" class="btn-secondary" style="width:100%;">重設偏移至 0.00 mm</button>
+
+            <div style="font-size:11px;color:var(--text-muted);line-height:1.5;border-top:1px solid var(--border-soft);padding-top:8px;">
+              <span style="color:#fb7185;">■ 紅線</span>：含出血外框<br />
+              <span style="color:#f8fafc;">■ 黑白虛線</span>：精準淨尺寸裁切線（85.60×53.98 mm · u=0）<br />
+              <span style="color:#34d399;">■ 綠線</span>：安全內框（內縮 2 mm）
+            </div>
+          </div>
+
+          <div class="cutting-mat" style="padding:12px;">
+            <canvas id="bleedInspectorCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.2 Single Card 300 DPI PNG Export -->
+      <div class="panel" style="padding:15px;">
+        <div class="block-caption" style="margin-bottom:10px;">
+          <div>
+            <span style="font-size:15px;font-family:var(--font-serif);">🃏 單卡 300 DPI PNG 匯出（全套 7 款・自動隱藏虛擬銀箔與輔助線）</span>
+          </div>
+          <label class="toggle-row" style="padding:5px 10px;">
+            <span>✂️ 單卡匯出附帶四角裁切線（僅出血 &gt; 0 mm 時有效）</span>
+            <input id="chkSingleCropMarks" type="checkbox" />
+          </label>
+        </div>
+        <div id="singleExportGrid" class="single-export-grid"></div>
+      </div>
+
+      <!-- 4.3 A4 8-Card Duplex Imposition -->
+      <div class="panel gold-accent" style="padding:15px;">
+        <div class="block-caption" style="margin-bottom:12px;">
+          <div>
+            <span style="font-size:15px;font-family:var(--font-serif);">🖨️ A4 8 卡雙面量產拼版（2480 × 3508 px · 300 DPI · 附 50.0 mm 比例校準尺與套準十字靶）</span>
+          </div>
+          <span class="sub">列印務必選「100% 實際大小・雙面長邊翻頁」，正面與背面（款式 C ×8）採完全對稱居中座標</span>
+        </div>
+
+        <div class="a4-hub">
+          <div>
+            <div id="a4List" class="a4-list"></div>
+
+            <div id="custom8Box" class="custom-8-box hidden">
+              <div class="block-caption">
+                <span>🎛️ 自訂 1–8 號格卡片配置</span>
+                <span class="sub">即時更新右側預覽</span>
+              </div>
+              <div id="custom8Grid" class="custom-8-grid"></div>
+            </div>
+          </div>
+
+          <div class="cutting-mat a4-preview-stage">
+            <div class="block-caption" style="width:100%;">
+              <span id="a4PreviewTitle">預覽：全套實戰試印頁（正面）</span>
+              <div class="ctrl-grp">
+                <button id="btnA4ViewFront" type="button" class="seg-btn active-gold" style="padding:5px 10px;">檢視正面頁</button>
+                <button id="btnA4ViewBack" type="button" class="seg-btn" style="padding:5px 10px;">檢視背面頁（款式 C ×8）</button>
+              </div>
+            </div>
+
+            <canvas id="a4PreviewCanvas"></canvas>
+
+            <div class="export-btn-row">
+              <button id="btnExpA4FrontPng" type="button" class="btn-secondary">⬇️ 下載正面 A4 PNG</button>
+              <button id="btnExpA4BackPng" type="button" class="btn-emerald">⬇️ 下載通用卡背 A4 PNG</button>
+              <button id="btnExpA4DuplexPdf" type="button" class="btn-gold">🖨️ 匯出雙面 2 頁 PDF (300 DPI)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * 《極地山村》ISO/IEC 7810 ID-1 身份卡・假卡・防偽檢測器・通用卡背最終整合印刷工作台
+     * 100% Offline Pure Vanilla JS — Zero External Libraries
+     * =========================================================================
+     */
+    (function () {
+      'use strict';
+
+      // ------------------------ Exact ISO/IEC 7810 ID-1 Geometry ------------------------
+      const CARD_W_MM = 85.60;
+      const CARD_H_MM = 53.98;
+      const CARD_R_MM = 3.18;
+      const CARD_W_PX = 1011;
+      const CARD_H_PX = 638;
+      const PX_PER_MM = CARD_W_PX / CARD_W_MM; // 11.81074766 px/mm
+
+      const A4_W_MM = 210.0;
+      const A4_H_MM = 297.0;
+      const A4_W_PX = 2480;
+      const A4_H_PX = 3508;
+      const A4_W_PT = 595.28;
+      const A4_H_PT = 841.89;
+
+      const PITCH_MM = 38.00;
+      const ID_M_LEFT = 23.80;
+      const ID_M_RIGHT = 61.80;
+      const ID_BAY_CENTER = 42.80;
+
+      const VER_M_LEFT = 4.80;
+      const VER_M_CENTER = 42.80;
+      const VER_M_RIGHT = 80.80;
+      const VER_RED_CENTER = 23.80;
+      const VER_BLUE_CENTER = 61.80;
+
+      const VER_DOCK_RED_DX = 19.00;
+      const VER_DOCK_BLUE_DX = -19.00;
+
+      // Locked Version 4 Cipher Constants
+      const V4 = {
+        stripH: 7.40,
+        topU: -2.65,
+        botU: 5.60,
+        recU: -0.98,
+        strokeW: 1.12
+      };
+
+      const STICKER_PRESETS = {
+        '50x15': { w: 50, h: 15 },
+        '45x15': { w: 45, h: 15 },
+        '42x15': { w: 42, h: 15 },
+        '40x12': { w: 40, h: 12 }
+      };
+
+      // ------------------------ All 7 Finalized Card Types ------------------------
+      const CARD_TYPES = {
+        real_red: {
+          id: 'real_red',
+          name: '真紅卡（紅隊・壞小孩）',
+          short: '真紅卡',
+          sub: '卡面：紅隊・壞小孩 ｜ 左槽檢測：RED',
+          face: 'red',
+          cipher: 'RED',
+          isFake: false,
+          isId: true,
+          tileCls: '',
+          memo: 'REAL RED · 真紅卡（壞小孩｜RED）',
+          fileTag: '真紅卡_壞小孩_RED'
+        },
+        real_blue: {
+          id: 'real_blue',
+          name: '真藍卡（藍隊・乖孩子）',
+          short: '真藍卡',
+          sub: '卡面：藍隊・乖孩子 ｜ 右槽檢測：BLUE',
+          face: 'blue',
+          cipher: 'BLUE',
+          isFake: false,
+          isId: true,
+          tileCls: '',
+          memo: 'REAL BLUE · 真藍卡（乖孩子｜BLUE）',
+          fileTag: '真藍卡_乖孩子_BLUE'
+        },
+        fake_blue_real_red: {
+          id: 'fake_blue_real_red',
+          name: '假藍真紅卡',
+          short: '假藍真紅',
+          sub: '卡面偽裝：藍隊・乖孩子 ｜ 左槽揭穿：RED',
+          face: 'blue',
+          cipher: 'RED',
+          isFake: true,
+          isId: true,
+          tileCls: 'fake-tile',
+          memo: 'FAKE BLUE/REAL RED · 假藍真紅（乖孩子面｜RED）',
+          fileTag: '假藍真紅卡_乖孩子面_RED'
+        },
+        fake_red_real_blue: {
+          id: 'fake_red_real_blue',
+          name: '假紅真藍卡',
+          short: '假紅真藍',
+          sub: '卡面偽裝：紅隊・壞小孩 ｜ 右槽揭穿：BLUE',
+          face: 'red',
+          cipher: 'BLUE',
+          isFake: true,
+          isId: true,
+          tileCls: 'fake-tile',
+          memo: 'FAKE RED/REAL BLUE · 假紅真藍（壞小孩面｜BLUE）',
+          fileTag: '假紅真藍卡_壞小孩面_BLUE'
+        },
+        staff: {
+          id: 'staff',
+          name: '工作人員卡',
+          short: '工作人員',
+          sub: '中央黑底白字「工作人員」＋ 雙槽無效中立金帶',
+          face: 'staff',
+          cipher: 'STAFF',
+          isFake: false,
+          isId: true,
+          tileCls: 'staff-tile',
+          memo: 'STAFF · 工作人員卡（黑底白字｜無效密鑰）',
+          fileTag: '工作人員卡_無效密鑰'
+        },
+        ver: {
+          id: 'ver',
+          name: '證件防偽檢測器',
+          short: '防偽檢測器',
+          sub: '頂邊雙槽 RED｜BLUE 解碼帶，全套通用',
+          face: 'ver',
+          cipher: 'VER',
+          isFake: false,
+          isId: false,
+          tileCls: '',
+          memo: 'DETECTOR · 證件防偽檢測器（RED｜BLUE）',
+          fileTag: '證件防偽檢測器'
+        },
+        back_c: {
+          id: 'back_c',
+          name: '通用卡背・款式 C',
+          short: '通用卡背C',
+          sub: '極致素雅燙金框，全套 6 款正卡一式兩用',
+          face: 'back_c',
+          cipher: 'BACK',
+          isFake: false,
+          isId: false,
+          tileCls: 'back-tile',
+          memo: 'BACK STYLE C · 通用卡背（極致素雅燙金框）',
+          fileTag: '通用卡背_款式C'
+        }
+      };
+
+      const ALL_7_KEYS = [
+        'real_red', 'real_blue', 'fake_blue_real_red', 'fake_red_real_blue', 'staff', 'ver', 'back_c'
+      ];
+      const ID_5_KEYS = ['real_red', 'real_blue', 'fake_blue_real_red', 'fake_red_real_blue', 'staff'];
+
+      // ------------------------ A4 8-Card Preset Sheets ------------------------
+      const A4_SHEETS = [
+        {
+          key: 'trial',
+          title: '全套實戰試印頁（5 款身份卡各 1 ＋ 檢測器 ×3）',
+          sub: '推薦先印 1 張雙面實測全套真卡、假卡、工作人員卡與檢測器',
+          slots: ['real_red', 'real_blue', 'fake_blue_real_red', 'fake_red_real_blue', 'staff', 'ver', 'ver', 'ver']
+        },
+        {
+          key: 'red8',
+          title: '真紅「紅隊・壞小孩」×8',
+          sub: '8 張標準真紅卡（卡面：紅隊・壞小孩｜密鑰：RED）',
+          slots: Array(8).fill('real_red')
+        },
+        {
+          key: 'blue8',
+          title: '真藍「藍隊・乖孩子」×8',
+          sub: '8 張標準真藍卡（卡面：藍隊・乖孩子｜密鑰：BLUE）',
+          slots: Array(8).fill('real_blue')
+        },
+        {
+          key: 'fake8',
+          title: '假卡專用頁（4 假藍真紅 ＋ 4 假紅真藍）',
+          sub: '8 張高難度假卡一次印齊',
+          slots: [
+            'fake_blue_real_red', 'fake_blue_real_red', 'fake_blue_real_red', 'fake_blue_real_red',
+            'fake_red_real_blue', 'fake_red_real_blue', 'fake_red_real_blue', 'fake_red_real_blue'
+          ]
+        },
+        {
+          key: 'fakestaff',
+          title: '假卡＋工作人員綜合頁（2 假藍真紅 ＋ 2 假紅真藍 ＋ 4 工作人員）',
+          sub: '補印假卡與工作人員最實用組合',
+          slots: [
+            'fake_blue_real_red', 'fake_blue_real_red',
+            'fake_red_real_blue', 'fake_red_real_blue',
+            'staff', 'staff', 'staff', 'staff'
+          ]
+        },
+        {
+          key: 'ver8',
+          title: '證件防偽檢測器 ×8',
+          sub: '8 張雙槽通用防偽檢測卡（RED / BLUE）',
+          slots: Array(8).fill('ver')
+        },
+        {
+          key: 'back8',
+          title: '通用卡背・款式 C ×8（專屬背面印刷頁）',
+          sub: '完全對稱居中，與任何正面頁 100% 雙面套準',
+          slots: Array(8).fill('back_c')
+        },
+        {
+          key: 'custom',
+          title: '🎛️ 自訂 8 格拼版（任意自由配搭 7 款卡片）',
+          sub: '於下方 1–8 號格逐格揀選',
+          slots: null
+        }
+      ];
+
+      // ------------------------ App State ------------------------
+      const state = {
+        activeTab: 'overview',
+        stickerKey: '50x15',
+        bleedMm: 2.0,
+        overviewShowSilver: false,
+        overviewShowBleedOverlay: true,
+
+        // Tab 2: Bench
+        benchCardKind: 'real_red',
+        benchShowSilver: true,
+        benchShowDebug: false,
+        verDxMm: VER_DOCK_RED_DX,
+        verDyMm: 0.0,
+        dragging: false,
+        dragStartX: 0,
+        dragStartY: 0,
+        dragOriginDx: 0,
+        dragOriginDy: 0,
+        benchMetrics: null,
+        animRaf: null,
+        cacheId: document.createElement('canvas'),
+        cacheVer: document.createElement('canvas'),
+
+        // Tab 3: Stealth & Blind
+        stealthDebug: false,
+        blindPair: 'red_vs_blue',
+        blindSwapped: false,
+        blindRevealed: false,
+
+        // Tab 4: Bleed Inspector & Export
+        bleedInspectCard: 'back_c',
+        shiftXMm: 0.0,
+        shiftYMm: 0.0,
+        singleCropMarks: false,
+        a4Key: 'trial',
+        a4ViewSide: 'front',
+        custom8Slots: [
+          'real_red', 'real_blue',
+          'fake_blue_real_red', 'fake_red_real_blue',
+          'staff', 'staff',
+          'ver', 'ver'
+        ]
+      };
+
+      const dom = {};
+
+      // ------------------------ Utility Helpers ------------------------
+      function showToast(msg, type) {
+        if (!dom.toastHost) return;
+        const el = document.createElement('div');
+        el.className = 'toast-item ' + (type || 'info');
+        el.textContent = msg;
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        dom.toastHost.appendChild(el);
+        requestAnimationFrame(() => {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        });
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-6px)';
+          setTimeout(() => el.remove(), 260);
+        }, 2900);
+      }
+
+      function roundRectPath(ctx, x, y, w, h, r) {
+        const rad = Math.max(0, Math.min(r, w / 2, h / 2));
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.lineTo(x + w - rad, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+        ctx.lineTo(x + w, y + h - rad);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+        ctx.lineTo(x + rad, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+        ctx.lineTo(x, y + rad);
+        ctx.quadraticCurveTo(x, y, x + rad, y);
+        ctx.closePath();
+      }
+
+      function tracePolylines(ctx, polylines) {
+        ctx.beginPath();
+        for (let i = 0; i < polylines.length; i++) {
+          const pts = polylines[i];
+          if (!pts || pts.length < 2) continue;
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let j = 1; j < pts.length; j++) ctx.lineTo(pts[j][0], pts[j][1]);
+        }
+      }
+
+      function strokeSingleLine(ctx, x1, y1, x2, y2) {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      }
+
+      function drawDiamond(ctx, cx, cy, rx, ry) {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - ry);
+        ctx.lineTo(cx + rx, cy);
+        ctx.lineTo(cx, cy + ry);
+        ctx.lineTo(cx - rx, cy);
+        ctx.closePath();
+      }
+
+      function getBleedPxDims(bleedMm) {
+        const totalWMm = CARD_W_MM + bleedMm * 2;
+        const totalHMm = CARD_H_MM + bleedMm * 2;
+        return {
+          wMm: totalWMm,
+          hMm: totalHMm,
+          wPx: Math.round(totalWMm * PX_PER_MM),
+          hPx: Math.round(totalHMm * PX_PER_MM)
+        };
+      }
+
+      // =========================================================================
+      // 3-PASS METALLIC GOLD BEVEL STROKE & EXACT V4 CIPHER POLYLINES
+      // =========================================================================
+      function strokeMetallicGoldPolylines(ctx, polylines, widthMm, gradY1, gradY2, debugColor) {
+        if (!polylines || !polylines.length) return;
+        ctx.save();
+        ctx.lineCap = 'butt';
+        ctx.lineJoin = 'miter';
+        ctx.miterLimit = 3;
+
+        // Pass 1: Dark obsidian drop shadow (#040A07)
+        ctx.strokeStyle = '#040A07';
+        ctx.lineWidth = widthMm + 0.42;
+        tracePolylines(ctx, polylines);
+        ctx.stroke();
+
+        // Pass 2: Metallic gold vertical gradient
+        if (debugColor) {
+          ctx.strokeStyle = debugColor;
+        } else {
+          const g = ctx.createLinearGradient(0, gradY1, 0, gradY2);
+          g.addColorStop(0.00, '#FFF2B8');
+          g.addColorStop(0.32, '#E5C158');
+          g.addColorStop(0.68, '#A87B24');
+          g.addColorStop(1.00, '#F6DC86');
+          ctx.strokeStyle = g;
+        }
+        ctx.lineWidth = widthMm;
+        tracePolylines(ctx, polylines);
+        ctx.stroke();
+
+        // Pass 3: Crisp thin ivory inner highlight ridge
+        if (!debugColor) {
+          ctx.strokeStyle = 'rgba(255, 249, 220, 0.52)';
+          ctx.lineWidth = Math.max(0.18, widthMm * 0.22);
+          tracePolylines(ctx, polylines);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function getLetterPolylines(word) {
+        const topU = V4.topU;
+        const botU = V4.botU;
+        if (word === 'RED') {
+          return [
+            [[-12.0, botU], [-12.0, topU], [-7.8, topU], [-6.8, topU + 1.0], [-6.8, 0.55], [-7.8, 1.35], [-12.0, 1.35]],
+            [[-8.8, 1.35], [-6.5, botU]],
+            [[2.6, topU], [-2.8, topU], [-2.8, botU], [2.6, botU]],
+            [[-2.8, 0.95], [1.8, 0.95]],
+            [[2.6, topU], [2.6, topU + 1.15]],
+            [[6.5, botU], [6.5, topU], [10.8, topU], [12.0, topU + 1.15], [12.0, botU - 1.15], [10.8, botU], [6.5, botU]]
+          ];
+        }
+        return [
+          [[-14.0, botU], [-14.0, topU], [-10.5, topU], [-9.5, topU + 0.95], [-9.5, 0.45], [-10.5, 1.05], [-14.0, 1.05]],
+          [[-10.5, 1.05], [-9.2, 1.75], [-9.2, botU - 1.05], [-10.4, botU], [-14.0, botU]],
+          [[-5.0, topU], [-5.0, botU], [-0.8, botU]],
+          [[1.0, topU], [1.0, botU - 1.15], [2.0, botU], [3.6, botU], [4.6, botU - 1.15], [4.6, topU]],
+          [[14.0, topU], [8.8, topU], [8.8, botU], [14.0, botU]],
+          [[8.8, 0.95], [13.2, 0.95]],
+          [[14.0, topU], [14.0, topU + 1.15]]
+        ];
+      }
+
+      function shiftPolylines(polylines, dx, dy) {
+        return polylines.map((pts) => pts.map(([x, y]) => [x + dx, y + dy]));
+      }
+
+      function drawCipherWordClipped(ctx, word, bayCenterX, seamY, isIdCard, showDebug) {
+        if (word !== 'RED' && word !== 'BLUE') return;
+        const world = shiftPolylines(getLetterPolylines(word), bayCenterX, seamY);
+        ctx.save();
+        ctx.beginPath();
+        if (isIdCard) {
+          ctx.rect(bayCenterX - 18.2, seamY + V4.topU - 0.8, 36.4, Math.abs(V4.topU) + 0.8);
+        } else {
+          ctx.rect(bayCenterX - 18.2, seamY, 36.4, V4.botU + 0.9);
+        }
+        ctx.clip();
+        const dbg = showDebug ? (word === 'RED' ? '#ff4466' : '#38bdf8') : null;
+        strokeMetallicGoldPolylines(ctx, world, V4.strokeW, seamY + V4.topU, seamY + V4.botU, dbg);
+        ctx.restore();
+      }
+
+      function drawAlignmentTriangle(ctx, x, seamY, isIdCard) {
+        const hw = 1.48;
+        const hh = 1.65;
+        ctx.save();
+        ctx.fillStyle = '#E5C158';
+        ctx.beginPath();
+        if (isIdCard) {
+          ctx.moveTo(x - hw, seamY);
+          ctx.lineTo(x, seamY - hh);
+          ctx.lineTo(x + hw, seamY);
+        } else {
+          ctx.moveTo(x - hw, seamY);
+          ctx.lineTo(x, seamY + hh);
+          ctx.lineTo(x + hw, seamY);
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#050f0b';
+        ctx.beginPath();
+        if (isIdCard) {
+          ctx.moveTo(x - hw * 0.42, seamY);
+          ctx.lineTo(x, seamY - hh * 0.48);
+          ctx.lineTo(x + hw * 0.42, seamY);
+        } else {
+          ctx.moveTo(x - hw * 0.42, seamY);
+          ctx.lineTo(x, seamY + hh * 0.48);
+          ctx.lineTo(x + hw * 0.42, seamY);
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        if (isIdCard) {
+          ctx.fillStyle = 'rgba(246, 228, 168, 0.82)';
+          drawDiamond(ctx, x, seamY - 4.30, 0.55, 0.65);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = '#F6E4A8';
+          ctx.beginPath();
+          ctx.moveTo(x - 1.05, seamY + 6.45);
+          ctx.lineTo(x + 1.05, seamY + 6.45);
+          ctx.lineTo(x, seamY + 5.25);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // VERSION 4 CIPHER BAND (ID CARD BOTTOM EDGE) + SEAM-SAFE BLEED BUFFER
+      // =========================================================================
+      function drawIdCipherBandV4(ctx, cipherWord, showDebug, bleedMm) {
+        const seamY = CARD_H_MM;
+        const yTop = CARD_H_MM - V4.stripH;
+        const b = bleedMm || 0;
+
+        // Extend dark buffer outward into bleed (left, right, and below u=0)
+        // NEVER stretch metallic gold strokes past u=0!
+        if (b > 0) {
+          ctx.fillStyle = '#040c09';
+          ctx.fillRect(-b, yTop, CARD_W_MM + b * 2, V4.stripH + b);
+        }
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, yTop, CARD_W_MM, V4.stripH);
+        ctx.clip();
+
+        const bg = ctx.createLinearGradient(0, yTop, 0, seamY);
+        bg.addColorStop(0.0, '#040b08');
+        bg.addColorStop(0.35, '#071711');
+        bg.addColorStop(1.0, '#040c09');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, yTop, CARD_W_MM, V4.stripH);
+
+        ctx.strokeStyle = '#C9A23A';
+        ctx.lineWidth = 0.34;
+        strokeSingleLine(ctx, -b, yTop + 0.18, CARD_W_MM + b, yTop + 0.18);
+
+        const topY = seamY + V4.topU;
+        const recY = seamY + V4.recU;
+        const friezeTop = yTop + 1.05;
+        const friezeBot = seamY - 3.65;
+
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.58)';
+        ctx.lineWidth = 0.24;
+        strokeSingleLine(ctx, 2.4, friezeTop, CARD_W_MM - 2.4, friezeTop);
+        strokeSingleLine(ctx, 2.4, friezeBot, CARD_W_MM - 2.4, friezeBot);
+
+        ctx.fillStyle = 'rgba(229, 193, 88, 0.52)';
+        const fMid = (friezeTop + friezeBot) / 2;
+        for (let x = 4.8; x <= CARD_W_MM - 4.7; x += 3.80) {
+          drawDiamond(ctx, x, fMid, 0.45, 0.45);
+          ctx.fill();
+        }
+
+        const wingGlyphs = [
+          [[3.2, seamY], [3.2, topY], [6.4, topY], [7.4, topY + 0.95], [7.4, seamY]],
+          [[13.4, topY], [9.4, topY], [9.4, seamY]],
+          [[13.4, topY], [13.4, topY + 1.15]],
+          [[11.4, topY], [11.4, recY]],
+          [[15.4, seamY], [15.4, topY], [18.8, topY], [19.8, topY + 1.0], [19.8, seamY]],
+          [[21.5, topY], [21.5, recY]],
+
+          [[64.1, topY], [64.1, recY]],
+          [[65.8, seamY], [65.8, topY], [69.0, topY], [70.0, topY + 0.95], [70.0, seamY]],
+          [[76.2, topY], [72.2, topY], [72.2, seamY]],
+          [[76.2, topY], [76.2, topY + 1.15]],
+          [[74.2, topY], [74.2, recY]],
+          [[78.2, seamY], [78.2, topY], [81.4, topY], [82.4, topY + 1.0], [82.4, seamY]]
+        ];
+
+        let centerDecoysLocal;
+        if (cipherWord === 'RED') {
+          centerDecoysLocal = [
+            [[-16.4, 0], [-16.4, V4.topU], [-14.0, V4.topU], [-14.0, V4.recU]],
+            [[-5.2, V4.topU], [-4.4, V4.topU]],
+            [[-5.0, V4.topU], [-5.0, V4.recU]],
+            [[3.6, V4.topU], [4.9, V4.topU], [4.9, V4.recU]],
+            [[15.8, 0], [15.8, V4.topU], [17.4, V4.topU], [17.4, -1.35]],
+            [[14.0, V4.topU], [14.0, V4.recU]]
+          ];
+        } else if (cipherWord === 'BLUE') {
+          centerDecoysLocal = [
+            [[-17.4, -1.35], [-17.4, V4.topU], [-16.4, V4.topU], [-16.4, 0]],
+            [[-7.8, V4.topU], [-6.4, V4.topU]],
+            [[-6.9, V4.topU], [-6.9, V4.recU]],
+            [[-3.2, V4.topU], [-0.8, V4.topU], [-0.8, -1.35]],
+            [[-2.8, V4.topU], [-2.8, V4.recU]],
+            [[2.8, V4.topU], [2.8, -1.35]],
+            [[6.0, V4.topU], [7.2, V4.topU]],
+            [[6.6, V4.topU], [6.6, V4.recU]],
+            [[16.4, 0], [16.4, V4.topU], [17.4, V4.topU], [17.4, -1.35]]
+          ];
+        } else {
+          // STAFF: Neutral crossings strictly at {-16.4, -0.9, +2.8, +10.4, +15.8}
+          centerDecoysLocal = [
+            [[-16.4, 0], [-16.4, V4.topU], [-13.4, V4.topU], [-13.4, V4.recU]],
+            [[-10.8, V4.topU], [-7.4, V4.topU], [-7.4, V4.recU]],
+            [[-10.8, V4.topU], [-10.8, V4.recU]],
+            [[-5.2, V4.topU], [-0.9, V4.topU], [-0.9, 0]],
+            [[-5.2, V4.topU], [-5.2, V4.recU]],
+            [[2.8, 0], [2.8, V4.topU], [6.2, V4.topU], [6.2, V4.recU]],
+            [[10.4, 0], [10.4, V4.topU], [13.2, V4.topU], [13.2, V4.recU]],
+            [[15.8, 0], [15.8, V4.topU], [17.4, V4.topU], [17.4, -1.35]]
+          ];
+        }
+
+        const centerDecoysWorld = shiftPolylines(centerDecoysLocal, ID_BAY_CENTER, seamY);
+        strokeMetallicGoldPolylines(ctx, wingGlyphs, V4.strokeW, topY, seamY + V4.botU, null);
+        strokeMetallicGoldPolylines(
+          ctx,
+          centerDecoysWorld,
+          V4.strokeW,
+          topY,
+          seamY + V4.botU,
+          (cipherWord === 'STAFF' && showDebug) ? '#94a3b8' : null
+        );
+
+        drawCipherWordClipped(ctx, cipherWord, ID_BAY_CENTER, seamY, true, showDebug);
+
+        if (showDebug) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.88)';
+          ctx.lineWidth = 0.24;
+          ctx.setLineDash([0.8, 0.6]);
+          strokeSingleLine(ctx, ID_M_LEFT, yTop, ID_M_LEFT, seamY);
+          strokeSingleLine(ctx, ID_M_RIGHT, yTop, ID_M_RIGHT, seamY);
+          strokeSingleLine(ctx, 0, seamY + V4.topU, CARD_W_MM, seamY + V4.topU);
+          ctx.restore();
+        }
+
+        drawAlignmentTriangle(ctx, ID_M_LEFT, seamY, true);
+        drawAlignmentTriangle(ctx, ID_M_RIGHT, seamY, true);
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // VERIFIER TOP DECODER BAND + SEAM-SAFE BLEED BUFFER
+      // =========================================================================
+      function drawVerifierDecoderBand(ctx, showDebug, bleedMm) {
+        const stripH = V4.stripH;
+        const seamY = 0;
+        const b = bleedMm || 0;
+
+        if (b > 0) {
+          ctx.fillStyle = '#040c09';
+          ctx.fillRect(-b, -b, CARD_W_MM + b * 2, stripH + b);
+        }
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, CARD_W_MM, stripH);
+        ctx.clip();
+
+        const bg = ctx.createLinearGradient(0, 0, 0, stripH);
+        bg.addColorStop(0.0, '#040c09');
+        bg.addColorStop(0.75, '#071812');
+        bg.addColorStop(1.0, '#040b08');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, CARD_W_MM, stripH);
+
+        const redTint = ctx.createLinearGradient(0, 0, 0, stripH);
+        redTint.addColorStop(0, 'rgba(160, 20, 44, 0.14)');
+        redTint.addColorStop(1, 'rgba(160, 20, 44, 0.02)');
+        ctx.fillStyle = redTint;
+        ctx.fillRect(VER_M_LEFT, 0, PITCH_MM, stripH);
+
+        const blueTint = ctx.createLinearGradient(0, 0, 0, stripH);
+        blueTint.addColorStop(0, 'rgba(24, 78, 156, 0.16)');
+        blueTint.addColorStop(1, 'rgba(24, 78, 156, 0.02)');
+        ctx.fillStyle = blueTint;
+        ctx.fillRect(VER_M_CENTER, 0, PITCH_MM, stripH);
+
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.42)';
+        ctx.lineWidth = 0.24;
+        const guideY = V4.botU + 0.95;
+        strokeSingleLine(ctx, VER_M_LEFT + 1.8, guideY, VER_M_CENTER - 1.8, guideY);
+        strokeSingleLine(ctx, VER_M_CENTER + 1.8, guideY, VER_M_RIGHT - 1.8, guideY);
+
+        ctx.strokeStyle = '#C9A23A';
+        ctx.lineWidth = 0.34;
+        strokeSingleLine(ctx, -b, stripH - 0.18, CARD_W_MM + b, stripH - 0.18);
+
+        drawCipherWordClipped(ctx, 'RED', VER_RED_CENTER, seamY, false, showDebug);
+        drawCipherWordClipped(ctx, 'BLUE', VER_BLUE_CENTER, seamY, false, showDebug);
+
+        if (showDebug) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.85)';
+          ctx.lineWidth = 0.22;
+          ctx.setLineDash([0.8, 0.6]);
+          strokeSingleLine(ctx, VER_M_LEFT, 0, VER_M_LEFT, stripH);
+          strokeSingleLine(ctx, VER_M_CENTER, 0, VER_M_CENTER, stripH);
+          strokeSingleLine(ctx, VER_M_RIGHT, 0, VER_M_RIGHT, stripH);
+          ctx.restore();
+        }
+
+        drawAlignmentTriangle(ctx, VER_M_LEFT, seamY, false);
+        drawAlignmentTriangle(ctx, VER_M_CENTER, seamY, false);
+        drawAlignmentTriangle(ctx, VER_M_RIGHT, seamY, false);
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // ORIGINAL PINE-GREEN × ANTIQUE GOLD ARTWORK HELPERS
+      // =========================================================================
+      function drawSnowflake(ctx, cx, cy, r, alpha) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = '#e6f4ee';
+        ctx.lineWidth = Math.max(0.14, r * 0.065);
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 6; i++) {
+          ctx.rotate(Math.PI / 3);
+          ctx.beginPath();
+          ctx.moveTo(0, 0); ctx.lineTo(0, -r);
+          ctx.moveTo(0, -r * 0.54); ctx.lineTo(r * 0.24, -r * 0.74);
+          ctx.moveTo(0, -r * 0.54); ctx.lineTo(-r * 0.24, -r * 0.74);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawPineBranch(ctx, x, y, angle, len, mirror) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.scale(1, mirror);
+        ctx.strokeStyle = '#091f16';
+        ctx.lineWidth = 0.34;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(len * 0.5, -len * 0.06, len, 0);
+        ctx.stroke();
+
+        const steps = Math.floor(len * 2.1);
+        for (let i = 1; i < steps; i++) {
+          const t = i / steps;
+          const bx = t * len;
+          const by = -Math.sin(t * Math.PI) * len * 0.04;
+          const nLen = (1 - t * 0.4) * 2.9;
+          ctx.strokeStyle = i % 3 === 0 ? '#1b4a36' : '#0f3022';
+          ctx.lineWidth = 0.23;
+          ctx.beginPath();
+          ctx.moveTo(bx, by); ctx.lineTo(bx + nLen * 0.54, by - nLen * 0.8);
+          ctx.moveTo(bx, by); ctx.lineTo(bx + nLen * 0.46, by + nLen * 0.76);
+          ctx.stroke();
+          if (i % 5 === 0) {
+            ctx.strokeStyle = 'rgba(218, 240, 232, 0.34)';
+            ctx.lineWidth = 0.13;
+            ctx.beginPath();
+            ctx.moveTo(bx + nLen * 0.3, by - nLen * 0.48);
+            ctx.lineTo(bx + nLen * 0.54, by - nLen * 0.8);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawHollyLeaf(ctx, x, y, angle, scale) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.scale(scale, scale);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(1.5, -1.6, 3.1, -2.0);
+        ctx.quadraticCurveTo(3.3, -0.7, 5.1, -1.6);
+        ctx.quadraticCurveTo(5.8, -0.45, 7.4, 0);
+        ctx.quadraticCurveTo(5.8, 0.45, 5.1, 1.6);
+        ctx.quadraticCurveTo(3.3, 0.7, 3.1, 2.0);
+        ctx.quadraticCurveTo(1.5, 1.6, 0, 0);
+        ctx.closePath();
+
+        const g = ctx.createLinearGradient(0, -2, 7.4, 2);
+        g.addColorStop(0, '#0a2419');
+        g.addColorStop(0.5, '#1b4f3a');
+        g.addColorStop(1, '#081b12');
+        ctx.fillStyle = g;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(208, 234, 224, 0.44)';
+        ctx.lineWidth = 0.18;
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(235, 215, 155, 0.32)';
+        ctx.lineWidth = 0.13;
+        strokeSingleLine(ctx, 0.4, 0, 6.4, 0);
+        ctx.restore();
+      }
+
+      function drawWinterBerries(ctx, cx, cy, scale) {
+        const pts = [[0, 0, 1.08], [1.55, -0.48, 0.94], [0.85, 1.15, 0.92]];
+        pts.forEach(([bx, by, br]) => {
+          const x = cx + bx * scale;
+          const y = cy + by * scale;
+          const r = br * scale;
+          const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
+          g.addColorStop(0, '#c8233c');
+          g.addColorStop(0.55, '#7a0d20');
+          g.addColorStop(1, '#2d040c');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(255, 245, 240, 0.65)';
+          ctx.beginPath(); ctx.arc(x - r * 0.28, y - r * 0.28, r * 0.22, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      function drawGothicCorner(ctx, x, y, sx, sy) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(sx, sy);
+        ctx.strokeStyle = 'rgba(229, 193, 88, 0.78)';
+        ctx.lineWidth = 0.26;
+        ctx.beginPath();
+        ctx.moveTo(0, 5.2);
+        ctx.quadraticCurveTo(0, 0, 5.2, 0);
+        ctx.moveTo(0.95, 3.6);
+        ctx.quadraticCurveTo(1.2, 1.2, 3.6, 0.95);
+        ctx.stroke();
+        ctx.fillStyle = '#F6DC86';
+        ctx.beginPath(); ctx.arc(1.5, 1.5, 0.38, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      function drawBasePineBackground(ctx, bleedMm, centerYFactor) {
+        const b = bleedMm || 0;
+        const bg = ctx.createRadialGradient(
+          CARD_W_MM * 0.5, CARD_H_MM * centerYFactor, 4,
+          CARD_W_MM * 0.5, CARD_H_MM * 0.5, 58 + b
+        );
+        bg.addColorStop(0.0, '#123024');
+        bg.addColorStop(0.55, '#0A1D16');
+        bg.addColorStop(1.0, '#050F0B');
+        ctx.fillStyle = bg;
+        ctx.fillRect(-b, -b, CARD_W_MM + b * 2, CARD_H_MM + b * 2);
+
+        // Subtle linen crosshatch extending into bleed
+        ctx.save();
+        ctx.strokeStyle = 'rgba(246, 228, 168, 0.025)';
+        ctx.lineWidth = 0.12;
+        for (let x = -b; x <= CARD_W_MM + b; x += 2.2) strokeSingleLine(ctx, x, -b, x, CARD_H_MM + b);
+        for (let y = -b; y <= CARD_H_MM + b; y += 2.2) strokeSingleLine(ctx, -b, y, CARD_W_MM + b, y);
+        ctx.restore();
+      }
+
+      function drawPineGoldBackdrop(ctx, isVerifier, reservedEdgeMm, bleedMm) {
+        drawBasePineBackground(ctx, bleedMm, isVerifier ? 0.56 : 0.35);
+
+        const glow = ctx.createRadialGradient(
+          CARD_W_MM * 0.5, isVerifier ? 24 : 11, 2,
+          CARD_W_MM * 0.5, isVerifier ? 24 : 11, 30
+        );
+        glow.addColorStop(0, 'rgba(212, 175, 55, 0.10)');
+        glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, CARD_W_MM, CARD_H_MM);
+
+        if (!isVerifier) {
+          drawSnowflake(ctx, 11.4, 8.6, 3.2, 0.18);
+          drawSnowflake(ctx, 74.2, 8.8, 3.0, 0.18);
+          drawSnowflake(ctx, 7.6, 31.8, 3.2, 0.13);
+          drawSnowflake(ctx, 78.0, 31.6, 3.2, 0.13);
+
+          drawPineBranch(ctx, 1.3, 2.2, 0.22, 12.2, 1);
+          drawPineBranch(ctx, 1.9, 1.3, 1.24, 10.4, -1);
+          drawHollyLeaf(ctx, 2.9, 3.1, 0.56, 0.84);
+          drawHollyLeaf(ctx, 3.2, 2.4, 1.26, 0.70);
+          drawWinterBerries(ctx, 3.5, 3.4, 0.65);
+
+          drawPineBranch(ctx, CARD_W_MM - 1.3, 2.2, Math.PI - 0.22, 12.2, -1);
+          drawPineBranch(ctx, CARD_W_MM - 1.9, 1.3, Math.PI - 1.24, 10.4, 1);
+          drawHollyLeaf(ctx, CARD_W_MM - 2.9, 3.1, Math.PI - 0.56, 0.84);
+          drawHollyLeaf(ctx, CARD_W_MM - 3.2, 2.4, Math.PI - 1.26, 0.70);
+          drawWinterBerries(ctx, CARD_W_MM - 4.9, 3.4, 0.65);
+        } else {
+          drawSnowflake(ctx, 11.0, 42.6, 3.3, 0.16);
+          drawSnowflake(ctx, 74.6, 42.6, 3.3, 0.16);
+
+          drawPineBranch(ctx, 1.4, CARD_H_MM - 2.2, -0.24, 11.8, -1);
+          drawHollyLeaf(ctx, 3.0, CARD_H_MM - 3.1, -0.58, 0.82);
+          drawWinterBerries(ctx, 3.6, CARD_H_MM - 3.5, 0.64);
+
+          drawPineBranch(ctx, CARD_W_MM - 1.4, CARD_H_MM - 2.2, Math.PI + 0.24, 11.8, 1);
+          drawHollyLeaf(ctx, CARD_W_MM - 3.0, CARD_H_MM - 3.1, Math.PI + 0.58, 0.82);
+          drawWinterBerries(ctx, CARD_W_MM - 4.9, CARD_H_MM - 3.5, 0.64);
+        }
+
+        const fGrad = ctx.createLinearGradient(0, 0, CARD_W_MM, CARD_H_MM);
+        fGrad.addColorStop(0.00, '#F6E4A8');
+        fGrad.addColorStop(0.32, '#D4AF37');
+        fGrad.addColorStop(0.68, '#A67C23');
+        fGrad.addColorStop(1.00, '#ECD17D');
+
+        const yTop = isVerifier ? reservedEdgeMm + 0.65 : 1.95;
+        const yBot = isVerifier ? CARD_H_MM - 1.95 : CARD_H_MM - reservedEdgeMm - 0.65;
+        const fh = yBot - yTop;
+
+        ctx.save();
+        ctx.strokeStyle = fGrad;
+        ctx.lineWidth = 0.42;
+        roundRectPath(ctx, 1.95, yTop, CARD_W_MM - 3.90, fh, 1.85);
+        ctx.stroke();
+
+        ctx.lineWidth = 0.18;
+        ctx.globalAlpha = 0.72;
+        roundRectPath(ctx, 2.90, yTop + 0.82, CARD_W_MM - 5.80, fh - 1.64, 1.25);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        drawGothicCorner(ctx, 2.90, yTop + 0.82, 1, 1);
+        drawGothicCorner(ctx, CARD_W_MM - 2.90, yTop + 0.82, -1, 1);
+        drawGothicCorner(ctx, 2.90, yBot - 0.82, 1, -1);
+        drawGothicCorner(ctx, CARD_W_MM - 2.90, yBot - 0.82, -1, -1);
+        ctx.restore();
+      }
+
+      function drawAntiqueGoldTitle(ctx, text, cx, cy, fontSizeMm, letterGapFactor) {
+        const chars = Array.from(text);
+        const step = fontSizeMm * (letterGapFactor || 1.18);
+        const startX = cx - ((chars.length - 1) * step) / 2;
+
+        ctx.save();
+        ctx.font = `900 ${fontSizeMm.toFixed(2)}px "Noto Serif TC", "PMingLiU", "Songti TC", "STSong", Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        ctx.fillStyle = '#030806';
+        chars.forEach((ch, idx) => ctx.fillText(ch, startX + idx * step + 0.24, cy + 0.28));
+
+        const tg = ctx.createLinearGradient(0, cy - fontSizeMm * 0.52, 0, cy + fontSizeMm * 0.52);
+        tg.addColorStop(0.00, '#FFF6CE');
+        tg.addColorStop(0.36, '#E8C663');
+        tg.addColorStop(0.72, '#B6892B');
+        tg.addColorStop(1.00, '#F5DC8A');
+        ctx.fillStyle = tg;
+        chars.forEach((ch, idx) => ctx.fillText(ch, startX + idx * step, cy));
+        ctx.restore();
+      }
+
+      function drawSilverScratchPreview(ctx, x, y, w, h) {
+        ctx.save();
+        roundRectPath(ctx, x, y, w, h, 1.3);
+        const sg = ctx.createLinearGradient(x, y, x + w, y + h);
+        sg.addColorStop(0.00, '#c8cfd6');
+        sg.addColorStop(0.24, '#eff3f7');
+        sg.addColorStop(0.48, '#9fa8b3');
+        sg.addColorStop(0.75, '#e2e8ef');
+        sg.addColorStop(1.00, '#8d97a4');
+        ctx.fillStyle = sg;
+        ctx.fill();
+        ctx.clip();
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+        ctx.lineWidth = 0.14;
+        for (let py = y + 0.5; py < y + h; py += 0.65) strokeSingleLine(ctx, x, py, x + w, py);
+        ctx.strokeStyle = 'rgba(51, 65, 85, 0.16)';
+        ctx.lineWidth = 0.22;
+        for (let sx = x - 4; sx < x + w + 4; sx += 3.8) strokeSingleLine(ctx, sx, y, sx + 4.4, y + h);
+
+        ctx.fillStyle = 'rgba(25, 35, 48, 0.70)';
+        ctx.font = '700 2.30px "Noto Serif TC", "PMingLiU", "PingFang TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('銀 箔 刮 刮 貼 紙（預覽）', x + w / 2, y + h / 2 + 0.1);
+        ctx.restore();
+
+        ctx.save();
+        roundRectPath(ctx, x, y, w, h, 1.3);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 0.26;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // UNIVERSAL CARD BACK — STYLE C (極致素雅燙金框)
+      // =========================================================================
+      function drawBackStyleC(ctx, bleedMm) {
+        drawBasePineBackground(ctx, bleedMm, 0.5);
+
+        // Subtle warm center glow
+        const glow = ctx.createRadialGradient(
+          CARD_W_MM * 0.5, CARD_H_MM * 0.5, 2,
+          CARD_W_MM * 0.5, CARD_H_MM * 0.5, 34
+        );
+        glow.addColorStop(0, 'rgba(212, 175, 55, 0.08)');
+        glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, CARD_W_MM, CARD_H_MM);
+
+        // Perfectly symmetric 4-sided antique gold double frame
+        const fGrad = ctx.createLinearGradient(0, 0, CARD_W_MM, CARD_H_MM);
+        fGrad.addColorStop(0.00, '#F6E4A8');
+        fGrad.addColorStop(0.32, '#D4AF37');
+        fGrad.addColorStop(0.68, '#A67C23');
+        fGrad.addColorStop(1.00, '#ECD17D');
+
+        ctx.save();
+        ctx.strokeStyle = fGrad;
+        ctx.lineWidth = 0.42;
+        roundRectPath(ctx, 1.95, 1.95, CARD_W_MM - 3.90, CARD_H_MM - 3.90, 1.85);
+        ctx.stroke();
+
+        ctx.lineWidth = 0.18;
+        ctx.globalAlpha = 0.72;
+        roundRectPath(ctx, 2.90, 2.90, CARD_W_MM - 5.80, CARD_H_MM - 5.80, 1.25);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        // 4 Gothic Corners
+        drawGothicCorner(ctx, 2.90, 2.90, 1, 1);
+        drawGothicCorner(ctx, CARD_W_MM - 2.90, 2.90, -1, 1);
+        drawGothicCorner(ctx, 2.90, CARD_H_MM - 2.90, 1, -1);
+        drawGothicCorner(ctx, CARD_W_MM - 2.90, CARD_H_MM - 2.90, -1, -1);
+
+        // Minimal small gold diamonds at the 4 side midpoints
+        ctx.fillStyle = '#F6DC86';
+        drawDiamond(ctx, CARD_W_MM / 2, 2.42, 0.75, 0.75); ctx.fill();
+        drawDiamond(ctx, CARD_W_MM / 2, CARD_H_MM - 2.42, 0.75, 0.75); ctx.fill();
+        drawDiamond(ctx, 2.42, CARD_H_MM / 2, 0.75, 0.75); ctx.fill();
+        drawDiamond(ctx, CARD_W_MM - 2.42, CARD_H_MM / 2, 0.75, 0.75); ctx.fill();
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // UNIFIED CARD RENDERER (Supports bleedMm, preview bleed overlay, single crop marks)
+      // =========================================================================
+      function renderCard(canvas, cardKind, opts) {
+        const bleedMm = opts.bleedMm !== undefined ? opts.bleedMm : 0;
+        const totalWMm = CARD_W_MM + bleedMm * 2;
+        const totalHMm = CARD_H_MM + bleedMm * 2;
+
+        const targetW = opts.width || Math.round(totalWMm * PX_PER_MM);
+        const targetH = opts.height || Math.round(targetW * (totalHMm / totalWMm));
+
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, targetW, targetH);
+
+        ctx.save();
+        ctx.scale(targetW / totalWMm, targetH / totalHMm);
+        ctx.translate(bleedMm, bleedMm);
+
+        // Clip rounded corners ONLY when net size (bleed === 0) and clipRounded !== false
+        if (bleedMm === 0 && opts.clipRounded !== false) {
+          roundRectPath(ctx, 0, 0, CARD_W_MM, CARD_H_MM, CARD_R_MM);
+          ctx.clip();
+        }
+
+        if (cardKind === 'back_c') {
+          drawBackStyleC(ctx, bleedMm);
+        } else if (cardKind === 'ver') {
+          drawPineGoldBackdrop(ctx, true, V4.stripH, bleedMm);
+          drawVerifierDecoderBand(ctx, Boolean(opts.showDebug), bleedMm);
+
+          const drawPill = (x, y, w, h, txt, stroke, fill, col) => {
+            ctx.save();
+            roundRectPath(ctx, x, y, w, h, 0.85);
+            ctx.fillStyle = fill; ctx.fill();
+            ctx.strokeStyle = stroke; ctx.lineWidth = 0.22; ctx.stroke();
+            ctx.fillStyle = col;
+            ctx.font = '700 1.78px "PingFang TC", "Microsoft JhengHei", sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(txt, x + w / 2, y + h / 2 + 0.08);
+            ctx.restore();
+          };
+          drawPill(VER_M_LEFT + 1.4, 9.25, PITCH_MM - 2.8, 3.45, '▲ 左槽對位區（左＋中 ▲）', 'rgba(224,79,104,0.75)', 'rgba(98,14,29,0.42)', '#ffe4e6');
+          drawPill(VER_M_CENTER + 1.4, 9.25, PITCH_MM - 2.8, 3.45, '▲ 右槽對位區（中＋右 ▲）', 'rgba(96,165,250,0.75)', 'rgba(14,48,96,0.44)', '#dbeafe');
+
+          drawAntiqueGoldTitle(ctx, '證件防偽檢測器', CARD_W_MM / 2, 20.6, 4.95, 1.15);
+
+          const divY = 25.8;
+          ctx.save();
+          const dg = ctx.createLinearGradient(12, divY, CARD_W_MM - 12, divY);
+          dg.addColorStop(0.0, 'rgba(212, 175, 55, 0)');
+          dg.addColorStop(0.25, 'rgba(212, 175, 55, 0.65)');
+          dg.addColorStop(0.50, '#FFF2B8');
+          dg.addColorStop(0.75, 'rgba(212, 175, 55, 0.65)');
+          dg.addColorStop(1.0, 'rgba(212, 175, 55, 0)');
+          ctx.strokeStyle = dg; ctx.lineWidth = 0.28;
+          strokeSingleLine(ctx, 12, divY, CARD_W_MM - 12, divY);
+          ctx.fillStyle = '#F6DC86';
+          drawDiamond(ctx, CARD_W_MM / 2, divY, 0.95, 0.95); ctx.fill();
+          drawDiamond(ctx, CARD_W_MM / 2 - 4.2, divY, 0.45, 0.45); ctx.fill();
+          drawDiamond(ctx, CARD_W_MM / 2 + 4.2, divY, 0.45, 0.45); ctx.fill();
+          ctx.restore();
+
+          const bx = 7.4, by = 29.8, bw = CARD_W_MM - 14.8, bh = 13.6;
+          ctx.save();
+          roundRectPath(ctx, bx, by, bw, bh, 1.5);
+          const bgBox = ctx.createLinearGradient(bx, by, bx, by + bh);
+          bgBox.addColorStop(0, 'rgba(7, 21, 15, 0.92)');
+          bgBox.addColorStop(1, 'rgba(4, 13, 9, 0.95)');
+          ctx.fillStyle = bgBox; ctx.fill();
+          ctx.strokeStyle = 'rgba(212, 175, 55, 0.56)'; ctx.lineWidth = 0.30; ctx.stroke();
+          ctx.strokeStyle = 'rgba(246, 228, 168, 0.22)'; ctx.lineWidth = 0.14;
+          roundRectPath(ctx, bx + 0.75, by + 0.75, bw - 1.5, bh - 1.5, 1.0); ctx.stroke();
+
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#F6E4A8';
+          ctx.font = '700 2.38px "Noto Serif TC", "PMingLiU", "PingFang TC", Georgia, serif';
+          ctx.fillText('將「臨時村民證」底邊貼齊本卡頂邊，', CARD_W_MM / 2, by + 4.8);
+          ctx.fillText('左右滑動對齊雙金菱 ◆ 即顯真身', CARD_W_MM / 2, by + 9.0);
+          ctx.restore();
+
+          ctx.fillStyle = 'rgba(212, 175, 55, 0.48)';
+          ctx.font = '600 1.55px "Noto Serif TC", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('ISO/IEC 7810 ID-1 實體防偽校驗卡 · 85.60 × 53.98 mm', CARD_W_MM / 2, 48.8);
+        } else {
+          // 5 Identity Cards
+          const cardDef = CARD_TYPES[cardKind] || CARD_TYPES.real_red;
+          drawPineGoldBackdrop(ctx, false, V4.stripH, bleedMm);
+          drawAntiqueGoldTitle(ctx, '極地山村', CARD_W_MM / 2, 5.75, 4.45, 1.24);
+
+          const subY = 9.25;
+          ctx.save();
+          ctx.strokeStyle = 'rgba(229, 193, 88, 0.60)'; ctx.lineWidth = 0.22;
+          strokeSingleLine(ctx, 21.0, subY, 34.4, subY);
+          strokeSingleLine(ctx, 51.2, subY, 64.6, subY);
+          ctx.fillStyle = '#F6E4A8';
+          [35.2, 50.4].forEach((dx) => { drawDiamond(ctx, dx, subY, 0.45, 0.45); ctx.fill(); });
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.font = '700 2.02px "Noto Serif TC", "PMingLiU", "Songti TC", Georgia, serif';
+          ctx.fillStyle = '#040a07';
+          ctx.fillText('臨 時 村 民 證', CARD_W_MM / 2 + 0.12, subY + 0.14);
+          ctx.fillStyle = '#EFE0AF';
+          ctx.fillText('臨 時 村 民 證', CARD_W_MM / 2, subY);
+          ctx.restore();
+
+          // Name Box
+          const nbW = 68.0, nbH = 9.8, nbX = (CARD_W_MM - nbW) / 2, nbY = 11.75;
+          ctx.save();
+          const pGrad = ctx.createLinearGradient(nbX, nbY, nbX, nbY + nbH);
+          pGrad.addColorStop(0, '#FAF5E8'); pGrad.addColorStop(1, '#EFE5CC');
+          roundRectPath(ctx, nbX, nbY, nbW, nbH, 1.25);
+          ctx.fillStyle = pGrad; ctx.fill();
+          ctx.strokeStyle = '#C9A23A'; ctx.lineWidth = 0.36; ctx.stroke();
+          ctx.fillStyle = '#19221d';
+          ctx.font = '700 2.85px "Noto Serif TC", "PMingLiU", "Songti TC", Georgia, serif';
+          ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+          ctx.fillText('姓名', nbX + 2.8, nbY + nbH * 0.54);
+          ctx.strokeStyle = 'rgba(138, 106, 38, 0.35)'; ctx.lineWidth = 0.20;
+          strokeSingleLine(ctx, nbX + 10.4, nbY + 1.8, nbX + 10.4, nbY + nbH - 1.8);
+          ctx.strokeStyle = '#111814'; ctx.lineWidth = 0.36;
+          strokeSingleLine(ctx, nbX + 12.6, nbY + nbH - 2.1, nbX + nbW - 3.0, nbY + nbH - 2.1);
+          ctx.restore();
+
+          // True Identity Scratch Box
+          const st = STICKER_PRESETS[opts.stickerKey || state.stickerKey] || STICKER_PRESETS['50x15'];
+          const stCX = CARD_W_MM / 2;
+          const stCY = 35.1;
+          const stX = stCX - st.w / 2;
+          const stY = stCY - st.h / 2;
+
+          ctx.save();
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#E8D59B';
+          ctx.font = '700 1.92px "Noto Serif TC", "PMingLiU", "Songti TC", Georgia, serif';
+          ctx.fillText('— 真 實 身 份 —', stCX, Math.min(25.1, stY - 1.55));
+          ctx.restore();
+
+          const inW = st.w - 2.0, inH = st.h - 2.0;
+          const inX = stCX - inW / 2, inY = stCY - inH / 2;
+
+          ctx.save();
+          const velGrad = ctx.createLinearGradient(inX, inY, inX + inW, inY + inH);
+          let roleTxt = '', textColor = '#FFFFFF';
+          if (cardDef.face === 'red') {
+            velGrad.addColorStop(0, '#781022');
+            velGrad.addColorStop(0.5, '#540a16');
+            velGrad.addColorStop(1, '#33040c');
+            roleTxt = '紅隊・壞小孩';
+            textColor = '#FCE8C5';
+          } else if (cardDef.face === 'blue') {
+            velGrad.addColorStop(0, '#103864');
+            velGrad.addColorStop(0.5, '#0b2645');
+            velGrad.addColorStop(1, '#061529');
+            roleTxt = '藍隊・乖孩子';
+            textColor = '#E0F2FE';
+          } else {
+            velGrad.addColorStop(0, '#151515');
+            velGrad.addColorStop(1, '#060606');
+            roleTxt = '工作人員';
+            textColor = '#FFFFFF';
+          }
+
+          roundRectPath(ctx, inX, inY, inW, inH, 1.15);
+          ctx.fillStyle = velGrad; ctx.fill();
+          ctx.strokeStyle = '#D4AF37'; ctx.lineWidth = 0.36; ctx.stroke();
+          ctx.strokeStyle = 'rgba(246, 228, 168, 0.45)'; ctx.lineWidth = 0.16;
+          roundRectPath(ctx, inX + 0.7, inY + 0.7, inW - 1.4, inH - 1.4, 0.75); ctx.stroke();
+
+          const divisor = cardDef.face === 'staff' ? 4.4 : 5.4;
+          const fSize = Math.min(4.20, inH * 0.40, (inW * 0.86) / divisor);
+          ctx.fillStyle = textColor;
+          ctx.font = `900 ${fSize.toFixed(2)}px "Noto Serif TC", "PMingLiU", "Songti TC", Georgia, serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(roleTxt, stCX, stCY + 0.1);
+          ctx.restore();
+
+          // Sticker alignment corner ticks
+          ctx.save();
+          ctx.strokeStyle = 'rgba(232, 213, 155, 0.78)'; ctx.lineWidth = 0.24;
+          const tk = 1.8;
+          tracePolylines(ctx, [
+            [[stX, stY + tk], [stX, stY], [stX + tk, stY]],
+            [[stX + st.w - tk, stY], [stX + st.w, stY], [stX + st.w, stY + tk]],
+            [[stX, stY + st.h - tk], [stX, stY + st.h], [stX + tk, stY + st.h]],
+            [[stX + st.w - tk, stY + st.h], [stX + st.w, stY + st.h], [stX + st.w, stY + st.h - tk]]
+          ]);
+          ctx.stroke();
+          ctx.restore();
+
+          if (opts.showSilver) drawSilverScratchPreview(ctx, stX, stY, st.w, st.h);
+
+          drawIdCipherBandV4(ctx, cardDef.cipher, Boolean(opts.showDebug), bleedMm);
+        }
+
+        // Subtle outer border for net rounded previews
+        if (bleedMm === 0 && opts.clipRounded !== false) {
+          ctx.strokeStyle = 'rgba(212, 175, 55, 0.34)';
+          ctx.lineWidth = 0.2;
+          roundRectPath(ctx, 0.1, 0.1, CARD_W_MM - 0.2, CARD_H_MM - 0.2, CARD_R_MM);
+          ctx.stroke();
+        }
+
+        // Optional Preview Bleed / Trim Overlay
+        if (opts.showBleedOverlay && bleedMm > 0) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(251, 113, 133, 0.85)';
+          ctx.lineWidth = 0.32;
+          ctx.strokeRect(-bleedMm + 0.16, -bleedMm + 0.16, totalWMm - 0.32, totalHMm - 0.32);
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+          ctx.lineWidth = 0.28;
+          ctx.setLineDash([1.6, 1.2]);
+          ctx.strokeRect(0, 0, CARD_W_MM, CARD_H_MM);
+          ctx.setLineDash([]);
+          ctx.restore();
+        }
+
+        // Optional Single-Card Crop Marks (in bleed margin)
+        if (opts.singleCropMarks && bleedMm > 0) {
+          ctx.save();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 0.24;
+          const m = Math.max(1.2, bleedMm - 0.3);
+          tracePolylines(ctx, [
+            [[-bleedMm, 0], [-bleedMm + m, 0]], [[0, -bleedMm], [0, -bleedMm + m]],
+            [[CARD_W_MM + bleedMm, 0], [CARD_W_MM + bleedMm - m, 0]], [[CARD_W_MM, -bleedMm], [CARD_W_MM, -bleedMm + m]],
+            [[-bleedMm, CARD_H_MM], [-bleedMm + m, CARD_H_MM]], [[0, CARD_H_MM + bleedMm], [0, CARD_H_MM + bleedMm - m]],
+            [[CARD_W_MM + bleedMm, CARD_H_MM], [CARD_W_MM + bleedMm - m, CARD_H_MM]], [[CARD_W_MM, CARD_H_MM + bleedMm], [CARD_W_MM, CARD_H_MM + bleedMm - m]]
+          ]);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // TAB 1: OVERVIEW BUILD & RENDER
+      // =========================================================================
+      function buildOverviewDom() {
+        dom.overviewGrid.innerHTML = '';
+        ALL_7_KEYS.forEach((key) => {
+          const def = CARD_TYPES[key];
+          const tile = document.createElement('div');
+          tile.className = 'card-tile ' + def.tileCls;
+          tile.innerHTML = `
+            <div class="block-caption">
+              <span>${def.name}</span>
+              <span class="mono" style="font-size:10.5px;color:var(--text-dim);">${def.cipher}</span>
+            </div>
+            <p class="tile-sub">${def.sub}</p>
+            <canvas id="ovCanvas_${key}"></canvas>
+            <div class="tile-actions ${def.isId ? '' : 'single-col'}">
+              ${def.isId ? `<button type="button" class="btn-secondary" data-send-bench="${key}">🔍 送入比較台</button>` : ''}
+              <button type="button" class="${key === 'ver' || key === 'back_c' ? 'btn-emerald' : 'btn-gold'}" data-dl-single="${key}">⬇️ 300 DPI PNG</button>
+            </div>
+          `;
+          dom.overviewGrid.appendChild(tile);
+        });
+
+        dom.overviewGrid.querySelectorAll('[data-send-bench]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.benchCardKind = b.dataset.sendBench;
+            syncAllControls();
+            switchTab('bench');
+            showToast(`已載入《${CARD_TYPES[state.benchCardKind].name}》至虛擬密鑰比較台`, 'info');
+          });
+        });
+
+        dom.overviewGrid.querySelectorAll('[data-dl-single]').forEach((b) => {
+          b.addEventListener('click', () => exportSingleCard(b.dataset.dlSingle));
+        });
+      }
+
+      function renderOverviewTab() {
+        const dims = getBleedPxDims(state.bleedMm);
+        dom.overviewDimInfo.textContent = state.bleedMm > 0
+          ? `目前輸出含 ${state.bleedMm.toFixed(1)} mm 防出血：${dims.wMm.toFixed(2)} × ${dims.hMm.toFixed(2)} mm（${dims.wPx} × ${dims.hPx} px）`
+          : `目前輸出淨尺寸（0 mm 出血）：85.60 × 53.98 mm（1011 × 638 px）`;
+
+        ALL_7_KEYS.forEach((key) => {
+          const c = document.getElementById('ovCanvas_' + key);
+          if (!c) return;
+          renderCard(c, key, {
+            width: 640,
+            bleedMm: state.bleedMm,
+            showSilver: state.overviewShowSilver,
+            showDebug: false,
+            showBleedOverlay: state.overviewShowBleedOverlay,
+            clipRounded: state.bleedMm === 0
+          });
+        });
+      }
+
+      // =========================================================================
+      // TAB 2: INTERACTIVE VIRTUAL KEY BENCH
+      // =========================================================================
+      function refreshBenchCaches() {
+        renderCard(state.cacheId, state.benchCardKind, {
+          width: CARD_W_PX, height: CARD_H_PX, bleedMm: 0,
+          showSilver: state.benchShowSilver, showDebug: state.benchShowDebug, clipRounded: true
+        });
+        renderCard(state.cacheVer, 'ver', {
+          width: CARD_W_PX, height: CARD_H_PX, bleedMm: 0,
+          showDebug: state.benchShowDebug, clipRounded: true
+        });
+      }
+
+      function renderWorkbench() {
+        const canvas = dom.benchCanvas;
+        const wrap = dom.benchWrap;
+        if (!canvas || !wrap || dom.tabBench.classList.contains('hidden')) return;
+
+        const cssW = Math.max(320, wrap.clientWidth || 740);
+        const cssH = Math.max(430, Math.min(520, Math.round(cssW * 0.60)));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.style.height = cssH + 'px';
+        const tw = Math.round(cssW * dpr), th = Math.round(cssH * dpr);
+        if (canvas.width !== tw || canvas.height !== th) { canvas.width = tw; canvas.height = th; }
+
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, cssW, cssH);
+
+        const scale = Math.max(2.1, Math.min((cssW - 36) / (CARD_W_MM + 44), (cssH - 42) / (CARD_H_MM * 2 + 22)));
+        const cardW = CARD_W_MM * scale, cardH = CARD_H_MM * scale;
+        const idX = (cssW - cardW) / 2;
+        const seamY = cssH / 2 - 4;
+        const idY = seamY - cardH;
+        const verX = idX + state.verDxMm * scale;
+        const verY = seamY + state.verDyMm * scale;
+
+        state.benchMetrics = { cssW, cssH, scale, cardW, cardH, idX, idY, seamY, verX, verY };
+
+        const dockedRed = Math.abs(state.verDxMm - VER_DOCK_RED_DX) < 0.35 && Math.abs(state.verDyMm) < 0.35;
+        const dockedBlue = Math.abs(state.verDxMm - VER_DOCK_BLUE_DX) < 0.35 && Math.abs(state.verDyMm) < 0.35;
+        const cardDef = CARD_TYPES[state.benchCardKind];
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.24)'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+        [ID_M_LEFT, ID_M_RIGHT].forEach((mx) => {
+          strokeSingleLine(ctx, idX + mx * scale, seamY - 12, idX + mx * scale, Math.min(cssH - 10, seamY + cardH + 14));
+        });
+        ctx.restore();
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.65)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+        ctx.drawImage(state.cacheId, idX, idY, cardW, cardH);
+        ctx.restore();
+
+        ctx.save();
+        ctx.shadowColor = state.dragging ? 'rgba(212,175,55,0.38)' : 'rgba(0,0,0,0.68)';
+        ctx.shadowBlur = state.dragging ? 24 : 18; ctx.shadowOffsetY = state.dragging ? 10 : 6;
+        ctx.drawImage(state.cacheVer, verX, verY, cardW, cardH);
+        ctx.restore();
+
+        if (dockedRed || dockedBlue) {
+          const matched = (dockedRed && cardDef.cipher === 'RED') || (dockedBlue && cardDef.cipher === 'BLUE');
+          ctx.save();
+          ctx.strokeStyle = matched
+            ? (cardDef.isFake ? 'rgba(245,208,96,0.95)' : 'rgba(52,211,153,0.92)')
+            : (cardDef.cipher === 'STAFF' ? 'rgba(203,213,225,0.85)' : 'rgba(251,113,133,0.88)');
+          ctx.lineWidth = 2;
+          ctx.strokeRect(idX + ID_M_LEFT * scale - 2, seamY - V4.stripH * scale - 1, PITCH_MM * scale + 4, (V4.stripH + 7.4) * scale + 2);
+          ctx.restore();
+        }
+
+        const dxStr = (state.verDxMm >= 0 ? '+' : '') + state.verDxMm.toFixed(1);
+        const dyStr = state.verDyMm.toFixed(1);
+
+        if (dockedRed) {
+          if (cardDef.cipher === 'RED') {
+            if (cardDef.isFake) {
+              dom.benchStatusBanner.className = 'status-banner match-fake';
+              dom.benchStatusText.textContent = '🚨 識破假卡！卡面顯示【乖孩子】，但密鑰實為【RED 紅隊・壞小孩】！';
+              dom.benchStatusPill.textContent = '假卡揭穿 · 真身 RED';
+            } else {
+              dom.benchStatusBanner.className = 'status-banner match-ok';
+              dom.benchStatusText.textContent = '✅ 驗證通過 — 左槽雙金菱 ◆ 閉合，貫通成「RED」，卡面與密鑰一致（紅隊・壞小孩）！';
+              dom.benchStatusPill.textContent = '左槽鎖定 · RED 通過';
+            }
+          } else if (cardDef.cipher === 'STAFF') {
+            dom.benchStatusBanner.className = 'status-banner match-staff';
+            dom.benchStatusText.textContent = '🛡️ 工作人員中立密鑰 — 左槽 RED 全面錯開不吻合，無法偽冒紅隊！';
+            dom.benchStatusPill.textContent = '工作人員 · 左槽無效';
+          } else {
+            dom.benchStatusBanner.className = 'status-banner match-fail';
+            dom.benchStatusText.textContent = '⚠️ 左槽斷裂錯位（非 RED）— 請向左滑動檢測器測試右槽 BLUE！';
+            dom.benchStatusPill.textContent = '左槽斷裂 · 非 RED';
+          }
+        } else if (dockedBlue) {
+          if (cardDef.cipher === 'BLUE') {
+            if (cardDef.isFake) {
+              dom.benchStatusBanner.className = 'status-banner match-fake';
+              dom.benchStatusText.textContent = '🚨 識破假卡！卡面顯示【壞小孩】，但密鑰實為【BLUE 藍隊・乖孩子】！';
+              dom.benchStatusPill.textContent = '假卡揭穿 · 真身 BLUE';
+            } else {
+              dom.benchStatusBanner.className = 'status-banner match-ok';
+              dom.benchStatusText.textContent = '✅ 驗證通過 — 右槽雙金菱 ◆ 閉合，貫通成「BLUE」，卡面與密鑰一致（藍隊・乖孩子）！';
+              dom.benchStatusPill.textContent = '右槽鎖定 · BLUE 通過';
+            }
+          } else if (cardDef.cipher === 'STAFF') {
+            dom.benchStatusBanner.className = 'status-banner match-staff';
+            dom.benchStatusText.textContent = '🛡️ 工作人員中立密鑰 — 右槽 BLUE 全面錯開不吻合，左右兩槽均無法偽冒陣營！';
+            dom.benchStatusPill.textContent = '工作人員 · 右槽無效';
+          } else {
+            dom.benchStatusBanner.className = 'status-banner match-fail';
+            dom.benchStatusText.textContent = '⚠️ 右槽斷裂錯位（非 BLUE）— 請向右滑動檢測器測試左槽 RED！';
+            dom.benchStatusPill.textContent = '右槽斷裂 · 非 BLUE';
+          }
+        } else {
+          dom.benchStatusBanner.className = 'status-banner';
+          dom.benchStatusText.textContent = '👆 按住下方《證件防偽檢測器》左右滑動並貼齊頂邊，或點擊上方一鍵對齊掣。';
+          dom.benchStatusPill.textContent = `dx: ${dxStr} mm ｜ dy: ${dyStr} mm`;
+        }
+
+        renderSeamMagnifier(dockedRed, dockedBlue);
+      }
+
+      function renderSeamMagnifier(dockedRed, dockedBlue) {
+        const mag = dom.seamMagCanvas;
+        const cssW = Math.max(300, mag.parentElement.clientWidth - 26 || 660);
+        const cssH = 174;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const tw = Math.round(cssW * dpr), th = Math.round(cssH * dpr);
+        if (mag.width !== tw || mag.height !== th) { mag.width = tw; mag.height = th; }
+
+        const ctx = mag.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = '#030a07';
+        ctx.fillRect(0, 0, cssW, cssH);
+
+        const magScale = cssW / 44.0;
+        const seamY = cssH * 0.50;
+        dom.magBadge.textContent = dockedRed ? '3× 鎖定檢視：左槽（RED）接縫'
+          : (dockedBlue ? '3× 鎖定檢視：右槽（BLUE）接縫' : '3× 即時追蹤：證件中央密鑰槽');
+
+        const idOriginX = cssW / 2 - ID_BAY_CENTER * magScale;
+        const idOriginY = seamY - CARD_H_MM * magScale;
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(state.cacheId, idOriginX, idOriginY, CARD_W_MM * magScale, CARD_H_MM * magScale);
+        ctx.drawImage(state.cacheVer, idOriginX + state.verDxMm * magScale, seamY + state.verDyMm * magScale, CARD_W_MM * magScale, CARD_H_MM * magScale);
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.24)'; ctx.lineWidth = 1; ctx.setLineDash([5, 5]);
+        strokeSingleLine(ctx, 0, seamY, cssW, seamY);
+        ctx.setLineDash([]);
+      }
+
+      function animateBenchTo(targetDx, targetDy) {
+        if (state.animRaf) cancelAnimationFrame(state.animRaf);
+        const startDx = state.verDxMm, startDy = state.verDyMm;
+        const t0 = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - t0) / 240);
+          const ease = 1 - Math.pow(1 - t, 3);
+          state.verDxMm = startDx + (targetDx - startDx) * ease;
+          state.verDyMm = startDy + (targetDy - startDy) * ease;
+          renderWorkbench();
+          if (t < 1) state.animRaf = requestAnimationFrame(step);
+          else { state.verDxMm = targetDx; state.verDyMm = targetDy; state.animRaf = null; renderWorkbench(); }
+        }
+        state.animRaf = requestAnimationFrame(step);
+      }
+
+      // =========================================================================
+      // TAB 3: STEALTH COMPARE & BLIND TEST
+      // =========================================================================
+      function getBlindPairKinds() {
+        const map = {
+          red_vs_blue: ['real_red', 'real_blue'],
+          blue_vs_fake_blue: ['real_blue', 'fake_blue_real_red'],
+          red_vs_fake_red: ['real_red', 'fake_red_real_blue'],
+          real_vs_staff: ['real_red', 'staff']
+        };
+        const pair = map[state.blindPair] || map.red_vs_blue;
+        return state.blindSwapped ? [pair[1], pair[0]] : pair;
+      }
+
+      function renderStealthTab() {
+        const tmp = document.createElement('canvas');
+        const srcH = Math.round((V4.stripH + 1.2) * PX_PER_MM);
+        const outW = 1011, outH = Math.round(srcH * 1.15);
+
+        ID_5_KEYS.forEach((key) => {
+          const c = document.getElementById('stealthStrip_' + key);
+          if (!c) return;
+          renderCard(tmp, key, { width: CARD_W_PX, height: CARD_H_PX, bleedMm: 0, showSilver: false, showDebug: state.stealthDebug, clipRounded: false });
+          c.width = outW; c.height = outH;
+          c.getContext('2d').drawImage(tmp, 0, CARD_H_PX - srcH, CARD_W_PX, srcH, 0, 0, outW, outH);
+        });
+
+        const [leftK, rightK] = getBlindPairKinds();
+        const leftDef = CARD_TYPES[leftK], rightDef = CARD_TYPES[rightK];
+
+        renderCard(dom.blindCanvasLeft, leftK, { width: CARD_W_PX, height: CARD_H_PX, bleedMm: 0, showSilver: !state.blindRevealed, showDebug: state.stealthDebug, clipRounded: true });
+        renderCard(dom.blindCanvasRight, rightK, { width: CARD_W_PX, height: CARD_H_PX, bleedMm: 0, showSilver: !state.blindRevealed, showDebug: state.stealthDebug, clipRounded: true });
+
+        const setTag = (el, def) => {
+          if (state.blindRevealed) {
+            el.textContent = def.name;
+            el.className = 'badge ' + (def.cipher === 'RED' ? 'lbl-red' : (def.cipher === 'BLUE' ? 'lbl-blue' : 'lbl-staff'));
+          } else {
+            el.textContent = '銀箔遮蓋中';
+            el.className = 'badge badge-tag';
+          }
+        };
+        setTag(dom.blindLeftTag, leftDef);
+        setTag(dom.blindRightTag, rightDef);
+
+        dom.blindZoomLblA.textContent = state.blindRevealed ? leftDef.short : '盲測卡 A';
+        dom.blindZoomLblA.className = 'strip-row-lbl ' + (state.blindRevealed ? (leftDef.cipher === 'RED' ? 'lbl-red' : (leftDef.cipher === 'BLUE' ? 'lbl-blue' : 'lbl-staff')) : 'badge-tag');
+        dom.blindZoomLblB.textContent = state.blindRevealed ? rightDef.short : '盲測卡 B';
+        dom.blindZoomLblB.className = 'strip-row-lbl ' + (state.blindRevealed ? (rightDef.cipher === 'RED' ? 'lbl-red' : (rightDef.cipher === 'BLUE' ? 'lbl-blue' : 'lbl-staff')) : 'badge-tag');
+
+        const zH = Math.round(srcH * 1.35);
+        renderCard(tmp, leftK, { width: CARD_W_PX, height: CARD_H_PX, bleedMm: 0, showSilver: false, showDebug: state.stealthDebug, clipRounded: false });
+        dom.blindZoomA.width = outW; dom.blindZoomA.height = zH;
+        dom.blindZoomA.getContext('2d').drawImage(tmp, 0, CARD_H_PX - srcH, CARD_W_PX, srcH, 0, 0, outW, zH);
+
+        renderCard(tmp, rightK, { width: CARD_W_PX, height: CARD_H_PX, bleedMm: 0, showSilver: false, showDebug: state.stealthDebug, clipRounded: false });
+        dom.blindZoomB.width = outW; dom.blindZoomB.height = zH;
+        dom.blindZoomB.getContext('2d').drawImage(tmp, 0, CARD_H_PX - srcH, CARD_W_PX, srcH, 0, 0, outW, zH);
+      }
+
+      // =========================================================================
+      // TAB 4: BLEED INSPECTOR, SINGLE EXPORT & A4 DUPLEX IMPOSITION + PDF
+      // =========================================================================
+      function renderBleedInspector() {
+        const c = dom.bleedInspectorCanvas;
+        const W = 720, H = 470;
+        c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#030a07';
+        ctx.fillRect(0, 0, W, H);
+
+        const padMm = 6.0;
+        const viewWMm = CARD_W_MM + padMm * 2;
+        const viewHMm = CARD_H_MM + padMm * 2;
+        const sc = Math.min((W - 24) / viewWMm, (H - 24) / viewHMm);
+        const ox = (W - CARD_W_MM * sc) / 2;
+        const oy = (H - CARD_H_MM * sc) / 2;
+
+        // Render card with bleed into temp canvas
+        const b = state.bleedMm;
+        const tmp = document.createElement('canvas');
+        renderCard(tmp, state.bleedInspectCard, {
+          width: Math.round((CARD_W_MM + b * 2) * sc),
+          height: Math.round((CARD_H_MM + b * 2) * sc),
+          bleedMm: b,
+          showSilver: false,
+          showDebug: false,
+          clipRounded: false
+        });
+
+        // White paper background
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(ox - 4.5 * sc, oy - 4.5 * sc, (CARD_W_MM + 9) * sc, (CARD_H_MM + 9) * sc);
+
+        // Draw card shifted by simulated duplex print shift
+        const drawX = ox + (state.shiftXMm - b) * sc;
+        const drawY = oy + (state.shiftYMm - b) * sc;
+        ctx.drawImage(tmp, drawX, drawY);
+
+        // Red Bleed Outer Box
+        if (b > 0) {
+          ctx.strokeStyle = '#fb7185';
+          ctx.lineWidth = 1.6;
+          ctx.strokeRect(drawX, drawY, (CARD_W_MM + b * 2) * sc, (CARD_H_MM + b * 2) * sc);
+        }
+
+        // Fixed Black/White Net Cut Box (85.60 x 53.98 mm — u=0)
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.0;
+        ctx.strokeRect(ox, oy, CARD_W_MM * sc, CARD_H_MM * sc);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([5, 5]);
+        ctx.strokeRect(ox, oy, CARD_W_MM * sc, CARD_H_MM * sc);
+        ctx.setLineDash([]);
+
+        // Green Safe Inner Box (2 mm inset)
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.85)';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(ox + 2 * sc, oy + 2 * sc, (CARD_W_MM - 4) * sc, (CARD_H_MM - 4) * sc);
+
+        // Status indicator inside inspector
+        const whiteExposed = Math.abs(state.shiftXMm) > b || Math.abs(state.shiftYMm) > b;
+        ctx.fillStyle = whiteExposed ? 'rgba(190, 18, 60, 0.92)' : 'rgba(6, 51, 36, 0.92)';
+        ctx.fillRect(12, H - 34, W - 24, 24);
+        ctx.fillStyle = whiteExposed ? '#ffe4e6' : '#6ee7b7';
+        ctx.font = '700 12px "PingFang TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(
+          whiteExposed
+            ? `⚠️ 偏移 (${state.shiftXMm.toFixed(1)}, ${state.shiftYMm.toFixed(1)} mm) 超出 ${b.toFixed(1)} mm 出血，裁切線內已露出白邊！請增加出血。`
+            : `✅ 雙面偏移 (${state.shiftXMm.toFixed(1)}, ${state.shiftYMm.toFixed(1)} mm) 完全吸收於 ${b.toFixed(1)} mm 防出血區內，裁切後 100% 零白邊！`,
+          W / 2, H - 22
+        );
+      }
+
+      function buildSingleExportDom() {
+        dom.singleExportGrid.innerHTML = '';
+        ALL_7_KEYS.forEach((key) => {
+          const def = CARD_TYPES[key];
+          const card = document.createElement('div');
+          card.className = 'single-exp-card';
+          card.innerHTML = `
+            <strong>${def.name}</strong>
+            <span id="singleDim_${key}" class="mono">1058 × 685 px (2.0 mm 出血)</span>
+            <button type="button" class="${key === 'ver' || key === 'back_c' ? 'btn-emerald' : 'btn-gold'}" style="width:100%;margin-top:auto;" data-exp7="${key}">
+              ⬇️ 下載 300 DPI PNG
+            </button>
+          `;
+          dom.singleExportGrid.appendChild(card);
+        });
+        dom.singleExportGrid.querySelectorAll('[data-exp7]').forEach((b) => {
+          b.addEventListener('click', () => exportSingleCard(b.dataset.exp7));
+        });
+      }
+
+      function buildA4ListDom() {
+        dom.a4List.innerHTML = '';
+        A4_SHEETS.forEach((sheet) => {
+          const row = document.createElement('div');
+          row.className = 'a4-row-card' + (state.a4Key === sheet.key ? ' active' : '');
+          row.dataset.a4Row = sheet.key;
+          row.innerHTML = `
+            <div class="a4-row-info">
+              <strong>${sheet.title}</strong>
+              <span>${sheet.sub}</span>
+            </div>
+          `;
+          row.addEventListener('click', () => {
+            state.a4Key = sheet.key;
+            state.a4ViewSide = sheet.key === 'back8' ? 'back' : 'front';
+            syncAllControls();
+            renderA4Preview();
+          });
+          dom.a4List.appendChild(row);
+        });
+
+        dom.custom8Grid.innerHTML = '';
+        for (let i = 0; i < 8; i++) {
+          const wrap = document.createElement('div');
+          wrap.className = 'custom-slot-item';
+          const lbl = document.createElement('label');
+          lbl.textContent = `格 ${i + 1}（${i % 2 === 0 ? '左' : '右'}・列 ${Math.floor(i / 2) + 1}）`;
+          const sel = document.createElement('select');
+          sel.className = 'studio-select';
+          ALL_7_KEYS.forEach((k) => {
+            const opt = document.createElement('option');
+            opt.value = k;
+            opt.textContent = CARD_TYPES[k].short;
+            if (state.custom8Slots[i] === k) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          sel.addEventListener('change', (e) => {
+            state.custom8Slots[i] = e.target.value;
+            renderA4Preview();
+          });
+          wrap.appendChild(lbl);
+          wrap.appendChild(sel);
+          dom.custom8Grid.appendChild(wrap);
+        }
+      }
+
+      function getSheetSlots(sheetKey, forceBack) {
+        if (forceBack) return Array(8).fill('back_c');
+        if (sheetKey === 'custom') return state.custom8Slots;
+        const sheet = A4_SHEETS.find((s) => s.key === sheetKey) || A4_SHEETS[0];
+        return sheet.slots;
+      }
+
+      function renderA4SheetCanvas(canvas, targetW, targetH, sheetKey, isBackPage) {
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, targetW, targetH);
+
+        const sx = targetW / A4_W_MM;
+        const sy = targetH / A4_H_MM;
+        const sheet = A4_SHEETS.find((s) => s.key === sheetKey) || A4_SHEETS[0];
+        const slots = getSheetSlots(sheetKey, isBackPage);
+        const b = state.bleedMm;
+        const st = STICKER_PRESETS[state.stickerKey] || STICKER_PRESETS['50x15'];
+
+        const gapX = 11.0;
+        const gapY = 9.2;
+        const gridW = CARD_W_MM * 2 + gapX; // 182.2 mm
+        const startX = (A4_W_MM - gridW) / 2; // 13.9 mm
+        const startY = 26.5;
+
+        // Header
+        ctx.save();
+        ctx.scale(sx, sy);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 3.35px "Noto Serif TC", "PMingLiU", "PingFang TC", Georgia, serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(
+          isBackPage
+            ? '《極地山村》ISO/IEC 7810 ID-1 背面印刷版 — 通用卡背・款式 C ×8'
+            : `《極地山村》ISO/IEC 7810 ID-1 量產印刷版 — ${sheet.title}`,
+          startX, 14.8
+        );
+        ctx.fillStyle = '#475569';
+        ctx.font = '500 2.15px "PingFang TC", "Microsoft JhengHei", sans-serif';
+        ctx.fillText(
+          `密鑰：版本四 ｜ 防出血：${b.toFixed(1)} mm ｜ 銀箔：${st.w}×${st.h} mm ｜ 請以「100% 實際大小・雙面長邊翻頁」列印`,
+          startX, 19.8
+        );
+
+        // Top & Bottom Duplex Registration Crosshair Targets
+        const drawTarget = (tx, ty) => {
+          ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 0.22;
+          ctx.beginPath();
+          ctx.arc(tx, ty, 2.0, 0, Math.PI * 2);
+          ctx.moveTo(tx - 3.6, ty); ctx.lineTo(tx + 3.6, ty);
+          ctx.moveTo(tx, ty - 3.6); ctx.lineTo(tx, ty + 3.6);
+          ctx.stroke();
+        };
+        drawTarget(A4_W_MM / 2, 7.5);
+        drawTarget(A4_W_MM / 2, 289.5);
+        ctx.restore();
+
+        // Render 8 Cards (with symmetric bleed around net cut box)
+        const cW = Math.round((CARD_W_MM + b * 2) * sx);
+        const cH = Math.round((CARD_H_MM + b * 2) * sy);
+        const cardCache = {};
+
+        slots.forEach((kind, idx) => {
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          const xMm = startX + col * (CARD_W_MM + gapX);
+          const yMm = startY + row * (CARD_H_MM + gapY);
+
+          if (!cardCache[kind]) {
+            const c = document.createElement('canvas');
+            renderCard(c, kind, {
+              width: cW, height: cH, bleedMm: b,
+              showSilver: false, showDebug: false, clipRounded: false
+            });
+            cardCache[kind] = c;
+          }
+
+          ctx.drawImage(cardCache[kind], Math.round((xMm - b) * sx), Math.round((yMm - b) * sy), cW, cH);
+
+          // Crop Marks strictly pointing to NET 85.60 x 53.98 mm (locking u = 0!)
+          ctx.save();
+          ctx.scale(sx, sy);
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 0.24;
+          const off = Math.max(1.2, b + 0.5);
+          const len = 3.2;
+          tracePolylines(ctx, [
+            [[xMm - off - len, yMm], [xMm - off, yMm]],
+            [[xMm, yMm - off - len], [xMm, yMm - off]],
+            [[xMm + CARD_W_MM + off, yMm], [xMm + CARD_W_MM + off + len, yMm]],
+            [[xMm + CARD_W_MM, yMm - off - len], [xMm + CARD_W_MM, yMm - off]],
+            [[xMm - off - len, yMm + CARD_H_MM], [xMm - off, yMm + CARD_H_MM]],
+            [[xMm, yMm + CARD_H_MM + off], [xMm, yMm + CARD_H_MM + off + len]],
+            [[xMm + CARD_W_MM + off, yMm + CARD_H_MM], [xMm + CARD_W_MM + off + len, yMm + CARD_H_MM]],
+            [[xMm + CARD_W_MM, yMm + CARD_H_MM + off], [xMm + CARD_W_MM, yMm + CARD_H_MM + off + len]]
+          ]);
+          ctx.stroke();
+
+          if (!isBackPage) {
+            ctx.fillStyle = '#64748b';
+            ctx.font = '600 1.75px ui-monospace, "PingFang TC", sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(CARD_TYPES[kind].memo, xMm + 1.0, yMm - Math.max(1.35, b + 0.6));
+          }
+          ctx.restore();
+        });
+
+        // 50.0 mm Calibration Ruler at bottom
+        ctx.save();
+        ctx.scale(sx, sy);
+        const rX = startX, rY = 281.2, rLen = 50.0;
+        ctx.strokeStyle = '#0f172a'; ctx.fillStyle = '#0f172a'; ctx.lineWidth = 0.28;
+        strokeSingleLine(ctx, rX, rY, rX + rLen, rY);
+        for (let mm = 0; mm <= 50; mm++) {
+          const th = mm % 10 === 0 ? 3.8 : (mm % 5 === 0 ? 2.6 : 1.5);
+          strokeSingleLine(ctx, rX + mm, rY, rX + mm, rY - th);
+          if (mm % 10 === 0) {
+            ctx.font = '600 2.0px ui-monospace, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(String(mm), rX + mm, rY + 2.8);
+          }
+        }
+        ctx.font = '700 2.25px "PingFang TC", "Microsoft JhengHei", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('◀ 50.0 mm 比例校準尺（印出實測 5.0 cm，確保雙槽對位 0.00 mm 零誤差）', rX + rLen + 3.4, rY - 0.6);
+        ctx.restore();
+      }
+
+      function renderA4Preview() {
+        const sheet = A4_SHEETS.find((s) => s.key === state.a4Key) || A4_SHEETS[0];
+        const isBack = state.a4ViewSide === 'back' || state.a4Key === 'back8';
+        dom.a4PreviewTitle.textContent = isBack
+          ? '預覽：通用卡背・款式 C ×8（背面頁）'
+          : `預覽：${sheet.title}（正面頁）`;
+        renderA4SheetCanvas(dom.a4PreviewCanvas, 992, 1403, state.a4Key, isBack);
+      }
+
+      function renderExportTab() {
+        const dims = getBleedPxDims(state.bleedMm);
+        dom.bleedSpecBadge.textContent = `出血：${state.bleedMm.toFixed(1)} mm（${dims.wMm.toFixed(2)} × ${dims.hMm.toFixed(2)} mm · ${dims.wPx} × ${dims.hPx} px）`;
+        ALL_7_KEYS.forEach((k) => {
+          const el = document.getElementById('singleDim_' + k);
+          if (el) el.textContent = `${dims.wPx} × ${dims.hPx} px (${state.bleedMm.toFixed(1)} mm 出血)`;
+        });
+        renderBleedInspector();
+        renderA4Preview();
+      }
+
+      // =========================================================================
+      // PURE VANILLA JS PDF 1.4 TWO-PAGE DUPLEX GENERATOR & PNG DOWNLOADERS
+      // =========================================================================
+      function triggerBlobDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+
+      function dataUrlToUint8Array(dataUrl) {
+        const bin = atob(dataUrl.split(',')[1]);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      function buildTwoPageA4PdfBlob(jpg1, jpg2, imgW, imgH) {
+        const enc = new TextEncoder();
+        const chunks = [];
+        let offset = 0;
+        const offsets = [0];
+
+        const pushStr = (s) => { const b = enc.encode(s); chunks.push(b); offset += b.length; };
+        const pushBytes = (b) => { chunks.push(b); offset += b.length; };
+        const startObj = (n) => { offsets[n] = offset; pushStr(`${n} 0 obj\n`); };
+        const endObj = () => pushStr('endobj\n');
+
+        const wPt = A4_W_PT.toFixed(2);
+        const hPt = A4_H_PT.toFixed(2);
+
+        pushStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+
+        startObj(1); pushStr('<< /Type /Catalog /Pages 2 0 R >>\n'); endObj();
+        startObj(2); pushStr('<< /Type /Pages /Kids [3 0 R 6 0 R] /Count 2 >>\n'); endObj();
+
+        // Page 1 (Front)
+        startObj(3);
+        pushStr(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${wPt} ${hPt}] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\n`);
+        endObj();
+        startObj(4);
+        pushStr(`<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg1.length} >>\nstream\n`);
+        pushBytes(jpg1);
+        pushStr('\nendstream\n');
+        endObj();
+        const c1 = `q\n${wPt} 0 0 ${hPt} 0 0 cm\n/Im1 Do\nQ\n`;
+        startObj(5); pushStr(`<< /Length ${c1.length} >>\nstream\n${c1}endstream\n`); endObj();
+
+        // Page 2 (Back Style C)
+        startObj(6);
+        pushStr(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${wPt} ${hPt}] /Resources << /XObject << /Im2 7 0 R >> >> /Contents 8 0 R >>\n`);
+        endObj();
+        startObj(7);
+        pushStr(`<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg2.length} >>\nstream\n`);
+        pushBytes(jpg2);
+        pushStr('\nendstream\n');
+        endObj();
+        const c2 = `q\n${wPt} 0 0 ${hPt} 0 0 cm\n/Im2 Do\nQ\n`;
+        startObj(8); pushStr(`<< /Length ${c2.length} >>\nstream\n${c2}endstream\n`); endObj();
+
+        const xrefOffset = offset;
+        pushStr('xref\n0 9\n0000000000 65535 f \n');
+        for (let i = 1; i <= 8; i++) pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+        pushStr(`trailer\n<< /Size 9 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
+
+        return new Blob(chunks, { type: 'application/pdf' });
+      }
+
+      function exportSingleCard(cardKind) {
+        const def = CARD_TYPES[cardKind];
+        const dims = getBleedPxDims(state.bleedMm);
+        const exp = document.createElement('canvas');
+        renderCard(exp, cardKind, {
+          width: dims.wPx,
+          height: dims.hPx,
+          bleedMm: state.bleedMm,
+          showSilver: false,
+          showDebug: false,
+          showBleedOverlay: false,
+          singleCropMarks: state.singleCropMarks,
+          clipRounded: state.bleedMm === 0
+        });
+        const bTag = state.bleedMm > 0 ? `出血${state.bleedMm}mm` : '淨尺寸';
+        exp.toBlob((blob) => {
+          triggerBlobDownload(blob, `極地山村_${def.fileTag}_V4_${bTag}_300DPI.png`);
+          showToast(`已下載 300 DPI《${def.name}》（${dims.wPx}×${dims.hPx} px）！`, 'success');
+        }, 'image/png');
+      }
+
+      function exportA4Png(isBackPage) {
+        const btn = isBackPage ? dom.btnExpA4BackPng : dom.btnExpA4FrontPng;
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '⏳ 產生 300 DPI PNG...';
+        setTimeout(() => {
+          try {
+            const exp = document.createElement('canvas');
+            renderA4SheetCanvas(exp, A4_W_PX, A4_H_PX, state.a4Key, isBackPage);
+            const nameTag = isBackPage ? '通用卡背_款式C' : state.a4Key;
+            exp.toBlob((blob) => {
+              triggerBlobDownload(blob, `極地山村_A4八卡_${nameTag}_V4_出血${state.bleedMm}mm_300DPI.png`);
+              btn.disabled = false;
+              btn.textContent = orig;
+              showToast(`已下載 300 DPI A4 PNG（${isBackPage ? '通用卡背・款式 C ×8' : state.a4Key}）！`, 'success');
+            }, 'image/png');
+          } catch (err) {
+            console.error(err);
+            btn.disabled = false;
+            btn.textContent = orig;
+            showToast('匯出 A4 PNG 時發生錯誤。', 'error');
+          }
+        }, 40);
+      }
+
+      function exportA4DuplexPdf() {
+        const btn = dom.btnExpA4DuplexPdf;
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '⏳ 封裝 2 頁 300 DPI PDF...';
+
+        setTimeout(() => {
+          try {
+            const c1 = document.createElement('canvas');
+            renderA4SheetCanvas(c1, A4_W_PX, A4_H_PX, state.a4Key, false);
+            const jpg1 = dataUrlToUint8Array(c1.toDataURL('image/jpeg', 0.96));
+
+            setTimeout(() => {
+              try {
+                const c2 = document.createElement('canvas');
+                renderA4SheetCanvas(c2, A4_W_PX, A4_H_PX, state.a4Key, true);
+                const jpg2 = dataUrlToUint8Array(c2.toDataURL('image/jpeg', 0.96));
+
+                const blob = buildTwoPageA4PdfBlob(jpg1, jpg2, A4_W_PX, A4_H_PX);
+                triggerBlobDownload(blob, `極地山村_A4雙面八卡_${state.a4Key}_配款式C_V4_300DPI.pdf`);
+                btn.disabled = false;
+                btn.textContent = orig;
+                showToast('已成功匯出 2 頁 300 DPI 雙面印刷 PDF（第1頁正面＋第2頁通用卡背款式 C）！', 'success');
+              } catch (err) {
+                console.error(err);
+                btn.disabled = false;
+                btn.textContent = orig;
+                showToast('封裝 PDF 背面時發生錯誤。', 'error');
+              }
+            }, 40);
+          } catch (err) {
+            console.error(err);
+            btn.disabled = false;
+            btn.textContent = orig;
+            showToast('封裝 PDF 正面時發生錯誤。', 'error');
+          }
+        }, 40);
+      }
+
+      // =========================================================================
+      // NAVIGATION, SYNC & EVENTS
+      // =========================================================================
+      function switchTab(tab) {
+        state.activeTab = tab;
+        dom.tabOverview.classList.toggle('hidden', tab !== 'overview');
+        dom.tabBench.classList.toggle('hidden', tab !== 'bench');
+        dom.tabStealth.classList.toggle('hidden', tab !== 'stealth');
+        dom.tabExport.classList.toggle('hidden', tab !== 'export');
+        dom.tabBtns.forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+        scheduleRender();
+      }
+
+      function syncAllControls() {
+        dom.globalStickerSelect.value = state.stickerKey;
+        dom.globalBleedSelect.value = String(state.bleedMm);
+        dom.globalShowSilver.checked = state.overviewShowSilver;
+        dom.globalShowBleedOverlay.checked = state.overviewShowBleedOverlay;
+
+        dom.cardKindBtns.forEach((b) => {
+          b.className = 'seg-btn';
+          if (b.dataset.cardKind === state.benchCardKind) {
+            if (state.benchCardKind === 'real_red') b.classList.add('active-red');
+            else if (state.benchCardKind === 'real_blue') b.classList.add('active-blue');
+            else if (state.benchCardKind === 'staff') b.classList.add('active-staff');
+            else b.classList.add('active-gold');
+          }
+        });
+        dom.stickerBtns.forEach((b) => b.className = 'seg-btn mono' + (b.dataset.sticker === state.stickerKey ? ' active-gold' : ''));
+        dom.benchToggleSilver.checked = state.benchShowSilver;
+        dom.benchToggleDebug.checked = state.benchShowDebug;
+        dom.stealthToggleDebug.checked = state.stealthDebug;
+
+        dom.bleedBtns.forEach((b) => b.className = 'seg-btn mono' + (Number(b.dataset.bleed) === state.bleedMm ? ' active-gold' : ''));
+        dom.valShiftX.textContent = `${state.shiftXMm >= 0 ? '+' : ''}${state.shiftXMm.toFixed(2)} mm`;
+        dom.valShiftY.textContent = `${state.shiftYMm >= 0 ? '+' : ''}${state.shiftYMm.toFixed(2)} mm`;
+        dom.rngShiftX.value = String(state.shiftXMm);
+        dom.rngShiftY.value = String(state.shiftYMm);
+
+        dom.a4List.querySelectorAll('[data-a4-row]').forEach((el) => {
+          el.classList.toggle('active', el.dataset.a4Row === state.a4Key);
+        });
+        dom.custom8Box.classList.toggle('hidden', state.a4Key !== 'custom');
+        dom.btnA4ViewFront.className = 'seg-btn' + (state.a4ViewSide === 'front' ? ' active-gold' : '');
+        dom.btnA4ViewBack.className = 'seg-btn' + (state.a4ViewSide === 'back' ? ' active-gold' : '');
+      }
+
+      let rafQueued = false;
+      function scheduleRender() {
+        if (rafQueued) return;
+        rafQueued = true;
+        requestAnimationFrame(() => {
+          rafQueued = false;
+          try {
+            if (state.activeTab === 'overview') renderOverviewTab();
+            else if (state.activeTab === 'bench') { refreshBenchCaches(); renderWorkbench(); }
+            else if (state.activeTab === 'stealth') renderStealthTab();
+            else if (state.activeTab === 'export') renderExportTab();
+          } catch (err) {
+            console.error('渲染錯誤:', err);
+          }
+        });
+      }
+
+      function bindWorkbenchDrag() {
+        const canvas = dom.benchCanvas;
+        canvas.addEventListener('pointerdown', (e) => {
+          if (!state.benchMetrics) return;
+          const m = state.benchMetrics;
+          const rect = canvas.getBoundingClientRect();
+          const x = e.clientX - rect.left, y = e.clientY - rect.top;
+          const onVer = x >= m.verX - 12 && x <= m.verX + m.cardW + 12 && y >= m.verY - 12 && y <= m.verY + m.cardH + 12;
+          if (!onVer && y < m.seamY - 8) return;
+
+          if (state.animRaf) { cancelAnimationFrame(state.animRaf); state.animRaf = null; }
+          state.dragging = true;
+          state.dragStartX = e.clientX; state.dragStartY = e.clientY;
+          state.dragOriginDx = state.verDxMm; state.dragOriginDy = state.verDyMm;
+          canvas.classList.add('dragging');
+          try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+          if (!state.dragging || !state.benchMetrics) return;
+          const sc = state.benchMetrics.scale;
+          let nx = Math.max(-28, Math.min(28, state.dragOriginDx + (e.clientX - state.dragStartX) / sc));
+          let ny = Math.max(0, Math.min(22, state.dragOriginDy + (e.clientY - state.dragStartY) / sc));
+
+          if (ny < 3.2) {
+            if (Math.abs(nx - VER_DOCK_RED_DX) < 3.2) { nx = VER_DOCK_RED_DX; ny = 0; }
+            else if (Math.abs(nx - VER_DOCK_BLUE_DX) < 3.2) { nx = VER_DOCK_BLUE_DX; ny = 0; }
+            else if (Math.abs(nx) < 2.2) { nx = 0; ny = 0; }
+            else if (ny < 1.2) { ny = 0; }
+          }
+          state.verDxMm = nx; state.verDyMm = ny;
+          renderWorkbench();
+        });
+
+        const end = (e) => {
+          if (!state.dragging) return;
+          state.dragging = false;
+          canvas.classList.remove('dragging');
+          try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+          renderWorkbench();
+        };
+        canvas.addEventListener('pointerup', end);
+        canvas.addEventListener('pointercancel', end);
+      }
+
+      function cacheDom() {
+        const ids = [
+          'toastHost', 'tabOverview', 'tabBench', 'tabStealth', 'tabExport',
+          'globalStickerSelect', 'globalBleedSelect', 'globalShowSilver', 'globalShowBleedOverlay',
+          'overviewDimInfo', 'overviewGrid',
+          'benchToggleSilver', 'benchToggleDebug', 'btnDockLeft', 'btnCenterSep', 'btnDockRight', 'btnBenchQuickFoil',
+          'benchStatusBanner', 'benchStatusText', 'benchStatusPill', 'benchWrap', 'benchCanvas', 'magBadge', 'seamMagCanvas',
+          'stealthToggleDebug', 'blindPairSelect', 'btnBlindSwap', 'btnBlindReveal',
+          'blindLeftTag', 'blindRightTag', 'blindCanvasLeft', 'blindCanvasRight', 'blindZoomLblA', 'blindZoomLblB', 'blindZoomA', 'blindZoomB',
+          'bleedSpecBadge', 'bleedInspectCard', 'rngShiftX', 'valShiftX', 'rngShiftY', 'valShiftY', 'btnResetShift', 'bleedInspectorCanvas',
+          'chkSingleCropMarks', 'singleExportGrid', 'a4List', 'custom8Box', 'custom8Grid',
+          'a4PreviewTitle', 'btnA4ViewFront', 'btnA4ViewBack', 'a4PreviewCanvas',
+          'btnExpA4FrontPng', 'btnExpA4BackPng', 'btnExpA4DuplexPdf'
+        ];
+        ids.forEach((id) => { dom[id] = document.getElementById(id); });
+        dom.tabBtns = document.querySelectorAll('[data-tab]');
+        dom.cardKindBtns = document.querySelectorAll('[data-card-kind]');
+        dom.stickerBtns = document.querySelectorAll('[data-sticker]');
+        dom.bleedBtns = document.querySelectorAll('[data-bleed]');
+      }
+
+      function bindEvents() {
+        dom.tabBtns.forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+        dom.globalStickerSelect.addEventListener('change', (e) => { state.stickerKey = e.target.value; syncAllControls(); scheduleRender(); });
+        dom.globalBleedSelect.addEventListener('change', (e) => { state.bleedMm = Number(e.target.value); syncAllControls(); scheduleRender(); });
+        dom.globalShowSilver.addEventListener('change', (e) => { state.overviewShowSilver = e.target.checked; scheduleRender(); });
+        dom.globalShowBleedOverlay.addEventListener('change', (e) => { state.overviewShowBleedOverlay = e.target.checked; scheduleRender(); });
+
+        dom.cardKindBtns.forEach((b) => b.addEventListener('click', () => { state.benchCardKind = b.dataset.cardKind; syncAllControls(); scheduleRender(); }));
+        dom.stickerBtns.forEach((b) => b.addEventListener('click', () => { state.stickerKey = b.dataset.sticker; syncAllControls(); scheduleRender(); }));
+        dom.benchToggleSilver.addEventListener('change', (e) => { state.benchShowSilver = e.target.checked; scheduleRender(); });
+        dom.benchToggleDebug.addEventListener('change', (e) => { state.benchShowDebug = e.target.checked; scheduleRender(); });
+        dom.btnDockLeft.addEventListener('click', () => animateBenchTo(VER_DOCK_RED_DX, 0));
+        dom.btnCenterSep.addEventListener('click', () => animateBenchTo(0, 12.0));
+        dom.btnDockRight.addEventListener('click', () => animateBenchTo(VER_DOCK_BLUE_DX, 0));
+        dom.btnBenchQuickFoil.addEventListener('click', () => { state.benchShowSilver = !state.benchShowSilver; syncAllControls(); scheduleRender(); });
+        bindWorkbenchDrag();
+
+        dom.stealthToggleDebug.addEventListener('change', (e) => { state.stealthDebug = e.target.checked; scheduleRender(); });
+        dom.blindPairSelect.addEventListener('change', (e) => { state.blindPair = e.target.value; scheduleRender(); });
+        dom.btnBlindSwap.addEventListener('click', () => { state.blindSwapped = !state.blindSwapped; scheduleRender(); });
+        dom.btnBlindReveal.addEventListener('click', () => {
+          state.blindRevealed = !state.blindRevealed;
+          dom.btnBlindReveal.textContent = state.blindRevealed ? '🪙 重新貼回銀箔' : '👁 揭開銀箔對答案';
+          scheduleRender();
+        });
+
+        dom.bleedBtns.forEach((b) => b.addEventListener('click', () => { state.bleedMm = Number(b.dataset.bleed); syncAllControls(); scheduleRender(); }));
+        dom.bleedInspectCard.addEventListener('change', (e) => { state.bleedInspectCard = e.target.value; renderBleedInspector(); });
+        dom.rngShiftX.addEventListener('input', (e) => { state.shiftXMm = Number(e.target.value); syncAllControls(); renderBleedInspector(); });
+        dom.rngShiftY.addEventListener('input', (e) => { state.shiftYMm = Number(e.target.value); syncAllControls(); renderBleedInspector(); });
+        dom.btnResetShift.addEventListener('click', () => { state.shiftXMm = 0; state.shiftYMm = 0; syncAllControls(); renderBleedInspector(); });
+        dom.chkSingleCropMarks.addEventListener('change', (e) => { state.singleCropMarks = e.target.checked; });
+
+        dom.btnA4ViewFront.addEventListener('click', () => { state.a4ViewSide = 'front'; syncAllControls(); renderA4Preview(); });
+        dom.btnA4ViewBack.addEventListener('click', () => { state.a4ViewSide = 'back'; syncAllControls(); renderA4Preview(); });
+        dom.btnExpA4FrontPng.addEventListener('click', () => exportA4Png(false));
+        dom.btnExpA4BackPng.addEventListener('click', () => exportA4Png(true));
+        dom.btnExpA4DuplexPdf.addEventListener('click', exportA4DuplexPdf);
+
+        window.addEventListener('resize', () => scheduleRender());
+      }
+
+      function boot() {
+        cacheDom();
+        buildOverviewDom();
+        buildSingleExportDom();
+        buildA4ListDom();
+        bindEvents();
+        syncAllControls();
+        scheduleRender();
+      }
+
+      if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', boot);
+      else boot();
+    })();
+  </script>
+</body>
+</html>
