@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>憶念迴響・偷窺魔窟｜《聖誕極地山村》</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold-bright: rgba(247, 218, 146, 0.94);
+      --gold-mid: rgba(226, 184, 102, 0.82);
+      --gold-soft: rgba(226, 184, 102, 0.36);
+      --crimson-glow: #c81e28;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background-color: #050406;
+      color: #f3e6cc;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* ======================== 主偷窺互動視口 ======================== */
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+      background: #050406;
+    }
+    #stage.dragging {
+      cursor: grabbing;
+    }
+
+    #world {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    #roomImg {
+      display: block;
+      width: 2336px;
+      height: 1752px;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    /* 正確鎖定後目標金色光環 */
+    #targetHalo {
+      position: absolute;
+      left: 76.1%;
+      top: 79.2%;
+      width: 7.4%;
+      height: 11.4%;
+      transform: translate(-50%, -50%) scale(0.7);
+      border-radius: 50%;
+      border: 3px solid rgba(255, 224, 138, 0.95);
+      box-shadow:
+        0 0 28px rgba(255, 212, 112, 0.95),
+        inset 0 0 24px rgba(255, 224, 148, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #targetHalo.visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      animation: haloPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes haloPulse {
+      0%, 100% { box-shadow: 0 0 22px rgba(255, 212, 112, 0.8), inset 0 0 18px rgba(255, 224, 148, 0.45); }
+      50%      { box-shadow: 0 0 42px rgba(255, 228, 148, 1), inset 0 0 32px rgba(255, 236, 175, 0.72); }
+    }
+
+    /* 選用 ?debug=1 關主範圍核對框 */
+    #debugHitbox {
+      position: absolute;
+      left: 76.1%;
+      top: 79.2%;
+      width: 7.2%;
+      height: 11.2%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 2px dashed #4ade80;
+      background: rgba(74, 222, 128, 0.16);
+      display: none;
+      pointer-events: none;
+    }
+
+    /* ======================== 望遠鏡暗角與低調 HUD ======================== */
+    .spyglass-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      background:
+        radial-gradient(ellipse at 50% 50%,
+          rgba(0, 0, 0, 0) 48%,
+          rgba(4, 3, 6, 0.45) 78%,
+          rgba(2, 1, 3, 0.86) 100%);
+    }
+
+    .hud-bar {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      left: 12px;
+      right: 12px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hud-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(12, 10, 14, 0.66);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(226, 184, 102, 0.34);
+      color: var(--gold-bright);
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .hud-actions {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(226, 184, 102, 0.38);
+      background: rgba(12, 10, 14, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--gold-bright);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .hud-btn:active {
+      transform: scale(0.92);
+      border-color: rgba(247, 218, 146, 0.85);
+    }
+
+    /* 底部柔和狀態 Toast */
+    #toast {
+      position: fixed;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 35;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(14, 11, 16, 0.86);
+      border: 1px solid rgba(226, 184, 102, 0.45);
+      color: var(--gold-bright);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ======================== 1.5 秒長按鎖定進度環 ======================== */
+    #holdReticle {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.75);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+    #holdReticle.active {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .reticle-ring-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .reticle-label {
+      position: absolute;
+      bottom: 104px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(10, 8, 12, 0.84);
+      border: 1px solid rgba(242, 206, 128, 0.55);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+    }
+    .reticle-spin {
+      animation: reticleRotate 3.4s linear infinite;
+      transform-origin: 48px 48px;
+    }
+    @keyframes reticleRotate {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* ======================== 開場半透明金色操作提示 ======================== */
+    #tutorialOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 26px 22px;
+      background: radial-gradient(circle at 50% 45%, rgba(16, 12, 10, 0.62) 0%, rgba(6, 5, 8, 0.84) 100%);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      cursor: pointer;
+      opacity: 1;
+      transition: opacity 0.42s ease;
+    }
+    #tutorialOverlay.hidden-fade {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .tut-card {
+      width: 100%;
+      max-width: 390px;
+      text-align: center;
+      color: rgba(245, 214, 142, 0.86);
+    }
+
+    .tut-kicker {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      color: rgba(235, 196, 114, 0.72);
+      margin-bottom: 6px;
+    }
+
+    .tut-title {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: rgba(250, 224, 158, 0.90);
+      text-shadow: 0 0 24px rgba(235, 184, 84, 0.35), 0 2px 10px rgba(0, 0, 0, 0.9);
+      margin: 0 0 8px;
+    }
+
+    .tut-sub {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: rgba(242, 214, 152, 0.78);
+      margin: 0 0 26px;
+    }
+
+    .tut-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .tut-step {
+      padding: 16px 12px 14px;
+      border-radius: 16px;
+      background: rgba(28, 22, 14, 0.38);
+      border: 1px solid rgba(236, 196, 112, 0.30);
+      box-shadow: inset 0 0 18px rgba(236, 196, 112, 0.07);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tut-icon-box {
+      width: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tut-step-title {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: rgba(250, 222, 154, 0.90);
+      letter-spacing: 0.06em;
+    }
+
+    .tut-step-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: rgba(238, 206, 140, 0.74);
+    }
+
+    /* 手勢動畫：拖拽左右滑動 */
+    .anim-drag-hand {
+      animation: dragGlide 2.2s ease-in-out infinite;
+    }
+    @keyframes dragGlide {
+      0%, 100% { transform: translate(-8px, 2px); }
+      50%      { transform: translate(10px, -4px); }
+    }
+
+    /* 手勢動畫：長按蓄力圓環 */
+    .anim-hold-ring {
+      stroke-dasharray: 138.2;
+      stroke-dashoffset: 138.2;
+      animation: demoHoldFill 2.2s ease-in-out infinite;
+      transform-origin: 34px 34px;
+      transform: rotate(-90deg);
+    }
+    @keyframes demoHoldFill {
+      0%   { stroke-dashoffset: 138.2; opacity: 0.4; }
+      72%  { stroke-dashoffset: 0; opacity: 0.95; }
+      88%  { stroke-dashoffset: 0; opacity: 0.95; }
+      100% { stroke-dashoffset: 138.2; opacity: 0.25; }
+    }
+    .anim-hold-dot {
+      animation: demoHoldPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes demoHoldPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.65; }
+      65%, 82% { transform: scale(1.12); opacity: 1; }
+    }
+
+    .tut-warn {
+      font-size: 12px;
+      color: rgba(242, 174, 120, 0.80);
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(110, 22, 22, 0.22);
+      border: 1px solid rgba(215, 112, 92, 0.28);
+      margin-bottom: 26px;
+      letter-spacing: 0.03em;
+    }
+
+    .tut-dismiss {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: rgba(250, 222, 152, 0.86);
+      animation: gentleBlink 2.1s ease-in-out infinite;
+    }
+    @keyframes gentleBlink {
+      0%, 100% { opacity: 0.45; }
+      50%      { opacity: 0.96; }
+    }
+
+    /* ======================== 10 秒血腥老翁 Jump Scare 封鎖 ======================== */
+    #jumpscareOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #090002;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: all;
+      touch-action: none;
+    }
+    #jumpscareOverlay.active {
+      display: flex;
+    }
+
+    #scareFace {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      object-fit: cover;
+      object-position: 50% 44%;
+      filter: contrast(1.22) saturate(1.28) brightness(0.95);
+      will-change: transform, filter;
+    }
+    #jumpscareOverlay.slam #scareFace {
+      animation:
+        scareShake 0.58s cubic-bezier(0.36, 0.07, 0.19, 0.97) 1,
+        scareCreep 10.2s ease-out 0.55s forwards;
+    }
+
+    @keyframes scareShake {
+      0%   { transform: scale(0.82) translate(0, 0); filter: brightness(2.2) contrast(1.8); }
+      10%  { transform: scale(1.26) translate(-18px, 12px) rotate(-2.5deg); filter: brightness(1.4) contrast(1.6) hue-rotate(-10deg); }
+      20%  { transform: scale(1.18) translate(16px, -14px) rotate(2.4deg); filter: brightness(0.75) contrast(1.9); }
+      32%  { transform: scale(1.28) translate(-14px, -10px) rotate(-2deg); filter: brightness(1.6) contrast(1.7); }
+      46%  { transform: scale(1.16) translate(12px, 10px) rotate(1.6deg); }
+      62%  { transform: scale(1.22) translate(-8px, 6px) rotate(-1deg); }
+      78%  { transform: scale(1.14) translate(5px, -4px) rotate(0.5deg); }
+      100% { transform: scale(1.06) translate(0, 0) rotate(0deg); filter: contrast(1.22) saturate(1.28) brightness(0.92); }
+    }
+
+    @keyframes scareCreep {
+      0%   { transform: scale(1.06) translate(0, 0); }
+      100% { transform: scale(1.28) translate(0, -1.5%); filter: contrast(1.36) saturate(1.42) brightness(0.84); }
+    }
+
+    /* 血紅閃爍與恐怖暗角 */
+    #scareFlash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 42%, rgba(190, 12, 22, 0.08) 18%, rgba(110, 4, 12, 0.72) 72%, rgba(18, 0, 2, 0.96) 100%);
+    }
+    #jumpscareOverlay.slam #scareFlash {
+      animation: bloodStrobe 0.6s linear 1, bloodPulse 1.6s ease-in-out 0.6s infinite;
+    }
+    @keyframes bloodStrobe {
+      0%   { background: rgba(255, 220, 220, 0.92); }
+      16%  { background: rgba(180, 0, 14, 0.78); }
+      32%  { background: rgba(255, 40, 40, 0.55); }
+      48%  { background: rgba(0, 0, 0, 0.72); }
+      66%  { background: rgba(175, 0, 14, 0.62); }
+      100% { background: radial-gradient(circle at 50% 42%, rgba(190, 12, 22, 0.08) 18%, rgba(110, 4, 12, 0.72) 72%, rgba(18, 0, 2, 0.96) 100%); }
+    }
+    @keyframes bloodPulse {
+      0%, 100% { opacity: 0.82; }
+      50%      { opacity: 1; }
+    }
+
+    .scare-hud {
+      position: relative;
+      z-index: 5;
+      margin-top: auto;
+      margin-bottom: max(36px, env(safe-area-inset-bottom));
+      width: calc(100% - 36px);
+      max-width: 360px;
+      padding: 16px 18px 18px;
+      border-radius: 16px;
+      background: rgba(14, 2, 4, 0.80);
+      border: 1px solid rgba(220, 38, 38, 0.62);
+      box-shadow: 0 0 40px rgba(180, 10, 18, 0.55), 0 12px 32px rgba(0, 0, 0, 0.9);
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .scare-quote {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #fecaca;
+      text-shadow: 0 0 18px rgba(220, 38, 38, 0.95), 0 2px 6px #000;
+      margin: 0 0 6px;
+    }
+
+    .scare-sub {
+      font-size: 12.5px;
+      color: rgba(254, 202, 202, 0.82);
+      margin: 0 0 12px;
+    }
+
+    .cooldown-bar-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(80, 12, 16, 0.85);
+      overflow: hidden;
+      margin-bottom: 10px;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    #cooldownBarFill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #991b1b 0%, #ef4444 65%, #fca5a5 100%);
+      transition: width 0.1s linear;
+    }
+
+    .cooldown-timer {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f87171;
+    }
+
+    /* ======================== 通關線索卡彈窗 ======================== */
+    #victoryOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 40%, rgba(28, 22, 14, 0.72) 0%, rgba(6, 5, 8, 0.92) 100%);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    #victoryOverlay.active {
+      display: flex;
+      animation: fadeInModal 0.45s ease;
+    }
+    @keyframes fadeInModal {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .clue-card {
+      width: 100%;
+      max-width: 420px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      padding: 24px 20px 22px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(236, 194, 108, 0.16), transparent 55%),
+        linear-gradient(175deg, #1d1814 0%, #13100e 65%, #0c0a0a 100%);
+      border: 1.5px solid rgba(232, 190, 106, 0.62);
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.92),
+        0 0 36px rgba(232, 190, 106, 0.18),
+        inset 0 1px 0 rgba(255, 236, 188, 0.25);
+    }
+
+    .clue-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(232, 190, 106, 0.16);
+      border: 1px solid rgba(232, 190, 106, 0.45);
+      color: #f6d88e;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
+
+    .clue-title {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: #faf0d7;
+      margin: 0 0 14px;
+      letter-spacing: 0.08em;
+    }
+
+    .clue-body {
+      font-size: 14px;
+      line-height: 1.82;
+      color: #e6d7b9;
+      margin: 0 0 16px;
+    }
+    .clue-body p {
+      margin: 0 0 11px;
+    }
+
+    .clue-highlight {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(232, 190, 106, 0.11);
+      border: 1px solid rgba(232, 190, 106, 0.42);
+      color: #fae1a4;
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.05em;
+      margin-bottom: 18px;
+    }
+
+    .clue-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #e7bd6b;
+      background: linear-gradient(180deg, #a82026 0%, #761116 100%);
+      color: #fcf3de;
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(130, 18, 24, 0.55);
+    }
+    .clue-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 主偷窺視口 -->
+  <div id="stage">
+    <div id="world">
+      <img id="roomImg" src="./room.jpeg" alt="血腥老翁的寢室" draggable="false" />
+      <div id="targetHalo"></div>
+      <div id="debugHitbox"></div>
+    </div>
+  </div>
+
+  <!-- 望遠鏡暗角 -->
+  <div class="spyglass-vignette"></div>
+
+  <!-- 頂部低調工具列 -->
+  <div class="hud-bar">
+    <div class="hud-pill">
+      <span>🔭</span>
+      <span>憶念迴響 · 偷窺魔窟</span>
+    </div>
+    <div class="hud-actions">
+      <button id="btnZoomOut" class="hud-btn" type="button" aria-label="縮小">−</button>
+      <button id="btnZoomIn" class="hud-btn" type="button" aria-label="放大">+</button>
+      <button id="btnSound" class="hud-btn" type="button" aria-label="切換音效">🔊</button>
+      <button id="btnHelp" class="hud-btn" type="button" aria-label="操作說明">?</button>
+    </div>
+  </div>
+
+  <!-- 底部提示 Toast -->
+  <div id="toast"></div>
+
+  <!-- 1.5 秒長按鎖定進度環 -->
+  <div id="holdReticle" aria-hidden="true">
+    <div class="reticle-ring-wrap">
+      <div id="reticleLabel" class="reticle-label">鎖定中… 1.5s</div>
+      <svg width="96" height="96" viewBox="0 0 96 96">
+        <!-- 外圈旋轉古銅刻度 -->
+        <circle class="reticle-spin" cx="48" cy="48" r="42" fill="none" stroke="rgba(235, 196, 112, 0.45)" stroke-width="1.5" stroke-dasharray="5 6" />
+        <!-- 底軌 -->
+        <circle cx="48" cy="48" r="34" fill="rgba(10, 8, 12, 0.25)" stroke="rgba(235, 196, 112, 0.25)" stroke-width="4" />
+        <!-- 蓄力金色進度弧 -->
+        <circle id="holdProgressCircle" cx="48" cy="48" r="34" fill="none" stroke="rgba(250, 218, 136, 0.96)" stroke-width="4.5" stroke-linecap="round"
+          stroke-dasharray="213.628" stroke-dashoffset="213.628" transform="rotate(-90 48 48)" />
+        <!-- 中心瞄準點 -->
+        <circle cx="48" cy="48" r="3.2" fill="rgba(255, 232, 165, 0.95)" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- 開場半透明金色操作提示（點擊任意一處消失） -->
+  <div id="tutorialOverlay" role="dialog" aria-modal="true" aria-label="操作提示">
+    <div class="tut-card">
+      <div class="tut-kicker">憶念迴響 · 閣樓望遠鏡</div>
+      <h1 class="tut-title">偷 窺 魔 窟</h1>
+      <p class="tut-sub">
+        透過望遠鏡窺探血腥老翁的寢室。<br />
+        細心觀察房內一切，找出<strong>最格格不入之物</strong>。
+      </p>
+
+      <div class="tut-grid">
+        <!-- 圖示 1：拖拽觀察 -->
+        <div class="tut-step">
+          <div class="tut-icon-box">
+            <svg width="68" height="68" viewBox="0 0 68 68" fill="none">
+              <!-- 四向箭嘴 -->
+              <path d="M34 8 L30 14 H38 Z M34 60 L30 54 H38 Z M8 34 L14 30 V38 Z M60 34 L54 30 V38 Z" fill="rgba(245, 212, 136, 0.62)" />
+              <line x1="16" y1="34" x2="52" y2="34" stroke="rgba(245, 212, 136, 0.32)" stroke-width="1.5" stroke-dasharray="3 3" />
+              <line x1="34" y1="16" x2="34" y2="52" stroke="rgba(245, 212, 136, 0.32)" stroke-width="1.5" stroke-dasharray="3 3" />
+              <!-- 動態拖拽手指 -->
+              <g class="anim-drag-hand">
+                <circle cx="34" cy="31" r="10" fill="rgba(248, 218, 145, 0.22)" stroke="rgba(248, 218, 145, 0.85)" stroke-width="1.6" />
+                <path d="M34 26 V42 M30 35 C30 43 38 43 38 35" stroke="rgba(252, 228, 168, 0.92)" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="34" cy="28" r="2.6" fill="rgba(252, 228, 168, 0.96)" />
+              </g>
+            </svg>
+          </div>
+          <div class="tut-step-title">拖拽觀察</div>
+          <div class="tut-step-desc">單指滑動畫面四處窺視<br />雙指可縮放檢視細節</div>
+        </div>
+
+        <!-- 圖示 2：長按 1.5 秒作答 -->
+        <div class="tut-step">
+          <div class="tut-icon-box">
+            <svg width="68" height="68" viewBox="0 0 68 68" fill="none">
+              <circle cx="34" cy="34" r="22" stroke="rgba(245, 212, 136, 0.28)" stroke-width="3" />
+              <circle class="anim-hold-ring" cx="34" cy="34" r="22" stroke="rgba(252, 224, 148, 0.95)" stroke-width="3.5" stroke-linecap="round" />
+              <g class="anim-hold-dot" style="transform-origin: 34px 34px;">
+                <circle cx="34" cy="34" r="8" fill="rgba(248, 218, 145, 0.26)" stroke="rgba(252, 228, 168, 0.92)" stroke-width="1.8" />
+                <circle cx="34" cy="34" r="2.8" fill="rgba(255, 236, 178, 0.96)" />
+              </g>
+            </svg>
+          </div>
+          <div class="tut-step-title">長按作答</div>
+          <div class="tut-step-desc">對準目標長按 <strong>1.5 秒</strong><br />蓄滿金環即鎖定答案</div>
+        </div>
+      </div>
+
+      <div class="tut-warn">
+        ⚠️ 切勿盲目試探：指認錯誤將驚動屋主，鎖定冷卻 10 秒
+      </div>
+
+      <div class="tut-dismiss">— 點擊畫面任意一處開始偷窺 —</div>
+    </div>
+  </div>
+
+  <!-- 10 秒血腥老翁 Jump Scare 封鎖畫面 -->
+  <div id="jumpscareOverlay" role="alertdialog" aria-modal="true" aria-label="已被血腥老翁發現">
+    <img id="scareFace" src="./jumpscare.jpg" alt="血腥老翁邪笑" draggable="false" />
+    <div id="scareFlash"></div>
+    <div class="scare-hud">
+      <h2 class="scare-quote">「你在偷看什麼……？」</h2>
+      <p class="scare-sub">你指認錯誤，驚動了房內的血腥老翁！畫面暫時封鎖。</p>
+      <div class="cooldown-bar-track">
+        <div id="cooldownBarFill"></div>
+      </div>
+      <div id="cooldownTimerText" class="cooldown-timer">封鎖冷卻中 · 10.0 秒後解封</div>
+    </div>
+  </div>
+
+  <!-- 通關線索卡 -->
+  <div id="victoryOverlay" role="dialog" aria-modal="true" aria-label="通關線索">
+    <div class="clue-card">
+      <div class="clue-badge">憶念迴響・線索卡｜編號：憶 R2.2</div>
+      <h2 class="clue-title">《偷窺魔窟》真相浮現</h2>
+      <div class="clue-body">
+        <p>老翁的寢室極為惡劣：詭異破損的玩偶、遍地血污、還有發黃發霉的牆紙……</p>
+        <p>「真不想多看一秒……」你嘀咕一聲，正欲從望遠鏡上移開眼睛之際，卻死死鎖定了角落裡那隻<strong>馴鹿玩偶</strong>。</p>
+        <p>它兩顆眼珠子清澈圓潤，全身絨毛乾淨完好、無一處破損，恰似剛剛才製作出來。它的存在與這間陰森魔窟格格不入——強烈的違和感瞬間擊碎了眼前的一切，視覺劇烈扭曲起來！</p>
+        <p>你感到頭昏目眩之際，隱約看見地上的血污通通消失、破爛的家居變回完好如初、血腥老翁的邪笑變得溫柔和藹……你趕快收起望遠鏡，離開了這裡。</p>
+      </div>
+      <div class="clue-highlight">【解答線索：你們為甚麼來到極地山村？】</div>
+      <button id="btnCloseVictory" class="clue-btn" type="button">收起線索 · 繼續觀察魔窟</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ======================== 核心參數配置 ========================
+      const IMG_W = 2336;
+      const IMG_H = 1752;
+
+      // 正確目標：右下角床柱旁乾淨完好嘅馴鹿玩偶（歸一化圖片座標 0..1）
+      // 經實測像素核對：涵蓋鹿角至雙腳，並嚴格避開左側滿身血跡嘅熊玩偶
+      const TARGET = {
+        cx: 0.761,
+        cy: 0.792,
+        rx: 0.036,
+        ry: 0.056
+      };
+
+      const HOLD_DURATION_MS = 1500;      // 長按 1.5 秒作答
+      const HOLD_SHOW_DELAY_MS = 120;     // 避免輕微拖曳閃出光環
+      const HOLD_MOVE_TOLERANCE_PX = 14;  // 觸屏手指微震容錯
+      const COOLDOWN_MS = 10000;          // 錯誤冷卻 10 秒
+      const STORAGE_KEY = 'bgchristmas_peephole_cooldown_until_v1';
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 34; // 213.628
+
+      // ======================== DOM 參照 ========================
+      const stage = document.getElementById('stage');
+      const world = document.getElementById('world');
+      const targetHalo = document.getElementById('targetHalo');
+      const debugHitbox = document.getElementById('debugHitbox');
+      const tutorialOverlay = document.getElementById('tutorialOverlay');
+      const holdReticle = document.getElementById('holdReticle');
+      const holdProgressCircle = document.getElementById('holdProgressCircle');
+      const reticleLabel = document.getElementById('reticleLabel');
+      const jumpscareOverlay = document.getElementById('jumpscareOverlay');
+      const cooldownBarFill = document.getElementById('cooldownBarFill');
+      const cooldownTimerText = document.getElementById('cooldownTimerText');
+      const victoryOverlay = document.getElementById('victoryOverlay');
+      const btnCloseVictory = document.getElementById('btnCloseVictory');
+      const btnZoomIn = document.getElementById('btnZoomIn');
+      const btnZoomOut = document.getElementById('btnZoomOut');
+      const btnSound = document.getElementById('btnSound');
+      const btnHelp = document.getElementById('btnHelp');
+      const toastEl = document.getElementById('toast');
+
+      // 關主測試模式 (?debug=1)
+      if (new URLSearchParams(location.search).get('debug') === '1') {
+        debugHitbox.style.display = 'block';
+      }
+
+      // ======================== Web Audio 恐怖與鎖定音效引擎 ========================
+      const AudioFX = {
+        ctx: null,
+        enabled: true,
+        holdOsc: null,
+        holdGain: null,
+
+        ensure() {
+          if (!this.enabled) return null;
+          try {
+            if (!this.ctx) {
+              const AC = window.AudioContext || window.webkitAudioContext;
+              if (AC) this.ctx = new AC();
+            }
+            if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+            return this.ctx;
+          } catch (_) { return null; }
+        },
+
+        startHoldHum() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          this.stopHoldHum();
+          try {
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(165, now);
+            osc.frequency.exponentialRampToValueAtTime(420, now + HOLD_DURATION_MS / 1000);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.08, now + 0.15);
+            gain.gain.linearRampToValueAtTime(0.14, now + HOLD_DURATION_MS / 1000);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            this.holdOsc = osc;
+            this.holdGain = gain;
+          } catch (_) {}
+        },
+
+        stopHoldHum() {
+          if (this.holdOsc) {
+            try {
+              const now = this.ctx ? this.ctx.currentTime : 0;
+              if (this.holdGain && this.ctx) {
+                this.holdGain.gain.cancelScheduledValues(now);
+                this.holdGain.gain.linearRampToValueAtTime(0.0001, now + 0.05);
+              }
+              this.holdOsc.stop(now + 0.06);
+            } catch (_) {}
+            this.holdOsc = null;
+            this.holdGain = null;
+          }
+        },
+
+        playJumpscare() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const now = ctx.currentTime;
+
+            // 1. 刺耳不協和金屬尖嘯（三連鋸齒波失真）
+            [277.18, 311.13, 622.25, 880.0].forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = idx % 2 === 0 ? 'sawtooth' : 'square';
+              osc.frequency.setValueAtTime(freq * 1.18, now);
+              osc.frequency.exponentialRampToValueAtTime(freq * 0.72, now + 0.78);
+              gain.gain.setValueAtTime(0.001, now);
+              gain.gain.linearRampToValueAtTime(0.14, now + 0.015);
+              gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.95);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now);
+              osc.stop(now + 0.98);
+            });
+
+            // 2. 重擊低頻 Sub-bass Slam
+            const sub = ctx.createOscillator();
+            const subGain = ctx.createGain();
+            sub.type = 'triangle';
+            sub.frequency.setValueAtTime(115, now);
+            sub.frequency.exponentialRampToValueAtTime(34, now + 0.55);
+            subGain.gain.setValueAtTime(0.001, now);
+            subGain.gain.linearRampToValueAtTime(0.42, now + 0.01);
+            subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+            sub.connect(subGain);
+            subGain.connect(ctx.destination);
+            sub.start(now);
+            sub.stop(now + 0.7);
+
+            // 3. 爆裂靜電雜訊衝擊
+            const len = Math.floor(ctx.sampleRate * 0.52);
+            const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) {
+              data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
+            }
+            const noise = ctx.createBufferSource();
+            noise.buffer = buf;
+            const bp = ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.value = 1450;
+            bp.Q.value = 0.8;
+            const nGain = ctx.createGain();
+            nGain.gain.setValueAtTime(0.32, now);
+            nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+            noise.connect(bp);
+            bp.connect(nGain);
+            nGain.connect(ctx.destination);
+            noise.start(now);
+          } catch (_) {}
+        },
+
+        playVictoryChime() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+            const now = ctx.currentTime;
+            notes.forEach((freq, i) => {
+              const t = now + i * 0.09;
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, t);
+              gain.gain.setValueAtTime(0.001, t);
+              gain.gain.linearRampToValueAtTime(0.16, t + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.85);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(t);
+              osc.stop(t + 0.9);
+            });
+          } catch (_) {}
+        }
+      };
+
+      // ======================== 鏡頭平移與縮放狀態 ========================
+      let scale = 1;
+      let minScale = 1;
+      let maxScale = 4;
+      let tx = 0;
+      let ty = 0;
+      let solved = false;
+      let isLocked = false;
+      let cooldownTimer = null;
+
+      let toastTimeout = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      function computeMinScale() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        // 圖片永遠完整覆蓋整個螢幕，唔會拖出黑邊
+        return Math.max(vw / IMG_W, vh / IMG_H);
+      }
+
+      function clampTransform() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const scaledW = IMG_W * scale;
+        const scaledH = IMG_H * scale;
+        const minTx = Math.min(0, vw - scaledW);
+        const minTy = Math.min(0, vh - scaledH);
+        tx = Math.max(minTx, Math.min(0, tx));
+        ty = Math.max(minTy, Math.min(0, ty));
+      }
+
+      function applyTransform(smooth = false) {
+        clampTransform();
+        world.style.transition = smooth ? 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+        world.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+      }
+
+      function initCamera() {
+        minScale = computeMinScale();
+        maxScale = Math.max(minScale * 3.6, 2.6);
+        // 預設適度放大（手機豎屏約 1.18× cover），起始對準壁爐與房間中央，引導玩家四處拖拽探索
+        scale = Math.min(maxScale, minScale * 1.18);
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        tx = vw * 0.5 - IMG_W * 0.46 * scale;
+        ty = vh * 0.5 - IMG_H * 0.54 * scale;
+        applyTransform(false);
+      }
+
+      function zoomAt(factor, focalX, focalY, smooth = false) {
+        const prevScale = scale;
+        const nextScale = Math.max(minScale, Math.min(maxScale, scale * factor));
+        if (Math.abs(nextScale - prevScale) < 0.0005) return;
+        const imgX = (focalX - tx) / prevScale;
+        const imgY = (focalY - ty) / prevScale;
+        scale = nextScale;
+        tx = focalX - imgX * scale;
+        ty = focalY - imgY * scale;
+        applyTransform(smooth);
+      }
+
+      // ======================== 1.5 秒長按作答狀態機 ========================
+      let holdState = null; // { pointerId, startX, startY, startTime, rafId, shown }
+
+      function cancelHold() {
+        if (!holdState) return;
+        if (holdState.rafId) cancelAnimationFrame(holdState.rafId);
+        holdState = null;
+        holdReticle.classList.remove('active');
+        holdProgressCircle.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+        AudioFX.stopHoldHum();
+      }
+
+      function startHold(pointerId, clientX, clientY) {
+        cancelHold();
+        holdState = {
+          pointerId,
+          startX: clientX,
+          startY: clientY,
+          startTime: performance.now(),
+          rafId: null,
+          shown: false
+        };
+
+        holdReticle.style.left = `${clientX}px`;
+        holdReticle.style.top = `${clientY}px`;
+        holdProgressCircle.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+
+        function tick(now) {
+          if (!holdState || isLocked) { cancelHold(); return; }
+          const elapsed = now - holdState.startTime;
+
+          if (!holdState.shown && elapsed >= HOLD_SHOW_DELAY_MS) {
+            holdState.shown = true;
+            holdReticle.classList.add('active');
+            AudioFX.startHoldHum();
+          }
+
+          if (holdState.shown) {
+            const pct = Math.min(1, elapsed / HOLD_DURATION_MS);
+            holdProgressCircle.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - pct));
+            const remain = Math.max(0, (HOLD_DURATION_MS - elapsed) / 1000);
+            reticleLabel.textContent = `鎖定作答… ${remain.toFixed(1)}s`;
+          }
+
+          if (elapsed >= HOLD_DURATION_MS) {
+            const finalX = holdState.startX;
+            const finalY = holdState.startY;
+            cancelHold();
+            evaluateAnswerAtScreenPoint(finalX, finalY);
+            return;
+          }
+
+          holdState.rafId = requestAnimationFrame(tick);
+        }
+
+        holdState.rafId = requestAnimationFrame(tick);
+      }
+
+      function evaluateAnswerAtScreenPoint(clientX, clientY) {
+        if (isLocked) return;
+
+        // 將螢幕點擊點換算回圖片歸一化座標 (0..1)
+        const nx = (clientX - tx) / (IMG_W * scale);
+        const ny = (clientY - ty) / (IMG_H * scale);
+
+        const dx = (nx - TARGET.cx) / TARGET.rx;
+        const dy = (ny - TARGET.cy) / TARGET.ry;
+        const isHit = (dx * dx + dy * dy) <= 1.0;
+
+        if (isHit) {
+          handleCorrectAnswer();
+        } else {
+          triggerJumpscareCooldown(COOLDOWN_MS, true);
+        }
+      }
+
+      // ======================== 正確通關處理 ========================
+      function handleCorrectAnswer() {
+        solved = true;
+        AudioFX.playVictoryChime();
+        if (navigator.vibrate) {
+          try { navigator.vibrate([45, 40, 80]); } catch (_) {}
+        }
+
+        // 鏡頭平滑聚焦至右下角乾淨馴鹿玩偶
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        scale = Math.min(maxScale, Math.max(scale, minScale * 1.65));
+        tx = vw * 0.5 - IMG_W * TARGET.cx * scale;
+        ty = vh * 0.5 - IMG_H * TARGET.cy * scale;
+        applyTransform(true);
+
+        targetHalo.classList.add('visible');
+
+        setTimeout(() => {
+          victoryOverlay.classList.add('active');
+        }, 680);
+      }
+
+      // ======================== 錯誤 Jump Scare + 10 秒防暴力冷卻 ========================
+      function triggerJumpscareCooldown(durationMs, isFreshTrigger) {
+        isLocked = true;
+        cancelHold();
+        pointers.clear();
+        stage.classList.remove('dragging');
+
+        const until = Date.now() + durationMs;
+        try { localStorage.setItem(STORAGE_KEY, String(until)); } catch (_) {}
+
+        jumpscareOverlay.classList.remove('slam');
+        jumpscareOverlay.classList.add('active');
+        // 強制重排觸發 CSS 劇烈震動與紅閃動畫
+        void jumpscareOverlay.offsetWidth;
+        jumpscareOverlay.classList.add('slam');
+
+        if (isFreshTrigger) {
+          AudioFX.playJumpscare();
+          if (navigator.vibrate) {
+            try { navigator.vibrate([120, 40, 260, 40, 180]); } catch (_) {}
+          }
+        }
+
+        clearInterval(cooldownTimer);
+        function updateCooldown() {
+          const remainMs = Math.max(0, until - Date.now());
+          const pct = Math.max(0, Math.min(100, (remainMs / COOLDOWN_MS) * 100));
+          cooldownBarFill.style.width = `${pct.toFixed(1)}%`;
+          cooldownTimerText.textContent = `封鎖冷卻中 · ${(remainMs / 1000).toFixed(1)} 秒後解封`;
+
+          if (remainMs <= 0) {
+            clearInterval(cooldownTimer);
+            cooldownTimer = null;
+            isLocked = false;
+            jumpscareOverlay.classList.remove('active', 'slam');
+            try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+            showToast('老翁暫時轉過身去……可重新拖拽並長按作答');
+          }
+        }
+        updateCooldown();
+        cooldownTimer = setInterval(updateCooldown, 80);
+      }
+
+      function restorePersistedCooldown() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const remain = Number(raw) - Date.now();
+          if (remain > 250) {
+            tutorialOverlay.classList.add('hidden-fade');
+            triggerJumpscareCooldown(Math.min(COOLDOWN_MS, remain), false);
+          } else {
+            localStorage.removeItem(STORAGE_KEY);
+          }
+        } catch (_) {}
+      }
+
+      // ======================== 單指拖拽＋雙指縮放＋長按事件 ========================
+      const pointers = new Map();
+      let pinchStartDist = 0;
+      let pinchStartScale = 1;
+      let pinchAnchorImgX = 0;
+      let pinchAnchorImgY = 0;
+
+      function getPinchInfo() {
+        const pts = Array.from(pointers.values());
+        const dx = pts[1].x - pts[0].x;
+        const dy = pts[1].y - pts[0].y;
+        return {
+          dist: Math.hypot(dx, dy),
+          midX: (pts[0].x + pts[1].x) * 0.5,
+          midY: (pts[0].y + pts[1].y) * 0.5
+        };
+      }
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (isLocked) return;
+        // 忽略點中右鍵
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.preventDefault();
+        AudioFX.ensure();
+
+        stage.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (pointers.size === 1) {
+          stage.classList.add('dragging');
+          startHold(e.pointerId, e.clientX, e.clientY);
+        } else if (pointers.size === 2) {
+          cancelHold();
+          const info = getPinchInfo();
+          pinchStartDist = Math.max(10, info.dist);
+          pinchStartScale = scale;
+          pinchAnchorImgX = (info.midX - tx) / scale;
+          pinchAnchorImgY = (info.midY - ty) / scale;
+        } else {
+          cancelHold();
+        }
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (isLocked || !pointers.has(e.pointerId)) return;
+        e.preventDefault();
+
+        const prev = pointers.get(e.pointerId);
+        const dx = e.clientX - prev.x;
+        const dy = e.clientY - prev.y;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (pointers.size === 1) {
+          // 檢查是否超出長按容錯半徑
+          if (holdState && holdState.pointerId === e.pointerId) {
+            const moved = Math.hypot(e.clientX - holdState.startX, e.clientY - holdState.startY);
+            if (moved > HOLD_MOVE_TOLERANCE_PX) {
+              cancelHold();
+            } else {
+              // 未超過容錯半徑時唔移動畫面，令長按更穩定
+              return;
+            }
+          }
+          tx += dx;
+          ty += dy;
+          applyTransform(false);
+        } else if (pointers.size === 2) {
+          const info = getPinchInfo();
+          const nextScale = Math.max(minScale, Math.min(maxScale, pinchStartScale * (info.dist / pinchStartDist)));
+          scale = nextScale;
+          tx = info.midX - pinchAnchorImgX * scale;
+          ty = info.midY - pinchAnchorImgY * scale;
+          applyTransform(false);
+        }
+      });
+
+      function handlePointerUp(e) {
+        if (pointers.has(e.pointerId)) pointers.delete(e.pointerId);
+        if (holdState && holdState.pointerId === e.pointerId) {
+          cancelHold();
+        }
+        if (pointers.size === 0) {
+          stage.classList.remove('dragging');
+        } else if (pointers.size === 1) {
+          // 從雙指鬆開一指後，平滑過渡返單指拖曳，唔觸發誤長按
+          cancelHold();
+        }
+      }
+
+      stage.addEventListener('pointerup', handlePointerUp);
+      stage.addEventListener('pointercancel', handlePointerUp);
+      stage.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      // 桌面滾輪縮放（方便關主用電腦測試）
+      stage.addEventListener('wheel', (e) => {
+        if (isLocked) return;
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+        zoomAt(factor, e.clientX, e.clientY, false);
+      }, { passive: false });
+
+      // ======================== HUD 與覆蓋層事件 ========================
+      function dismissTutorial() {
+        AudioFX.ensure();
+        tutorialOverlay.classList.add('hidden-fade');
+      }
+      tutorialOverlay.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        dismissTutorial();
+      });
+
+      btnHelp.addEventListener('click', () => {
+        if (isLocked) return;
+        tutorialOverlay.classList.remove('hidden-fade');
+      });
+
+      btnZoomIn.addEventListener('click', () => {
+        if (isLocked) return;
+        zoomAt(1.3, window.innerWidth * 0.5, window.innerHeight * 0.5, true);
+      });
+
+      btnZoomOut.addEventListener('click', () => {
+        if (isLocked) return;
+        zoomAt(1 / 1.3, window.innerWidth * 0.5, window.innerHeight * 0.5, true);
+      });
+
+      btnSound.addEventListener('click', () => {
+        AudioFX.enabled = !AudioFX.enabled;
+        btnSound.textContent = AudioFX.enabled ? '🔊' : '🔇';
+        if (!AudioFX.enabled) AudioFX.stopHoldHum();
+        showToast(AudioFX.enabled ? '已開啟音效' : '已靜音');
+      });
+
+      btnCloseVictory.addEventListener('click', () => {
+        victoryOverlay.classList.remove('active');
+      });
+
+      window.addEventListener('resize', () => {
+        const prevMin = minScale;
+        minScale = computeMinScale();
+        maxScale = Math.max(minScale * 3.6, 2.6);
+        if (scale < minScale) scale = minScale;
+        else scale = scale * (minScale / prevMin);
+        applyTransform(false);
+      });
+
+      // 初始化
+      initCamera();
+      restorePersistedCooldown();
+    })();
+  </script>
+</body>
+</html>
